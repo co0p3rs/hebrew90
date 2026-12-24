@@ -262,7 +262,7 @@ test.describe('Hebrew90', () => {
     await page.getByLabel('Токен GitHub').fill('ghp_e2e');
     await page.getByRole('button', { name: 'Подключить' }).click();
     await expect(page.getByTestId('sync-status')).toContainText('@e2e-user');
-    expect(gists.get('abc')).toBeTruthy();
+    await expect.poll(() => gists.has('abc'), { timeout: 15_000 }).toBe(true);
     expect(gists.get('abc')).not.toContain('ghp_e2e');
 
     const before = patches;
