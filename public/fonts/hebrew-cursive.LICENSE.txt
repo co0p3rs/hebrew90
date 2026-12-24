@@ -1,0 +1,8 @@
+hebrew-cursive.otf = "Ktav Yad CLM" Medium Italic, version 1.01 (2024-02-05)
+Author: Maxim Iorsh — Culmus project, https://culmus.sourceforge.io/fancy/
+Copyright (c) 2002-2024 by Maxim Iorsh.
+Distributed under the terms of the GNU General Public License, version 2.
+
+The font is redistributed unmodified as a separate file. Its source (FontForge SFD),
+change log and the full GPL-2 text are in the repository at third_party/ktav-yad-clm/.
+The Hebrew90 application code is licensed separately under the MIT licence.
