@@ -1,3 +1,4 @@
+import { getLang } from '@/i18n';
 import type { UserSettings } from '@/types';
 import { toDateKey } from '@/utils/date';
 import { db } from './database';
@@ -5,6 +6,7 @@ import { db } from './database';
 export function defaultSettings(): UserSettings {
   return {
     id: 'user',
+    language: getLang(),
     name: '',
     dailyGoalXp: 50,
     theme: 'system',

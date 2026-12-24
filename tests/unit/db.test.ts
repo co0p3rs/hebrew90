@@ -61,6 +61,23 @@ describe('seeding', () => {
   });
 });
 
+describe('content upgrade to the English version', () => {
+  it('adds English to existing words without touching progress or user edits', async () => {
+    // Simulate a device seeded before English existed.
+    const words = await db.vocabulary.toArray();
+    await db.vocabulary.bulkPut(words.map(({ en: _en, ...w }) => w));
+    await updateWord('word-coffee', { translation: 'Кофе (мой)' });
+    await answer('s1', 'q1', true);
+    await db.meta.put({ key: 'seedVersion', value: 1 });
+    await ensureSeeded();
+    expect((await db.vocabulary.get('word-tired'))?.en?.translation).toBe('Tired');
+    expect((await db.vocabulary.get('word-coffee'))?.translation).toBe('Кофе (мой)');
+    expect((await db.vocabulary.get('word-coffee'))?.en?.translation).toBe('Coffee');
+    expect((await db.reviews.get('word-tired'))?.correctCount).toBe(1);
+    expect((await db.lessons.get('lesson-001'))?.en?.title).toBe('Greetings and Small Talk');
+  });
+});
+
 describe('progress persistence', () => {
   it('records answers idempotently and updates SRS and daily activity', async () => {
     expect((await answer('s1', 'q1', true)).recorded).toBe(true);

@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { tr } from '@/i18n';
 
 interface State {
   error: Error | null;
@@ -21,9 +22,12 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     return (
       <div className="mx-auto max-w-lg p-6">
         <div className="card space-y-3">
-          <h1 className="text-xl font-bold">Что-то пошло не так</h1>
+          <h1 className="text-xl font-bold">{tr('Что-то пошло не так', 'Something went wrong')}</h1>
           <p className="muted text-sm">
-            Ваш прогресс сохранён на устройстве. Попробуйте вернуться на главную страницу.
+            {tr(
+              'Ваш прогресс сохранён на устройстве. Попробуйте вернуться на главную страницу.',
+              'Your progress is saved on this device. Try going back to the home page.',
+            )}
           </p>
           <pre className="overflow-auto rounded-xl bg-ink-100 p-3 text-xs dark:bg-ink-800">
             {this.state.error.message}
@@ -35,7 +39,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
               location.reload();
             }}
           >
-            На главную
+            {tr('На главную', 'Go home')}
           </button>
         </div>
       </div>

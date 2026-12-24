@@ -14,10 +14,15 @@ export type PartOfSpeech =
   | 'phrase'
   | 'other';
 
+/**
+ * Content objects may carry English overrides in `en` (see src/i18n). Russian fields are the base;
+ * when the app language is English, `en` values replace them.
+ */
 export interface WordForm {
   hebrew: string;
   hebrewNikud?: string;
   transcription: string;
+  en?: { transcription?: string };
 }
 
 export interface WordForms {
@@ -33,6 +38,7 @@ export interface ExampleSentence {
   hebrewNikud?: string;
   transcription: string;
   translation: string;
+  en?: { transcription?: string; translation?: string };
 }
 
 export type WordSource = 'seed' | 'import' | 'user';
@@ -49,6 +55,13 @@ export interface VocabularyItem {
   forms?: WordForms;
   examples: ExampleSentence[];
   notes?: string;
+  en?: {
+    transcription?: string;
+    translation?: string;
+    acceptedTranslations?: string[];
+    category?: string;
+    notes?: string;
+  };
   lessonIds: string[];
   favorite: boolean;
   source: WordSource;
@@ -79,6 +92,7 @@ export interface GrammarSection {
   title: string;
   explanation: string;
   examples: ExampleSentence[];
+  en?: { title?: string; explanation?: string };
 }
 
 export interface LessonSentence {
@@ -91,14 +105,30 @@ export interface LessonSentence {
   /** Other valid Hebrew word orders for the sentence builder. */
   alternativeHebrew?: string[];
   notes?: string;
+  en?: { transcription?: string; translation?: string; acceptedTranslations?: string[]; notes?: string };
 }
 
 // ---------- Authored exercises (lesson JSON) ----------
+
+/** English overrides for authored exercises (only the learner-language fields). */
+export interface AuthoredExerciseEn {
+  prompt?: string;
+  options?: string[];
+  answer?: string;
+  answers?: string[];
+  situation?: string;
+  translation?: string;
+  transcription?: string;
+  hint?: string;
+  explanation?: string;
+  pairs?: { hebrew: string; russian: string }[];
+}
 
 interface AuthoredBase {
   id: string;
   hint?: string;
   explanation?: string;
+  en?: AuthoredExerciseEn;
 }
 
 export interface AuthoredChoice extends AuthoredBase {
@@ -183,6 +213,7 @@ export interface DialogueResponse {
   quality: ResponseQuality;
   feedback: string;
   next: string | null;
+  en?: { transcription?: string; translation?: string; feedback?: string };
 }
 
 export interface DialogueNode {
@@ -192,6 +223,7 @@ export interface DialogueNode {
   transcription: string;
   translation: string;
   responses: DialogueResponse[];
+  en?: { speaker?: string; transcription?: string; translation?: string };
 }
 
 export interface Dialogue {
@@ -203,6 +235,7 @@ export interface Dialogue {
   nodes: DialogueNode[];
   /** Optional link to a lesson. */
   lessonId?: string;
+  en?: { title?: string; description?: string; setting?: string };
 }
 
 // ---------- Lessons ----------
@@ -213,6 +246,7 @@ export interface Lesson {
   title: string;
   description: string;
   topic?: string;
+  en?: { title?: string; description?: string; topic?: string };
   grammar: GrammarSection[];
   vocabularyIds: string[];
   sentences: LessonSentence[];
@@ -319,6 +353,8 @@ export interface ExercisePreferences {
 
 export interface UserSettings {
   id: 'user';
+  /** Interface and translation language: learn Hebrew from Russian or from English. */
+  language: 'ru' | 'en';
   name: string;
   dailyGoalXp: number;
   theme: ThemePreference;

@@ -8,7 +8,8 @@ import { ConfirmDialog, EmptyState, He, Mixed, PageHeader } from '@/components/u
 import { db } from '@/db/database';
 import { deleteLesson } from '@/db/lessons';
 import { useSettings } from '@/hooks/useSettings';
-import { MASTERY_LABELS, masteryOf } from '@/services/srs';
+import { deepLoc, getLang, hasEnglish, tr, trPlural } from '@/i18n';
+import { masteryLabel, masteryOf } from '@/services/srs';
 import type { ExampleSentence } from '@/types';
 
 function Example({ e, showNikud }: { e: ExampleSentence; showNikud: boolean }) {
@@ -33,14 +34,15 @@ export function LessonPage() {
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   const data = useLiveQuery(async () => {
-    const lesson = await db.lessons.get(id);
-    if (!lesson) return { lesson: null };
+    const raw = await db.lessons.get(id);
+    if (!raw) return { lesson: null };
+    const lesson = deepLoc(raw);
     const [words, reviews, progress] = await Promise.all([
       db.vocabulary.bulkGet(lesson.vocabularyIds),
       db.reviews.bulkGet(lesson.vocabularyIds),
       db.lessonProgress.get(id),
     ]);
-    return { lesson, words, reviews, progress };
+    return { lesson, words: deepLoc(words), reviews, progress };
   }, [id]);
 
   if (!data) return null;
@@ -48,14 +50,17 @@ export function LessonPage() {
     return (
       <EmptyState
         icon={<BookText />}
-        title="Урок не найден"
+        title={tr('Урок не найден', 'Lesson not found')}
         action={
           <Link to="/path" className="btn-primary">
-            К пути обучения
+            {tr('К пути обучения', 'Back to the learning path')}
           </Link>
         }
       >
-        Такого урока нет в базе. Импортируйте его на странице «Импорт уроков».
+        {tr(
+          'Такого урока нет в базе. Импортируйте его на странице «Импорт уроков».',
+          'This lesson isn’t in the database. Import it on the “Import lessons” page.',
+        )}
       </EmptyState>
     );
   }
@@ -64,39 +69,58 @@ export function LessonPage() {
   return (
     <div className="space-y-6">
       <Link to="/path" className="btn-ghost btn-sm -ms-3">
-        <ArrowLeft size={16} /> Путь обучения
+        <ArrowLeft size={16} /> {tr('Путь обучения', 'Learning path')}
       </Link>
-      <PageHeader title={`День ${lesson.day}: ${lesson.title}`} subtitle={lesson.description} />
+      <PageHeader
+        title={`${tr('День', 'Day')} ${lesson.day}: ${lesson.title}`}
+        subtitle={lesson.description}
+      />
+      {getLang() === 'en' && !hasEnglish(lesson) && (
+        <p className="rounded-2xl bg-amber-50 px-4 py-2 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+          This lesson doesn’t have an English translation yet — Russian text is shown.
+        </p>
+      )}
 
       <section className="card flex flex-wrap items-center justify-between gap-4">
         <div className="text-sm">
           {progress?.completedAt ? (
             <span>
-              Пройден {progress.timesCompleted} раз · лучший результат{' '}
+              {tr(
+                `Пройден ${progress.timesCompleted} раз · лучший результат`,
+                `Completed ${progress.timesCompleted} ${trPlural(progress.timesCompleted, ['', '', ''], ['time', 'times'])} · best score`,
+              )}{' '}
               <strong>{Math.round(progress.bestAccuracy * 100)}%</strong>
             </span>
           ) : progress ? (
-            <span>Урок начат — пройдите его до конца, чтобы получить бонус за первое прохождение.</span>
+            <span>
+              {tr(
+                'Урок начат — пройдите его до конца, чтобы получить бонус за первое прохождение.',
+                'Lesson started — finish it to earn the first-completion bonus.',
+              )}
+            </span>
           ) : (
             <span>
-              {words.length} слов · {lesson.sentences.length} предложений · {lesson.exercises.length}{' '}
-              упражнений · {lesson.dialogues.length} диалог(ов)
+              {tr(
+                `${words.length} слов · ${lesson.sentences.length} предложений · ${lesson.exercises.length} упражнений · ${lesson.dialogues.length} диалог(ов)`,
+                `${words.length} ${trPlural(words.length, ['', '', ''], ['word', 'words'])} · ${lesson.sentences.length} ${trPlural(lesson.sentences.length, ['', '', ''], ['sentence', 'sentences'])} · ${lesson.exercises.length} ${trPlural(lesson.exercises.length, ['', '', ''], ['exercise', 'exercises'])} · ${lesson.dialogues.length} ${trPlural(lesson.dialogues.length, ['', '', ''], ['dialogue', 'dialogues'])}`,
+              )}
             </span>
           )}
         </div>
         <div className="flex flex-wrap gap-2">
           <Link to={`/flashcards?source=lesson&lesson=${lesson.id}`} className="btn-secondary">
-            <Layers size={18} /> Карточки
+            <Layers size={18} /> {tr('Карточки', 'Flashcards')}
           </Link>
           <Link to={`/session/lesson/${lesson.id}`} className="btn-primary" data-testid="start-lesson">
-            <PlayCircle size={18} /> {progress?.completedAt ? 'Пройти ещё раз' : 'Начать урок'}
+            <PlayCircle size={18} />{' '}
+            {progress?.completedAt ? tr('Пройти ещё раз', 'Do it again') : tr('Начать урок', 'Start lesson')}
           </Link>
         </div>
       </section>
 
       {lesson.grammar.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-lg font-bold">Грамматика</h2>
+          <h2 className="text-lg font-bold">{tr('Грамматика', 'Grammar')}</h2>
           {lesson.grammar.map((g) => {
             const open = openGrammar === g.id;
             return (
@@ -128,7 +152,7 @@ export function LessonPage() {
       )}
 
       <section>
-        <h2 className="mb-3 text-lg font-bold">Слова урока</h2>
+        <h2 className="mb-3 text-lg font-bold">{tr('Слова урока', 'Lesson words')}</h2>
         <div className="grid gap-2 sm:grid-cols-2">
           {words.map((w, i) =>
             w ? (
@@ -137,7 +161,7 @@ export function LessonPage() {
                 <div className="min-w-0 flex-1">
                   <div className="font-medium">{w.translation}</div>
                   <div className="muted text-xs">
-                    {w.transcription} · {MASTERY_LABELS[masteryOf(reviews[i])]}
+                    {w.transcription} · {masteryLabel(masteryOf(reviews[i]))}
                   </div>
                 </div>
                 <He className="text-2xl">{settings.showNikud && w.hebrewNikud ? w.hebrewNikud : w.hebrew}</He>
@@ -149,7 +173,7 @@ export function LessonPage() {
 
       {lesson.sentences.length > 0 && (
         <section>
-          <h2 className="mb-3 text-lg font-bold">Предложения для практики</h2>
+          <h2 className="mb-3 text-lg font-bold">{tr('Предложения для практики', 'Practice sentences')}</h2>
           <div className="grid gap-2">
             {lesson.sentences.map((s) => (
               <Example key={s.id} e={s} showNikud={settings.showNikud} />
@@ -160,7 +184,7 @@ export function LessonPage() {
 
       {lesson.dialogues.length > 0 && (
         <section>
-          <h2 className="mb-3 text-lg font-bold">Диалоги</h2>
+          <h2 className="mb-3 text-lg font-bold">{tr('Диалоги', 'Dialogues')}</h2>
           <div className="grid gap-2 sm:grid-cols-2">
             {lesson.dialogues.map((d) => (
               <Link
@@ -182,23 +206,26 @@ export function LessonPage() {
       {lesson.source === 'import' && (
         <section className="pt-4">
           <button className="btn-ghost btn-sm text-red-600" onClick={() => setConfirmDelete(true)}>
-            <Trash2 size={16} /> Удалить урок
+            <Trash2 size={16} /> {tr('Удалить урок', 'Delete lesson')}
           </button>
         </section>
       )}
       <ConfirmDialog
         open={confirmDelete}
         danger
-        title="Удалить урок?"
-        confirmLabel="Удалить"
+        title={tr('Удалить урок?', 'Delete lesson?')}
+        confirmLabel={tr('Удалить', 'Delete')}
         onCancel={() => setConfirmDelete(false)}
         onConfirm={async () => {
           await deleteLesson(lesson.id);
-          toast({ tone: 'success', title: 'Урок удалён' });
+          toast({ tone: 'success', title: tr('Урок удалён', 'Lesson deleted') });
           navigate('/path');
         }}
       >
-        Урок «{lesson.title}» будет удалён. Слова останутся в словаре вместе с прогрессом повторения.
+        {tr(
+          `Урок «${lesson.title}» будет удалён. Слова останутся в словаре вместе с прогрессом повторения.`,
+          `The lesson “${lesson.title}” will be deleted. Its words stay in your vocabulary along with their review progress.`,
+        )}
       </ConfirmDialog>
     </div>
   );

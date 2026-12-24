@@ -8,13 +8,14 @@ import {
   RotateCw,
   Table2,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { SpeakButton } from '@/components/SpeakButton';
 import { He, Mixed, Modal, PageHeader, ProgressBar, Segmented, cn } from '@/components/ui';
-import { LETTERS, type HebrewLetter } from '@/data/alphabet';
+import { getLetters, type HebrewLetter } from '@/data/alphabet';
 import { db } from '@/db/database';
 import { LETTER_MASTERY_THRESHOLD } from '@/db/stats';
 import { useCursiveFont } from '@/hooks/useCursiveFont';
+import { tr } from '@/i18n';
 import { ExerciseSession } from '../exercises/ExerciseSession';
 import { cloneForRetry } from '../exercises/engine/generate';
 import type { Question } from '../exercises/engine/types';
@@ -31,9 +32,11 @@ function CursiveNotice() {
     >
       <AlertTriangle className="mt-0.5 shrink-0" size={18} />
       <span>
-        Рукописный (курсивный) шрифт иврита не установлен в этой сборке. Чтобы не показывать неточные формы
-        букв, рукописные образцы и упражнения «печатная ↔ рукописная» отключены. Как добавить свободный
-        рукописный шрифт — см. <code>docs/HANDWRITING.md</code>.
+        {tr(
+          'Рукописный (курсивный) шрифт иврита не установлен в этой сборке. Чтобы не показывать неточные формы букв, рукописные образцы и упражнения «печатная ↔ рукописная» отключены. Как добавить свободный рукописный шрифт — см.',
+          'The Hebrew handwriting (cursive) font is not installed in this build. To avoid showing inaccurate letter shapes, handwritten samples and “print ↔ handwritten” exercises are disabled. To add a free handwriting font, see',
+        )}{' '}
+        <code>docs/HANDWRITING.md</code>.
       </span>
     </div>
   );
@@ -46,29 +49,29 @@ function LetterDetail({ l, cursive, onClose }: { l: HebrewLetter; cursive: boole
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-2xl bg-ink-50 p-4 text-center dark:bg-ink-850">
             <He className="block text-8xl">{l.letter}</He>
-            <div className="muted mt-1 text-xs">печатная</div>
+            <div className="muted mt-1 text-xs">{tr('печатная', 'printed')}</div>
           </div>
           <div className="rounded-2xl bg-ink-50 p-4 text-center dark:bg-ink-850">
             {cursive ? (
               <He className="block font-cursive text-8xl">{l.letter}</He>
             ) : (
               <div className="muted flex h-full items-center justify-center text-xs">
-                рукописный шрифт не установлен
+                {tr('рукописный шрифт не установлен', 'handwriting font not installed')}
               </div>
             )}
-            {cursive && <div className="muted mt-1 text-xs">рукописная</div>}
+            {cursive && <div className="muted mt-1 text-xs">{tr('рукописная', 'handwritten')}</div>}
           </div>
         </div>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-          <dt className="muted">Звуки</dt>
+          <dt className="muted">{tr('Звуки', 'Sounds')}</dt>
           <dd>{l.sounds.join(', ')}</dd>
-          <dt className="muted">Произношение</dt>
+          <dt className="muted">{tr('Произношение', 'Pronunciation')}</dt>
           <dd>
             <Mixed text={l.pronunciation} />
           </dd>
           {l.finalForm && (
             <>
-              <dt className="muted">Конечная форма</dt>
+              <dt className="muted">{tr('Конечная форма', 'Final form')}</dt>
               <dd>
                 <He className="text-2xl">{l.finalForm}</He>
               </dd>
@@ -76,7 +79,7 @@ function LetterDetail({ l, cursive, onClose }: { l: HebrewLetter; cursive: boole
           )}
           {l.baseLetter && (
             <>
-              <dt className="muted">Обычная форма</dt>
+              <dt className="muted">{tr('Обычная форма', 'Regular form')}</dt>
               <dd>
                 <He className="text-2xl">{l.baseLetter}</He>
               </dd>
@@ -101,11 +104,12 @@ export function AlphabetPage() {
   const cursiveStatus = useCursiveFont();
   const cursive = cursiveStatus === 'available';
   const stats = useLiveQuery(() => db.letterStats.toArray(), []);
+  const LETTERS = useMemo(() => getLetters(), []);
   const [tab, setTab] = useState<Tab>('table');
   const [detail, setDetail] = useState<HebrewLetter | null>(null);
   const [card, setCard] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [writeLetter, setWriteLetter] = useState<HebrewLetter>(LETTERS[0] as HebrewLetter);
+  const [writeLetter, setWriteLetter] = useState<HebrewLetter>(() => getLetters()[0] as HebrewLetter);
   const [guide, setGuide] = useState<'none' | 'print' | 'cursive'>('print');
   const [quiz, setQuiz] = useState<{ qs: Question[]; key: number } | null>(null);
 
@@ -121,7 +125,7 @@ export function AlphabetPage() {
       <ExerciseSession
         key={quiz.key}
         kind="alphabet"
-        title="Тренировка алфавита"
+        title={tr('Тренировка алфавита', 'Alphabet practice')}
         questions={quiz.qs}
         onExit={() => setQuiz(null)}
         onPracticeMistakes={(qs) => setQuiz({ qs: cloneForRetry(qs), key: Date.now() })}
@@ -133,30 +137,39 @@ export function AlphabetPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Алфавит" subtitle="22 буквы и 5 конечных форм. Иврит пишется справа налево." />
+      <PageHeader
+        title={tr('Алфавит', 'Alphabet')}
+        subtitle={tr(
+          '22 буквы и 5 конечных форм. Иврит пишется справа налево.',
+          '22 letters and 5 final forms. Hebrew is written right to left.',
+        )}
+      />
       <div className="card p-4">
         <div className="mb-2 flex justify-between text-sm">
-          <span className="font-semibold">Освоено букв</span>
+          <span className="font-semibold">{tr('Освоено букв', 'Letters mastered')}</span>
           <span>
             {mastered} / {LETTERS.length}
           </span>
         </div>
-        <ProgressBar value={mastered / LETTERS.length} label="Освоение алфавита" />
+        <ProgressBar value={mastered / LETTERS.length} label={tr('Освоение алфавита', 'Alphabet mastery')} />
         <p className="muted mt-2 text-xs">
-          Буква считается освоенной после {LETTER_MASTERY_THRESHOLD} правильных ответов в тренировке.
+          {tr(
+            `Буква считается освоенной после ${LETTER_MASTERY_THRESHOLD} правильных ответов в тренировке.`,
+            `A letter counts as mastered after ${LETTER_MASTERY_THRESHOLD} correct answers in practice.`,
+          )}
         </p>
       </div>
 
       <div className="overflow-x-auto">
         <Segmented
-          label="Раздел алфавита"
+          label={tr('Раздел алфавита', 'Alphabet section')}
           value={tab}
           onChange={setTab}
           options={[
-            { value: 'table', label: 'Таблица' },
-            { value: 'cards', label: 'Карточки' },
-            { value: 'quiz', label: 'Тренировка' },
-            { value: 'write', label: 'Пропись' },
+            { value: 'table', label: tr('Таблица', 'Table') },
+            { value: 'cards', label: tr('Карточки', 'Cards') },
+            { value: 'quiz', label: tr('Тренировка', 'Practice') },
+            { value: 'write', label: tr('Пропись', 'Writing') },
           ]}
         />
       </div>
@@ -177,7 +190,7 @@ export function AlphabetPage() {
                   l.isFinal && 'bg-ink-50 dark:bg-ink-850',
                   done && 'border-brand-300 dark:border-brand-800',
                 )}
-                aria-label={`${l.name}${done ? ', освоена' : ''}`}
+                aria-label={`${l.name}${done ? tr(', освоена', ', mastered') : ''}`}
               >
                 <He className="text-5xl">{l.letter}</He>
                 {cursive && (
@@ -202,19 +215,23 @@ export function AlphabetPage() {
           <button
             onClick={() => setFlipped((f) => !f)}
             className="card flex min-h-72 w-full flex-col items-center justify-center gap-3"
-            aria-label={flipped ? 'Показать букву' : 'Перевернуть карточку'}
+            aria-label={
+              flipped ? tr('Показать букву', 'Show the letter') : tr('Перевернуть карточку', 'Flip the card')
+            }
           >
             {!flipped ? (
               <>
                 <He className="text-9xl">{current.letter}</He>
                 <span className="muted flex items-center gap-1 text-sm">
-                  <RotateCw size={14} /> Нажмите, чтобы увидеть ответ
+                  <RotateCw size={14} /> {tr('Нажмите, чтобы увидеть ответ', 'Tap to see the answer')}
                 </span>
               </>
             ) : (
               <div className="animate-pop-in space-y-2 text-center">
                 <div className="text-3xl font-bold">{current.name}</div>
-                <div className="text-lg">Звук: {current.sounds.join(', ')}</div>
+                <div className="text-lg">
+                  {tr('Звук', 'Sound')}: {current.sounds.join(', ')}
+                </div>
                 <div className="muted text-sm">{current.pronunciation}</div>
                 {cursive && <He className="block font-cursive text-6xl">{current.letter}</He>}
                 <div className="text-sm">
@@ -231,7 +248,7 @@ export function AlphabetPage() {
                 setCard((c) => (c - 1 + LETTERS.length) % LETTERS.length);
                 setFlipped(false);
               }}
-              aria-label="Предыдущая буква"
+              aria-label={tr('Предыдущая буква', 'Previous letter')}
             >
               <ChevronLeft size={18} />
             </button>
@@ -244,7 +261,7 @@ export function AlphabetPage() {
                 setCard((c) => (c + 1) % LETTERS.length);
                 setFlipped(false);
               }}
-              aria-label="Следующая буква"
+              aria-label={tr('Следующая буква', 'Next letter')}
             >
               <ChevronRight size={18} />
             </button>
@@ -259,16 +276,20 @@ export function AlphabetPage() {
             onClick={() => startQuiz(['recognize'])}
           >
             <GraduationCap className="mb-2 text-brand-600" />
-            <div className="font-semibold">Узнай букву</div>
-            <div className="muted text-sm">Видите букву — выберите её название.</div>
+            <div className="font-semibold">{tr('Узнай букву', 'Recognise the letter')}</div>
+            <div className="muted text-sm">
+              {tr('Видите букву — выберите её название.', 'See a letter — choose its name.')}
+            </div>
           </button>
           <button
             className="card text-start transition hover:border-brand-300"
             onClick={() => startQuiz(['name-to-letter'])}
           >
             <Table2 className="mb-2 text-sky-600" />
-            <div className="font-semibold">Найди по названию</div>
-            <div className="muted text-sm">Видите название и звук — выберите букву.</div>
+            <div className="font-semibold">{tr('Найди по названию', 'Find by name')}</div>
+            <div className="muted text-sm">
+              {tr('Видите название и звук — выберите букву.', 'See the name and sound — choose the letter.')}
+            </div>
           </button>
           <button
             className="card text-start transition hover:border-brand-300 disabled:opacity-50"
@@ -276,9 +297,14 @@ export function AlphabetPage() {
             onClick={() => startQuiz(['print-to-hand'])}
           >
             <PenLine className="mb-2 text-violet-600" />
-            <div className="font-semibold">Печатная → рукописная</div>
+            <div className="font-semibold">{tr('Печатная → рукописная', 'Printed → handwritten')}</div>
             <div className="muted text-sm">
-              {cursive ? 'Найдите рукописную форму печатной буквы.' : 'Недоступно: нет рукописного шрифта.'}
+              {cursive
+                ? tr(
+                    'Найдите рукописную форму печатной буквы.',
+                    'Find the handwritten form of a printed letter.',
+                  )
+                : tr('Недоступно: нет рукописного шрифта.', 'Unavailable: no handwriting font.')}
             </div>
           </button>
           <button
@@ -287,9 +313,11 @@ export function AlphabetPage() {
             onClick={() => startQuiz(['hand-to-print'])}
           >
             <PenLine className="mb-2 text-rose-600" />
-            <div className="font-semibold">Рукописная → печатная</div>
+            <div className="font-semibold">{tr('Рукописная → печатная', 'Handwritten → printed')}</div>
             <div className="muted text-sm">
-              {cursive ? 'Узнайте рукописную букву.' : 'Недоступно: нет рукописного шрифта.'}
+              {cursive
+                ? tr('Узнайте рукописную букву.', 'Recognise a handwritten letter.')
+                : tr('Недоступно: нет рукописного шрифта.', 'Unavailable: no handwriting font.')}
             </div>
           </button>
           <button
@@ -302,15 +330,25 @@ export function AlphabetPage() {
               )
             }
           >
-            <div className="font-semibold">Смешанная тренировка</div>
-            <div className="muted text-sm">Все доступные типы вопросов вперемешку — 12 вопросов.</div>
+            <div className="font-semibold">{tr('Смешанная тренировка', 'Mixed practice')}</div>
+            <div className="muted text-sm">
+              {tr(
+                'Все доступные типы вопросов вперемешку — 12 вопросов.',
+                'All available question types mixed — 12 questions.',
+              )}
+            </div>
           </button>
         </div>
       )}
 
       {tab === 'write' && (
         <div className="space-y-4">
-          <div className="flex flex-wrap gap-1" dir="rtl" role="radiogroup" aria-label="Буква для прописи">
+          <div
+            className="flex flex-wrap gap-1"
+            dir="rtl"
+            role="radiogroup"
+            aria-label={tr('Буква для прописи', 'Letter to write')}
+          >
             {LETTERS.map((l) => (
               <button
                 key={l.id}
@@ -328,23 +366,27 @@ export function AlphabetPage() {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-sm font-medium">Образец для обводки:</span>
+            <span className="text-sm font-medium">{tr('Образец для обводки:', 'Tracing guide:')}</span>
             <Segmented
-              label="Образец"
+              label={tr('Образец', 'Guide')}
               value={guide}
               onChange={setGuide}
               options={[
-                { value: 'none', label: 'Без образца' },
-                { value: 'print', label: 'Печатный' },
-                ...(cursive ? [{ value: 'cursive' as const, label: 'Рукописный' }] : []),
+                { value: 'none', label: tr('Без образца', 'No guide') },
+                { value: 'print', label: tr('Печатный', 'Printed') },
+                ...(cursive ? [{ value: 'cursive' as const, label: tr('Рукописный', 'Handwritten') }] : []),
               ]}
             />
           </div>
           <HandwritingCanvas letter={writeLetter.letter} guide={guide} />
           <p className="muted text-sm">
-            Пишите пальцем, стилусом или мышью. Автоматического распознавания почерка нет — сравните свой
-            вариант с образцом
-            {cursive ? '.' : ' (доступен только печатный образец).'}
+            {tr(
+              'Пишите пальцем, стилусом или мышью. Автоматического распознавания почерка нет — сравните свой вариант с образцом',
+              'Write with your finger, a stylus or a mouse. There is no automatic handwriting recognition — compare your writing with the sample',
+            )}
+            {cursive
+              ? '.'
+              : tr(' (доступен только печатный образец).', ' (only the printed sample is available).')}
           </p>
         </div>
       )}

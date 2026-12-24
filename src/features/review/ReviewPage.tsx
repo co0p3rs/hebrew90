@@ -3,12 +3,13 @@ import { Brain, CalendarClock, Dumbbell, Layers, Repeat, Sparkles, Star } from '
 import { Link } from 'react-router-dom';
 import { He, PageHeader, StatTile } from '@/components/ui';
 import { db } from '@/db/database';
-import { isDue, MASTERY_LABELS, masteryOf, sortForReview } from '@/services/srs';
+import { deepLoc, tr, trPlural } from '@/i18n';
+import { isDue, masteryLabel, masteryOf, sortForReview } from '@/services/srs';
 import { addDays, formatDayMonth, formatRelativeDue, toDateKey, weekdayShort } from '@/utils/date';
 
 export function ReviewPage() {
   const data = useLiveQuery(
-    async () => ({ words: await db.vocabulary.toArray(), reviews: await db.reviews.toArray() }),
+    async () => ({ words: deepLoc(await db.vocabulary.toArray()), reviews: await db.reviews.toArray() }),
     [],
   );
   if (!data) return null;
@@ -32,23 +33,47 @@ export function ReviewPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Умное повторение"
-        subtitle="Интервальное повторение по алгоритму SM-2: трудные слова возвращаются чаще, лёгкие — реже."
+        title={tr('Умное повторение', 'Smart review')}
+        subtitle={tr(
+          'Интервальное повторение по алгоритму SM-2: трудные слова возвращаются чаще, лёгкие — реже.',
+          'Spaced repetition with the SM-2 algorithm: hard words come back more often, easy ones less often.',
+        )}
       />
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <StatTile icon={<Repeat size={20} />} label="Пора повторить" value={due.length} tone="amber" />
-        <StatTile icon={<Brain size={20} />} label="В изучении" value={learning} tone="violet" />
-        <StatTile icon={<Sparkles size={20} />} label="Новые слова" value={newCount} tone="sky" />
+        <StatTile
+          icon={<Repeat size={20} />}
+          label={tr('Пора повторить', 'Due now')}
+          value={due.length}
+          tone="amber"
+        />
+        <StatTile
+          icon={<Brain size={20} />}
+          label={tr('В изучении', 'Learning')}
+          value={learning}
+          tone="violet"
+        />
+        <StatTile
+          icon={<Sparkles size={20} />}
+          label={tr('Новые слова', 'New words')}
+          value={newCount}
+          tone="sky"
+        />
       </div>
 
       <section className="card space-y-4">
         <div>
-          <h2 className="text-lg font-bold">Ежедневное повторение</h2>
+          <h2 className="text-lg font-bold">{tr('Ежедневное повторение', 'Daily review')}</h2>
           <p className="muted text-sm">
             {due.length > 0
-              ? `Сегодня запланировано ${due.length} слов. Сессия собирается из вашей истории ответов: сначала самые просроченные и трудные.`
-              : 'Сейчас всё повторено. Возвращайтесь позже или потренируйте трудные слова.'}
+              ? tr(
+                  `Сегодня запланировано ${due.length} слов. Сессия собирается из вашей истории ответов: сначала самые просроченные и трудные.`,
+                  `${due.length} ${trPlural(due.length, ['', '', ''], ['word', 'words'])} scheduled for today. The session is built from your answer history: most overdue and hardest first.`,
+                )
+              : tr(
+                  'Сейчас всё повторено. Возвращайтесь позже или потренируйте трудные слова.',
+                  'You’re all caught up. Come back later or practise your hard words.',
+                )}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -57,14 +82,14 @@ export function ReviewPage() {
             className={due.length ? 'btn-primary' : 'btn-secondary pointer-events-none opacity-50'}
             aria-disabled={!due.length}
           >
-            <Repeat size={18} /> Начать повторение
+            <Repeat size={18} /> {tr('Начать повторение', 'Start review')}
           </Link>
           <Link
             to="/flashcards?source=due"
             className={due.length ? 'btn-secondary' : 'btn-secondary pointer-events-none opacity-50'}
             aria-disabled={!due.length}
           >
-            <Layers size={18} /> Карточки к повторению
+            <Layers size={18} /> {tr('Карточки к повторению', 'Flashcards due')}
           </Link>
         </div>
       </section>
@@ -76,8 +101,8 @@ export function ReviewPage() {
         >
           <Dumbbell className="text-rose-500" />{' '}
           <div>
-            <div className="font-semibold">Трудные слова</div>
-            <div className="muted text-xs">Больше всего ошибок</div>
+            <div className="font-semibold">{tr('Трудные слова', 'Hard words')}</div>
+            <div className="muted text-xs">{tr('Больше всего ошибок', 'Most mistakes')}</div>
           </div>
         </Link>
         <Link
@@ -86,8 +111,13 @@ export function ReviewPage() {
         >
           <Layers className="text-sky-500" />{' '}
           <div>
-            <div className="font-semibold">Все карточки</div>
-            <div className="muted text-xs">{data.words.length} слов</div>
+            <div className="font-semibold">{tr('Все карточки', 'All flashcards')}</div>
+            <div className="muted text-xs">
+              {tr(
+                `${data.words.length} слов`,
+                `${data.words.length} ${trPlural(data.words.length, ['', '', ''], ['word', 'words'])}`,
+              )}
+            </div>
           </div>
         </Link>
         <Link
@@ -96,9 +126,14 @@ export function ReviewPage() {
         >
           <Star className="text-amber-500" />{' '}
           <div>
-            <div className="font-semibold">Избранное</div>
+            <div className="font-semibold">{tr('Избранное', 'Favourites')}</div>
             <div className="muted text-xs">
-              {favorites ? `${favorites} слов` : 'Отметьте слова звёздочкой'}
+              {favorites
+                ? tr(
+                    `${favorites} слов`,
+                    `${favorites} ${trPlural(favorites, ['', '', ''], ['word', 'words'])}`,
+                  )
+                : tr('Отметьте слова звёздочкой', 'Star words to add them')}
             </div>
           </div>
         </Link>
@@ -106,9 +141,13 @@ export function ReviewPage() {
 
       <section className="card">
         <h2 className="mb-4 flex items-center gap-2 font-bold">
-          <CalendarClock size={18} /> Предстоящие повторения
+          <CalendarClock size={18} /> {tr('Предстоящие повторения', 'Upcoming reviews')}
         </h2>
-        <div className="flex h-36 items-end gap-2" role="list" aria-label="Повторения на ближайшие 7 дней">
+        <div
+          className="flex h-36 items-end gap-2"
+          role="list"
+          aria-label={tr('Повторения на ближайшие 7 дней', 'Reviews for the next 7 days')}
+        >
           {upcoming.map((u, i) => (
             <div
               key={u.d}
@@ -121,7 +160,7 @@ export function ReviewPage() {
                 className="w-full rounded-t-xl bg-brand-400/80 dark:bg-brand-600"
                 style={{ height: `${(u.count / maxUp) * 90}px`, minHeight: u.count ? 6 : 2 }}
               />
-              <span className="muted text-xs">{i === 0 ? 'Сег.' : weekdayShort(u.d)}</span>
+              <span className="muted text-xs">{i === 0 ? tr('Сег.', 'Today') : weekdayShort(u.d)}</span>
             </div>
           ))}
         </div>
@@ -129,7 +168,7 @@ export function ReviewPage() {
 
       {due.length > 0 && (
         <section className="card">
-          <h2 className="mb-3 font-bold">Слова к повторению</h2>
+          <h2 className="mb-3 font-bold">{tr('Слова к повторению', 'Words to review')}</h2>
           <ul className="divide-y divide-ink-100 dark:divide-ink-800">
             {due.slice(0, 15).map((r) => {
               const w = byId.get(r.wordId);
@@ -139,7 +178,7 @@ export function ReviewPage() {
                   <span className="min-w-0">
                     <span className="font-medium">{w.translation}</span>
                     <span className="muted ms-2 text-xs">
-                      {MASTERY_LABELS[masteryOf(r)]} · {formatRelativeDue(r.nextReviewAt, now)}
+                      {masteryLabel(masteryOf(r))} · {formatRelativeDue(r.nextReviewAt, now)}
                     </span>
                   </span>
                   <He className="text-xl">{w.hebrew}</He>

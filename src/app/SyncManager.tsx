@@ -4,6 +4,7 @@ import { useFeedback } from '@/components/Feedback';
 import { db } from '@/db/database';
 import { syncNow } from '@/db/sync';
 import { useSyncConfig } from '@/hooks/useSyncConfig';
+import { tr } from '@/i18n';
 import { SyncError } from '@/services/gistApi';
 
 /**
@@ -41,7 +42,11 @@ export function SyncManager() {
       syncNow().catch((e: unknown) => {
         if (e instanceof SyncError && (e.kind === 'auth' || e.kind === 'scope') && !warnedAuth.current) {
           warnedAuth.current = true;
-          toast({ tone: 'error', title: 'Синхронизация с GitHub не работает', body: e.message });
+          toast({
+            tone: 'error',
+            title: tr('Синхронизация с GitHub не работает', 'GitHub sync is not working'),
+            body: e.message,
+          });
         }
       });
     };

@@ -1,5 +1,6 @@
 import { Delete, Keyboard, Space } from 'lucide-react';
 import { forwardRef, useImperativeHandle, useRef, useState, type KeyboardEvent } from 'react';
+import { tr } from '@/i18n';
 import { HEBREW_KEYBOARD_ROWS, PHYSICAL_KEY_TO_HEBREW } from '@/utils/hebrew';
 import { cn } from './ui';
 
@@ -120,7 +121,11 @@ export const HebrewInput = forwardRef<HebrewInputHandle, Props>(function HebrewI
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => setKbOpen((o) => !o)}
           className="absolute end-2 top-1/2 -translate-y-1/2 rounded-xl p-2 text-ink-500 hover:bg-ink-100 dark:hover:bg-ink-800"
-          aria-label={kbOpen ? 'Скрыть клавиатуру иврита' : 'Показать клавиатуру иврита'}
+          aria-label={
+            kbOpen
+              ? tr('Скрыть клавиатуру иврита', 'Hide Hebrew keyboard')
+              : tr('Показать клавиатуру иврита', 'Show Hebrew keyboard')
+          }
           aria-pressed={kbOpen}
         >
           <Keyboard size={20} />
@@ -128,8 +133,10 @@ export const HebrewInput = forwardRef<HebrewInputHandle, Props>(function HebrewI
       </div>
       {mapPhysical && (
         <p className="muted mt-1.5 text-xs">
-          Можно печатать с обычной клавиатуры: клавиши автоматически превращаются в буквы иврита по
-          израильской раскладке.
+          {tr(
+            'Можно печатать с обычной клавиатуры: клавиши автоматически превращаются в буквы иврита по израильской раскладке.',
+            'You can type on your regular keyboard: keys are converted to Hebrew letters using the Israeli layout.',
+          )}
         </p>
       )}
       {kbOpen && (
@@ -137,7 +144,7 @@ export const HebrewInput = forwardRef<HebrewInputHandle, Props>(function HebrewI
           className="mt-3 select-none space-y-1.5 rounded-2xl bg-ink-100 p-2 dark:bg-ink-850"
           dir="rtl"
           role="group"
-          aria-label="Клавиатура иврита"
+          aria-label={tr('Клавиатура иврита', 'Hebrew keyboard')}
         >
           {HEBREW_KEYBOARD_ROWS.map((row, i) => (
             <div key={i} className="flex justify-center gap-1">
@@ -150,7 +157,7 @@ export const HebrewInput = forwardRef<HebrewInputHandle, Props>(function HebrewI
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => insert(ch)}
                   className="hebrew h-11 min-w-0 flex-1 rounded-xl bg-white text-xl font-medium shadow-sm transition hover:bg-brand-50 active:scale-95 dark:bg-ink-900 dark:hover:bg-ink-800 sm:max-w-12"
-                  aria-label={`Буква ${ch}`}
+                  aria-label={tr(`Буква ${ch}`, `Letter ${ch}`)}
                 >
                   {ch}
                 </button>
@@ -164,7 +171,7 @@ export const HebrewInput = forwardRef<HebrewInputHandle, Props>(function HebrewI
               onMouseDown={(e) => e.preventDefault()}
               onClick={backspace}
               className="flex h-11 flex-1 items-center justify-center rounded-xl bg-white shadow-sm dark:bg-ink-900 sm:max-w-24"
-              aria-label="Стереть"
+              aria-label={tr('Стереть', 'Backspace')}
             >
               <Delete size={18} />
             </button>
@@ -174,7 +181,7 @@ export const HebrewInput = forwardRef<HebrewInputHandle, Props>(function HebrewI
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => insert(' ')}
               className="flex h-11 flex-[3] items-center justify-center rounded-xl bg-white shadow-sm dark:bg-ink-900 sm:max-w-64"
-              aria-label="Пробел"
+              aria-label={tr('Пробел', 'Space')}
             >
               <Space size={18} />
             </button>

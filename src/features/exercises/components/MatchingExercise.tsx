@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { He, cn } from '@/components/ui';
 import { useSpeech } from '@/hooks/useSpeech';
+import { tr } from '@/i18n';
 import { shuffle } from '@/utils/random';
 import type { MatchingQuestion } from '../engine/types';
 import type { ExerciseProps } from './shared';
@@ -51,7 +52,10 @@ export function MatchingExercise({
     done.current = true;
     onComplete({
       correct: mistakes.current === 0,
-      userAnswer: mistakes.current === 0 ? 'Все пары без ошибок' : `Ошибок: ${mistakes.current}`,
+      userAnswer:
+        mistakes.current === 0
+          ? tr('Все пары без ошибок', 'All pairs without mistakes')
+          : `${tr('Ошибок', 'Mistakes')}: ${mistakes.current}`,
       expected: q.pairs.map((p) => `${p.hebrew} — ${p.russian}`).join('; '),
       usedHint: false,
       mistakes: mistakes.current,
@@ -70,10 +74,13 @@ export function MatchingExercise({
   return (
     <div className="space-y-4">
       <p className="muted text-center text-sm">
-        Выберите слово на иврите и его перевод. Ошибки не блокируют — просто попробуйте снова.
+        {tr(
+          'Выберите слово на иврите и его перевод. Ошибки не блокируют — просто попробуйте снова.',
+          'Pick a Hebrew word and its translation. Mistakes don’t block you — just try again.',
+        )}
       </p>
       <div className="grid grid-cols-2 gap-3">
-        <div className="space-y-2" role="group" aria-label="Слова на иврите">
+        <div className="space-y-2" role="group" aria-label={tr('Слова на иврите', 'Hebrew words')}>
           {left.map((p) => (
             <button
               key={p.id}
@@ -90,7 +97,7 @@ export function MatchingExercise({
             </button>
           ))}
         </div>
-        <div className="space-y-2" role="group" aria-label="Переводы">
+        <div className="space-y-2" role="group" aria-label={tr('Переводы', 'Translations')}>
           {right.map((p) => (
             <button
               key={p.id}

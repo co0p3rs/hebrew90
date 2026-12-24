@@ -1,3 +1,5 @@
+import { deepLoc } from '@/i18n';
+
 export interface HebrewLetter {
   id: string;
   letter: string;
@@ -13,9 +15,16 @@ export interface HebrewLetter {
   /** For final forms: the regular letter. */
   baseLetter?: string;
   isFinal: boolean;
+  /** English overrides (name, sounds, pronunciation, example transcription/translation). */
+  en?: {
+    name?: string;
+    sounds?: string[];
+    pronunciation?: string;
+    example?: { hebrew: string; transcription: string; translation: string };
+  };
 }
 
-export const LETTERS: HebrewLetter[] = [
+const RAW_LETTERS: HebrewLetter[] = [
   {
     id: 'alef',
     letter: 'א',
@@ -301,5 +310,149 @@ export const LETTERS: HebrewLetter[] = [
   },
 ];
 
+const LETTERS_EN: Record<
+  string,
+  [
+    name: string,
+    sounds: string[],
+    pronunciation: string,
+    exampleTranscription: string,
+    exampleTranslation: string,
+  ]
+> = {
+  alef: [
+    'alef',
+    ['—', 'a', 'e', 'o', 'i', 'u'],
+    'Has no sound of its own: it carries a vowel (a, e, o, i, u).',
+    'Ába',
+    'dad',
+  ],
+  bet: [
+    'bet / vet',
+    ['b', 'v'],
+    '“B” (בּ, with a dot) or “V” (ב, without a dot). At the start of a word it is usually “b”.',
+    'Báyit',
+    'house',
+  ],
+  gimel: [
+    'gimel',
+    ['g', 'j (ג׳)'],
+    'A hard “g” as in “go”. With an apostrophe, ג׳ is “j” as in “jam” (in loanwords).',
+    'Gam',
+    'also',
+  ],
+  dalet: ['dalet', ['d'], '“D”.', 'Dag', 'fish'],
+  he: [
+    'he',
+    ['h', '— (at the end of a word)'],
+    'A light “h”, often barely heard in everyday speech. At the end of a word it is usually silent and marks an “a” or “e” vowel.',
+    'Hu',
+    'he',
+  ],
+  vav: ['vav', ['v', 'o', 'u'], 'The consonant “v” or the vowels “o” (וֹ) and “u” (וּ).', 'Véred', 'rose'],
+  zayin: [
+    'zayin',
+    ['z', 'zh (ז׳)'],
+    '“Z”. With an apostrophe, ז׳ is “zh” as in “measure” (in loanwords).',
+    'Zman',
+    'time',
+  ],
+  het: ['het', ['kh'], 'A throaty “kh”, like “ch” in Scottish “loch”.', 'Khaláv', 'milk'],
+  tet: ['tet', ['t'], '“T” (sounds the same as ת in modern Hebrew).', 'Tov', 'good'],
+  yod: [
+    'yod',
+    ['y', 'i'],
+    'The consonant “y” or the vowel “i”. The smallest letter of the alphabet.',
+    'Yam',
+    'sea',
+  ],
+  kaf: ['kaf / khaf', ['k', 'kh'], '“K” (כּ, with a dot) or “kh” (כ, without a dot).', 'Kélev', 'dog'],
+  lamed: ['lamed', ['l'], '“L”. The only letter that rises above the line.', 'Lékhem', 'bread'],
+  mem: ['mem', ['m'], '“M”.', 'Máyim', 'water'],
+  nun: ['nun', ['n'], '“N”.', 'Ner', 'candle'],
+  samekh: ['samekh', ['s'], '“S”.', 'Séfer', 'book'],
+  ayin: [
+    'ayin',
+    ['—', 'a', 'e', 'o', 'i', 'u'],
+    'For most Israelis it has no sound, like א. It carries a vowel.',
+    'Áyin',
+    'eye',
+  ],
+  pe: ['pe / fe', ['p', 'f'], '“P” (פּ, with a dot) or “F” (פ, without a dot).', 'Pe', 'mouth'],
+  tsadi: [
+    'tsadi',
+    ['ts', 'ch (צ׳)'],
+    '“Ts” as in “cats”. With an apostrophe, צ׳ is “ch” as in “chair” (in loanwords).',
+    'Tsipór',
+    'bird',
+  ],
+  qof: ['qof', ['k'], '“K” (sounds the same as כּ in modern Hebrew).', 'Kafé', 'coffee'],
+  resh: [
+    'resh',
+    ['r'],
+    'A guttural “r”, pronounced at the back of the throat (like French “r”).',
+    'Rosh',
+    'head',
+  ],
+  shin: [
+    'shin / sin',
+    ['sh', 's'],
+    '“Sh” (שׁ — dot on the right) or “s” (שׂ — dot on the left).',
+    'Shalóm',
+    'hello, peace',
+  ],
+  tav: ['tav', ['t'], '“T”.', 'Todá', 'thank you'],
+  'kaf-sofit': [
+    'final khaf',
+    ['kh', 'k (rare)'],
+    'The final form of כ — used only at the end of a word and goes below the line. Usually read “kh”.',
+    'Mélekh',
+    'king',
+  ],
+  'mem-sofit': [
+    'final mem',
+    ['m'],
+    'The final form of מ — a closed square, used only at the end of a word.',
+    'Máyim',
+    'water',
+  ],
+  'nun-sofit': [
+    'final nun',
+    ['n'],
+    'The final form of נ — a long stroke below the line, only at the end of a word.',
+    'Ben',
+    'son',
+  ],
+  'pe-sofit': [
+    'final fe',
+    ['f'],
+    'The final form of פ — goes below the line and is read “f”.',
+    'Késef',
+    'money',
+  ],
+  'tsadi-sofit': ['final tsadi', ['ts'], 'The final form of צ — goes below the line.', 'Ets', 'tree'],
+};
+
+/** All letters, with English overrides attached. */
+export const LETTERS: HebrewLetter[] = RAW_LETTERS.map((l) => {
+  const e = LETTERS_EN[l.id];
+  return e
+    ? {
+        ...l,
+        en: {
+          name: e[0],
+          sounds: e[1],
+          pronunciation: e[2],
+          example: { ...l.example, transcription: e[3], translation: e[4] },
+        },
+      }
+    : l;
+});
+
 export const REGULAR_LETTERS = LETTERS.filter((l) => !l.isFinal);
 export const FINAL_FORMS = LETTERS.filter((l) => l.isFinal);
+
+/** Letters with names/explanations in the active language. */
+export function getLetters(): HebrewLetter[] {
+  return deepLoc(LETTERS);
+}

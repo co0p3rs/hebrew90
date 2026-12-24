@@ -1,6 +1,7 @@
 import { CheckCircle2, Clock, RotateCcw, Target, Trophy, Zap } from 'lucide-react';
 import { Mixed, cn } from '@/components/ui';
 import type { SessionResult } from '@/db/progress';
+import { tr } from '@/i18n';
 import { formatDuration } from '@/utils/date';
 import { containsHebrew } from '@/utils/hebrew';
 import type { Mistake } from './ExerciseSession';
@@ -47,7 +48,9 @@ export function SessionSummary({
           {result.session.perfect ? <Trophy size={40} /> : <CheckCircle2 size={40} />}
         </div>
         <h1 className="text-2xl font-bold">
-          {result.session.perfect ? 'Идеально! Ни одной ошибки' : 'Занятие завершено!'}
+          {result.session.perfect
+            ? tr('Идеально! Ни одной ошибки', 'Perfect! No mistakes')
+            : tr('Занятие завершено!', 'Session complete!')}
         </h1>
         <p className="muted">{title}</p>
       </div>
@@ -65,19 +68,19 @@ export function SessionSummary({
           <div className="mt-1 text-2xl font-bold" data-testid="summary-accuracy">
             {acc}%
           </div>
-          <div className="muted text-xs">точность</div>
+          <div className="muted text-xs">{tr('точность', 'accuracy')}</div>
         </div>
         <div className="card p-4 text-center">
           <Clock className="mx-auto text-sky-600" size={22} />
           <div className="mt-1 text-2xl font-bold">{formatDuration(result.session.durationSec)}</div>
-          <div className="muted text-xs">время</div>
+          <div className="muted text-xs">{tr('время', 'time')}</div>
         </div>
       </div>
 
       {result.bonusBreakdown.length > 0 && (
         <div className="card space-y-1 p-4 text-sm">
           <div className="flex justify-between">
-            <span>Правильные ответы</span>
+            <span>{tr('Правильные ответы', 'Correct answers')}</span>
             <span className="font-semibold">+{answerXp} XP</span>
           </div>
           {result.bonusBreakdown.map((b) => (
@@ -91,7 +94,9 @@ export function SessionSummary({
 
       {mistakes.length > 0 && (
         <section className="card p-4">
-          <h2 className="mb-3 font-semibold">Ошибки ({mistakes.length})</h2>
+          <h2 className="mb-3 font-semibold">
+            {tr('Ошибки', 'Mistakes')} ({mistakes.length})
+          </h2>
           <ul className="divide-y divide-ink-100 dark:divide-ink-800">
             {mistakes.map((m, i) => (
               <li key={i} className="py-3 text-sm">
@@ -99,7 +104,7 @@ export function SessionSummary({
                   {m.question.kind === 'matching' ? m.question.title : <Ans text={m.question.prompt} />}
                 </div>
                 <div className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="muted">Ваш ответ:</span>
+                  <span className="muted">{tr('Ваш ответ:', 'Your answer:')}</span>
                   <Ans
                     text={m.userAnswer}
                     className="text-red-700 line-through decoration-1 dark:text-red-300"
@@ -107,7 +112,7 @@ export function SessionSummary({
                 </div>
                 {m.question.kind !== 'matching' && (
                   <div className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="muted">Правильно:</span>
+                    <span className="muted">{tr('Правильно:', 'Correct:')}</span>
                     <Ans text={m.expected} className="font-semibold text-brand-700 dark:text-brand-300" />
                   </div>
                 )}
@@ -120,16 +125,16 @@ export function SessionSummary({
       <div className="flex flex-col gap-3 sm:flex-row">
         {mistakes.length > 0 && (
           <button className="btn-secondary flex-1" onClick={onPracticeMistakes}>
-            <RotateCcw size={18} /> Повторить ошибки
+            <RotateCcw size={18} /> {tr('Повторить ошибки', 'Practise mistakes')}
           </button>
         )}
         {onRestart && (
           <button className="btn-secondary flex-1" onClick={onRestart}>
-            <RotateCcw size={18} /> Ещё раз
+            <RotateCcw size={18} /> {tr('Ещё раз', 'Again')}
           </button>
         )}
         <button className="btn-primary flex-1" onClick={onExit} autoFocus>
-          Готово
+          {tr('Готово', 'Done')}
         </button>
       </div>
     </div>

@@ -18,8 +18,9 @@ import {
 } from 'lucide-react';
 import { PageHeader, ProgressBar, cn } from '@/components/ui';
 import { db } from '@/db/database';
-import { ACHIEVEMENTS } from '@/services/achievements';
+import { ACHIEVEMENTS, achievementText } from '@/services/achievements';
 import { useOverview } from '@/hooks/useOverview';
+import { tr, trPlural } from '@/i18n';
 import { formatDateTime } from '@/utils/date';
 
 const ICONS: Record<string, LucideIcon> = {
@@ -54,22 +55,36 @@ export function AchievementsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Достижения" subtitle={`Открыто ${unlocked.length} из ${ACHIEVEMENTS.length}`} />
+      <PageHeader
+        title={tr('Достижения', 'Achievements')}
+        subtitle={tr(
+          `Открыто ${unlocked.length} из ${ACHIEVEMENTS.length}`,
+          `${unlocked.length} of ${ACHIEVEMENTS.length} unlocked`,
+        )}
+      />
       <section className="card space-y-2">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-bold">Уровень {o.level.level}</h2>
+          <h2 className="font-bold">
+            {tr('Уровень', 'Level')} {o.level.level}
+          </h2>
           <span className="muted text-sm">
             {o.totalXp} / {o.level.nextLevelXp} XP
           </span>
         </div>
-        <ProgressBar value={o.level.progress} label="Прогресс уровня" />
+        <ProgressBar value={o.level.progress} label={tr('Прогресс уровня', 'Level progress')} />
       </section>
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          ['Лучший день', `${records.bestDay} XP`],
-          ['Лучшее занятие', `${records.bestSession} XP`],
-          ['Идеальных занятий', records.perfect],
-          ['Рекорд серии', `${o.longestStreak} дн.`],
+          [tr('Лучший день', 'Best day'), `${records.bestDay} XP`],
+          [tr('Лучшее занятие', 'Best session'), `${records.bestSession} XP`],
+          [tr('Идеальных занятий', 'Perfect sessions'), records.perfect],
+          [
+            tr('Рекорд серии', 'Longest streak'),
+            tr(
+              `${o.longestStreak} дн.`,
+              `${o.longestStreak} ${trPlural(o.longestStreak, ['', '', ''], ['day', 'days'])}`,
+            ),
+          ],
         ].map(([k, v]) => (
           <div key={String(k)} className="card p-4 text-center">
             <div className="text-xl font-bold">{v}</div>
@@ -81,6 +96,7 @@ export function AchievementsPage() {
         {ACHIEVEMENTS.map((a) => {
           const got = map.get(a.id);
           const Icon = ICONS[a.icon] ?? Award;
+          const text = achievementText(a);
           return (
             <div key={a.id} className={cn('card flex items-center gap-4', !got && 'opacity-60')}>
               <div
@@ -94,8 +110,8 @@ export function AchievementsPage() {
                 {got ? <Icon size={24} /> : <Lock size={20} />}
               </div>
               <div>
-                <div className="font-semibold">{a.title}</div>
-                <div className="muted text-xs">{a.description}</div>
+                <div className="font-semibold">{text.title}</div>
+                <div className="muted text-xs">{text.description}</div>
                 {got && (
                   <div className="text-xs text-amber-700 dark:text-amber-300">
                     {formatDateTime(got.unlockedAt)}

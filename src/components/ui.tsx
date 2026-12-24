@@ -1,5 +1,6 @@
 import { X } from 'lucide-react';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { tr } from '@/i18n';
 
 export function cn(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
@@ -207,7 +208,12 @@ export function Modal({
           <h2 id={titleId} className="text-lg font-bold">
             {title}
           </h2>
-          <button data-close className="btn-ghost btn-sm -me-2 -mt-1" onClick={onClose} aria-label="Закрыть">
+          <button
+            data-close
+            className="btn-ghost btn-sm -me-2 -mt-1"
+            onClick={onClose}
+            aria-label={tr('Закрыть', 'Close')}
+          >
             <X size={18} />
           </button>
         </div>
@@ -222,7 +228,7 @@ export function ConfirmDialog({
   open,
   title,
   children,
-  confirmLabel = 'Подтвердить',
+  confirmLabel = tr('Подтвердить', 'Confirm'),
   danger,
   onConfirm,
   onCancel,
@@ -243,7 +249,7 @@ export function ConfirmDialog({
       footer={
         <>
           <button className="btn-secondary" onClick={onCancel}>
-            Отмена
+            {tr('Отмена', 'Cancel')}
           </button>
           <button className={danger ? 'btn-danger' : 'btn-primary'} onClick={onConfirm}>
             {confirmLabel}

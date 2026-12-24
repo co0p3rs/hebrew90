@@ -20,6 +20,7 @@ import { useSpeech } from '@/hooks/useSpeech';
 import { backupSummary, parseBackup, type BackupFile } from '@/services/backup';
 import { SyncSection } from './SyncSection';
 import type { ExercisePreferences, ThemePreference } from '@/types';
+import { getLang, LANGS, tr, type Lang } from '@/i18n';
 import { formatDateTime, toDateKey } from '@/utils/date';
 import { downloadJson, readFileAsText } from '@/utils/download';
 
@@ -68,20 +69,38 @@ export function SettingsPage() {
     await db.meta.put({ key: 'lastBackupAt', value: new Date().toISOString() });
     toast({
       tone: 'success',
-      title: 'Резервная копия сохранена',
-      body: 'Храните файл в надёжном месте (например, в облаке).',
+      title: tr('Резервная копия сохранена', 'Backup saved'),
+      body: tr(
+        'Храните файл в надёжном месте (например, в облаке).',
+        'Keep the file somewhere safe (for example, in cloud storage).',
+      ),
     });
   };
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Настройки" />
+      <PageHeader title={tr('Настройки', 'Settings')} />
 
-      <Section title="Профиль и цель">
+      <Section title={tr('Язык', 'Language')}>
+        <Segmented<Lang>
+          label={tr('Язык', 'Language')}
+          value={s.language}
+          onChange={(v) => void updateSettings({ language: v })}
+          options={LANGS.map((l) => ({ value: l.value, label: l.native }))}
+        />
+        <p className="muted text-sm">
+          {tr(
+            'Язык интерфейса и переводов. Иврит изучается с выбранного языка.',
+            'Interface and translation language. You learn Hebrew from the selected language.',
+          )}
+        </p>
+      </Section>
+
+      <Section title={tr('Профиль и цель', 'Profile and goal')}>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="st-name">
-              Имя
+              {tr('Имя', 'Name')}
             </label>
             <input
               id="st-name"
@@ -92,7 +111,7 @@ export function SettingsPage() {
           </div>
           <div>
             <label className="label" htmlFor="st-start">
-              Дата начала 90-дневной программы
+              {tr('Дата начала 90-дневной программы', 'Start date of the 90-day programme')}
             </label>
             <input
               id="st-start"
@@ -105,9 +124,9 @@ export function SettingsPage() {
           </div>
         </div>
         <div className="pt-2">
-          <div className="label">Ежедневная цель</div>
+          <div className="label">{tr('Ежедневная цель', 'Daily goal')}</div>
           <Segmented
-            label="Ежедневная цель"
+            label={tr('Ежедневная цель', 'Daily goal')}
             value={s.dailyGoalXp}
             onChange={(v) => void updateSettings({ dailyGoalXp: v })}
             options={[20, 50, 100, 150].map((v) => ({ value: v, label: `${v} XP` }))}
@@ -115,38 +134,44 @@ export function SettingsPage() {
         </div>
       </Section>
 
-      <Section title="Внешний вид">
-        <div className="label">Тема</div>
+      <Section title={tr('Внешний вид', 'Appearance')}>
+        <div className="label">{tr('Тема', 'Theme')}</div>
         <Segmented<ThemePreference>
-          label="Тема"
+          label={tr('Тема', 'Theme')}
           value={s.theme}
           onChange={(v) => void updateSettings({ theme: v })}
           options={[
-            { value: 'system', label: 'Как в системе' },
-            { value: 'light', label: 'Светлая' },
-            { value: 'dark', label: 'Тёмная' },
+            { value: 'system', label: tr('Как в системе', 'System') },
+            { value: 'light', label: tr('Светлая', 'Light') },
+            { value: 'dark', label: tr('Тёмная', 'Dark') },
           ]}
         />
         <Toggle
           id="st-tr"
-          label="Показывать транскрипцию"
-          description="Русская транскрипция с ударением под словами на иврите"
+          label={tr('Показывать транскрипцию', 'Show transcription')}
+          description={tr(
+            'Русская транскрипция с ударением под словами на иврите',
+            'Latin transcription with stress marks under Hebrew words',
+          )}
           checked={s.showTranscription}
           onChange={(v) => void updateSettings({ showTranscription: v })}
         />
         <Toggle
           id="st-nikud"
-          label="Показывать огласовки (никуд)"
-          description="Если они есть у слова. При проверке ответов огласовки всегда игнорируются."
+          label={tr('Показывать огласовки (никуд)', 'Show vowel marks (nikud)')}
+          description={tr(
+            'Если они есть у слова. При проверке ответов огласовки всегда игнорируются.',
+            'When the word has them. Vowel marks are always ignored when checking answers.',
+          )}
           checked={s.showNikud}
           onChange={(v) => void updateSettings({ showNikud: v })}
         />
       </Section>
 
-      <Section title="Произношение" icon={<Volume2 size={18} />}>
+      <Section title={tr('Произношение', 'Pronunciation')} icon={<Volume2 size={18} />}>
         {speech.available ? (
           <p className="text-sm">
-            Голос иврита: <strong>{speech.voiceName}</strong>
+            {tr('Голос иврита:', 'Hebrew voice:')} <strong>{speech.voiceName}</strong>
           </p>
         ) : (
           <div
@@ -156,18 +181,24 @@ export function SettingsPage() {
             <AlertTriangle size={18} className="mt-0.5 shrink-0" />
             <span>
               {speech.supported
-                ? 'В этом браузере/системе не установлен голос для иврита (he-IL).'
-                : 'Этот браузер не поддерживает синтез речи.'}{' '}
-              Упражнения на аудирование отключены — Hebrew90 намеренно не использует русский или английский
-              голос вместо иврита. Установите голос иврита в настройках системы (macOS/iOS: «Устной контент» →
-              голос Carmit; Windows: «Время и язык → Речь»; Android: Google TTS → иврит) или откройте
-              приложение в Chrome/Edge.
+                ? tr(
+                    'В этом браузере/системе не установлен голос для иврита (he-IL).',
+                    'No Hebrew voice (he-IL) is installed in this browser/system.',
+                  )
+                : tr(
+                    'Этот браузер не поддерживает синтез речи.',
+                    'This browser does not support speech synthesis.',
+                  )}{' '}
+              {tr(
+                'Упражнения на аудирование отключены — Hebrew90 намеренно не использует русский или английский голос вместо иврита. Установите голос иврита в настройках системы (macOS/iOS: «Устной контент» → голос Carmit; Windows: «Время и язык → Речь»; Android: Google TTS → иврит) или откройте приложение в Chrome/Edge.',
+                'Listening exercises are turned off: Hebrew90 deliberately never uses a Russian or English voice in place of Hebrew. Install a Hebrew voice in your system settings (macOS/iOS: “Spoken Content” → Carmit voice; Windows: “Time & Language → Speech”; Android: Google TTS → Hebrew) or open the app in Chrome/Edge.',
+              )}
             </span>
           </div>
         )}
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <label className="label mb-0" htmlFor="st-rate">
-            Скорость: {s.speechRate.toFixed(2)}×
+            {tr('Скорость:', 'Speed:')} {s.speechRate.toFixed(2)}×
           </label>
           <input
             id="st-rate"
@@ -184,50 +215,55 @@ export function SettingsPage() {
             disabled={!speech.available}
             onClick={() => void speech.speak('שלום, מה נשמע?')}
           >
-            Проверить: <He>שלום, מה נשמע?</He>
+            {tr('Проверить:', 'Test:')} <He>שלום, מה נשמע?</He>
           </button>
         </div>
       </Section>
 
-      <Section title="Упражнения">
-        <div className="label">Вопросов в занятии</div>
+      <Section title={tr('Упражнения', 'Exercises')}>
+        <div className="label">{tr('Вопросов в занятии', 'Questions per session')}</div>
         <Segmented
-          label="Вопросов в занятии"
+          label={tr('Вопросов в занятии', 'Questions per session')}
           value={s.exercise.questionsPerSession}
           onChange={(v) => ex({ questionsPerSession: v })}
           options={[8, 12, 16, 20].map((v) => ({ value: v, label: String(v) }))}
         />
         <Toggle
           id="st-listen"
-          label="Упражнения на аудирование"
-          description={speech.available ? undefined : 'Недоступно: нет голоса иврита'}
+          label={tr('Упражнения на аудирование', 'Listening exercises')}
+          description={
+            speech.available ? undefined : tr('Недоступно: нет голоса иврита', 'Unavailable: no Hebrew voice')
+          }
           checked={s.exercise.enableListening}
           onChange={(v) => ex({ enableListening: v })}
         />
         <Toggle
           id="st-type"
-          label="Письменные ответы"
-          description="Ввод слов и предложений с клавиатуры"
+          label={tr('Письменные ответы', 'Typed answers')}
+          description={tr('Ввод слов и предложений с клавиатуры', 'Type words and sentences on the keyboard')}
           checked={s.exercise.enableTyping}
           onChange={(v) => ex({ enableTyping: v })}
         />
         <Toggle
           id="st-kb"
-          label="Экранная клавиатура иврита"
-          description="Показывать по умолчанию"
+          label={tr('Экранная клавиатура иврита', 'On-screen Hebrew keyboard')}
+          description={tr('Показывать по умолчанию', 'Show by default')}
           checked={s.exercise.showHebrewKeyboard}
           onChange={(v) => ex({ showHebrewKeyboard: v })}
         />
         <Toggle
           id="st-map"
-          label="Физическая клавиатура → иврит"
-          description="Печатать на иврите с любой раскладкой: клавиши переводятся по израильской раскладке"
+          label={tr('Физическая клавиатура → иврит', 'Physical keyboard → Hebrew')}
+          description={tr(
+            'Печатать на иврите с любой раскладкой: клавиши переводятся по израильской раскладке',
+            'Type Hebrew with any layout: keys are mapped to the Israeli layout',
+          )}
           checked={s.exercise.mapPhysicalKeyboard}
           onChange={(v) => ex({ mapPhysicalKeyboard: v })}
         />
         <Toggle
           id="st-auto"
-          label="Автоматически озвучивать реплики в диалогах"
+          label={tr('Автоматически озвучивать реплики в диалогах', 'Play dialogue lines aloud automatically')}
           checked={s.exercise.autoPlayAudio}
           onChange={(v) => ex({ autoPlayAudio: v })}
         />
@@ -235,30 +271,34 @@ export function SettingsPage() {
 
       <SyncSection />
 
-      <Section title="Резервное копирование" icon={<Database size={18} />}>
+      <Section title={tr('Резервное копирование', 'Backup')} icon={<Database size={18} />}>
         <div
           className="flex items-start gap-2 rounded-2xl bg-sky-50 p-3 text-sm text-sky-900 dark:bg-sky-950/40 dark:text-sky-100"
           role="note"
         >
           <HardDrive size={18} className="mt-0.5 shrink-0" />
           <span>
-            Все данные хранятся только в этом браузере (IndexedDB). Они могут быть удалены при очистке данных
-            сайта, в приватном режиме или браузером при нехватке места. Без синхронизации через Gist (выше)
-            данные между устройствами не переносятся. Регулярно сохраняйте резервную копию — чтобы перенести
-            прогресс на другое устройство, экспортируйте копию здесь и импортируйте её там.
-            {persisted === false && ' Браузер пока не гарантирует постоянное хранение.'}
+            {tr(
+              'Все данные хранятся только в этом браузере (IndexedDB). Они могут быть удалены при очистке данных сайта, в приватном режиме или браузером при нехватке места. Без синхронизации через Gist (выше) данные между устройствами не переносятся. Регулярно сохраняйте резервную копию — чтобы перенести прогресс на другое устройство, экспортируйте копию здесь и импортируйте её там.',
+              'All data is stored only in this browser (IndexedDB). It can be deleted when site data is cleared, in private mode, or by the browser when it runs low on space. Without Gist sync (above), data does not move between devices. Save a backup regularly: to move your progress to another device, export a backup here and import it there.',
+            )}
+            {persisted === false &&
+              tr(
+                ' Браузер пока не гарантирует постоянное хранение.',
+                ' The browser does not yet guarantee persistent storage.',
+              )}
           </span>
         </div>
         <p className="muted text-sm">
-          Последняя копия:{' '}
-          {lastBackup?.value ? formatDateTime(String(lastBackup.value)) : 'ещё не создавалась'}
+          {tr('Последняя копия:', 'Last backup:')}{' '}
+          {lastBackup?.value ? formatDateTime(String(lastBackup.value)) : tr('ещё не создавалась', 'never')}
         </p>
         <div className="flex flex-wrap gap-2">
           <button className="btn-primary" onClick={() => void exportBackup()}>
-            <Download size={18} /> Экспорт полной копии
+            <Download size={18} /> {tr('Экспорт полной копии', 'Export full backup')}
           </button>
           <button className="btn-secondary" onClick={() => fileRef.current?.click()}>
-            <Upload size={18} /> Восстановить из копии
+            <Upload size={18} /> {tr('Восстановить из копии', 'Restore from backup')}
           </button>
           {persisted === false && navigator.storage?.persist && (
             <button
@@ -268,11 +308,16 @@ export function SettingsPage() {
                 setPersisted(ok);
                 toast({
                   tone: ok ? 'success' : 'info',
-                  title: ok ? 'Постоянное хранение включено' : 'Браузер отклонил запрос постоянного хранения',
+                  title: ok
+                    ? tr('Постоянное хранение включено', 'Persistent storage enabled')
+                    : tr(
+                        'Браузер отклонил запрос постоянного хранения',
+                        'The browser declined the persistent storage request',
+                      ),
                 });
               }}
             >
-              Запросить постоянное хранение
+              {tr('Запросить постоянное хранение', 'Request persistent storage')}
             </button>
           )}
         </div>
@@ -298,7 +343,7 @@ export function SettingsPage() {
             role="alert"
             className="rounded-2xl bg-red-50 p-3 text-sm text-red-800 dark:bg-red-950/50 dark:text-red-200"
           >
-            <li className="font-semibold">Файл не прошёл проверку:</li>
+            <li className="font-semibold">{tr('Файл не прошёл проверку:', 'The file failed validation:')}</li>
             {backupErrors.map((e) => (
               <li key={e}>{e}</li>
             ))}
@@ -306,35 +351,38 @@ export function SettingsPage() {
         )}
       </Section>
 
-      <Section title="Сброс" icon={<AlertTriangle size={18} />}>
+      <Section title={tr('Сброс', 'Reset')} icon={<AlertTriangle size={18} />}>
         <div className="flex flex-wrap gap-2">
           <button className="btn-secondary" onClick={() => setConfirm('progress')}>
-            <RotateCcw size={18} /> Сбросить прогресс
+            <RotateCcw size={18} /> {tr('Сбросить прогресс', 'Reset progress')}
           </button>
           <button className="btn-danger" onClick={() => setConfirm('all')}>
-            <Trash2 size={18} /> Удалить все данные
+            <Trash2 size={18} /> {tr('Удалить все данные', 'Delete all data')}
           </button>
         </div>
       </Section>
 
       <p className="muted text-center text-xs">
-        Hebrew90 · бесплатно, без рекламы, без аналитики · работает офлайн
+        {tr(
+          'Hebrew90 · бесплатно, без рекламы, без аналитики · работает офлайн',
+          'Hebrew90 · free, no ads, no analytics · works offline',
+        )}
       </p>
 
       <Modal
         open={!!pendingBackup}
         onClose={() => setPendingBackup(null)}
-        title="Восстановление из копии"
+        title={tr('Восстановление из копии', 'Restore from backup')}
         footer={
           <>
             <button className="btn-secondary" onClick={() => setPendingBackup(null)}>
-              Отмена
+              {tr('Отмена', 'Cancel')}
             </button>
             <button
               className={restoreMode === 'replace' ? 'btn-danger' : 'btn-primary'}
               onClick={() => setConfirm('restore')}
             >
-              Восстановить
+              {tr('Восстановить', 'Restore')}
             </button>
           </>
         }
@@ -344,23 +392,37 @@ export function SettingsPage() {
             const sum = backupSummary(pendingBackup);
             return (
               <div className="space-y-4 text-sm" data-testid="backup-preview">
-                <p>
-                  Копия от <strong>{formatDateTime(sum.exportedAt)}</strong>: {sum.words} слов, {sum.lessons}{' '}
-                  уроков, {sum.sessions} занятий, {sum.activeDays} дней активности, {sum.xp} XP.
-                </p>
+                {getLang() === 'en' ? (
+                  <p>
+                    Backup from <strong>{formatDateTime(sum.exportedAt)}</strong>: {sum.words} words,{' '}
+                    {sum.lessons} lessons, {sum.sessions} sessions, {sum.activeDays} active days, {sum.xp} XP.
+                  </p>
+                ) : (
+                  <p>
+                    Копия от <strong>{formatDateTime(sum.exportedAt)}</strong>: {sum.words} слов,{' '}
+                    {sum.lessons} уроков, {sum.sessions} занятий, {sum.activeDays} дней активности, {sum.xp}{' '}
+                    XP.
+                  </p>
+                )}
                 <Segmented
-                  label="Режим восстановления"
+                  label={tr('Режим восстановления', 'Restore mode')}
                   value={restoreMode}
                   onChange={setRestoreMode}
                   options={[
-                    { value: 'merge', label: 'Объединить' },
-                    { value: 'replace', label: 'Заменить всё' },
+                    { value: 'merge', label: tr('Объединить', 'Merge') },
+                    { value: 'replace', label: tr('Заменить всё', 'Replace all') },
                   ]}
                 />
                 <p className="muted">
                   {restoreMode === 'merge'
-                    ? 'Объединение добавит недостающие данные из копии и сохранит текущие. Для каждого слова останется самый свежий прогресс повторения.'
-                    : 'Замена удалит все текущие данные на этом устройстве и заменит их данными из копии.'}
+                    ? tr(
+                        'Объединение добавит недостающие данные из копии и сохранит текущие. Для каждого слова останется самый свежий прогресс повторения.',
+                        'Merging adds missing data from the backup and keeps your current data. Each word keeps its most recent review progress.',
+                      )
+                    : tr(
+                        'Замена удалит все текущие данные на этом устройстве и заменит их данными из копии.',
+                        'Replacing deletes all current data on this device and replaces it with the backup.',
+                      )}
                 </p>
               </div>
             );
@@ -370,54 +432,76 @@ export function SettingsPage() {
       <ConfirmDialog
         open={confirm === 'restore'}
         danger={restoreMode === 'replace'}
-        title={restoreMode === 'replace' ? 'Заменить все данные?' : 'Объединить с копией?'}
-        confirmLabel={restoreMode === 'replace' ? 'Заменить' : 'Объединить'}
+        title={
+          restoreMode === 'replace'
+            ? tr('Заменить все данные?', 'Replace all data?')
+            : tr('Объединить с копией?', 'Merge with the backup?')
+        }
+        confirmLabel={restoreMode === 'replace' ? tr('Заменить', 'Replace') : tr('Объединить', 'Merge')}
         onCancel={() => setConfirm(null)}
         onConfirm={async () => {
           if (!pendingBackup) return;
           try {
             await restoreBackup(pendingBackup, restoreMode);
-            toast({ tone: 'success', title: 'Данные восстановлены' });
+            toast({ tone: 'success', title: tr('Данные восстановлены', 'Data restored') });
           } catch (e) {
-            toast({ tone: 'error', title: 'Ошибка восстановления', body: (e as Error).message });
+            toast({
+              tone: 'error',
+              title: tr('Ошибка восстановления', 'Restore failed'),
+              body: (e as Error).message,
+            });
           }
           setConfirm(null);
           setPendingBackup(null);
         }}
       >
         {restoreMode === 'replace'
-          ? 'Текущие данные будут удалены без возможности восстановления. Рекомендуем сначала экспортировать текущую копию.'
-          : 'Данные из копии будут добавлены к текущим.'}
+          ? tr(
+              'Текущие данные будут удалены без возможности восстановления. Рекомендуем сначала экспортировать текущую копию.',
+              'Your current data will be permanently deleted. We recommend exporting a backup first.',
+            )
+          : tr(
+              'Данные из копии будут добавлены к текущим.',
+              'Data from the backup will be added to your current data.',
+            )}
       </ConfirmDialog>
       <ConfirmDialog
         open={confirm === 'progress'}
         danger
-        title="Сбросить прогресс?"
-        confirmLabel="Сбросить"
+        title={tr('Сбросить прогресс?', 'Reset progress?')}
+        confirmLabel={tr('Сбросить', 'Reset')}
         onCancel={() => setConfirm(null)}
         onConfirm={async () => {
           await resetProgress();
           setConfirm(null);
-          toast({ tone: 'success', title: 'Прогресс сброшен' });
+          toast({ tone: 'success', title: tr('Прогресс сброшен', 'Progress reset') });
         }}
       >
-        Будут удалены XP, серии, история ответов, интервалы повторения, достижения и прохождение уроков.
-        Словарь, уроки и настройки останутся.
+        {tr(
+          'Будут удалены XP, серии, история ответов, интервалы повторения, достижения и прохождение уроков. Словарь, уроки и настройки останутся.',
+          'XP, streaks, answer history, review intervals, achievements and lesson completion will be deleted. Vocabulary, lessons and settings will stay.',
+        )}
       </ConfirmDialog>
       <ConfirmDialog
         open={confirm === 'all'}
         danger
-        title="Удалить все данные?"
-        confirmLabel="Удалить всё"
+        title={tr('Удалить все данные?', 'Delete all data?')}
+        confirmLabel={tr('Удалить всё', 'Delete everything')}
         onCancel={() => setConfirm(null)}
         onConfirm={async () => {
           await resetAllData();
           setConfirm(null);
-          toast({ tone: 'success', title: 'Все данные удалены', body: 'Встроенный урок 1 восстановлен.' });
+          toast({
+            tone: 'success',
+            title: tr('Все данные удалены', 'All data deleted'),
+            body: tr('Встроенный урок 1 восстановлен.', 'Built-in lesson 1 has been restored.'),
+          });
         }}
       >
-        Будут удалены все слова, импортированные уроки, прогресс и настройки. Действие необратимо. Встроенный
-        урок 1 будет создан заново.
+        {tr(
+          'Будут удалены все слова, импортированные уроки, прогресс и настройки. Действие необратимо. Встроенный урок 1 будет создан заново.',
+          'All words, imported lessons, progress and settings will be deleted. This cannot be undone. Built-in lesson 1 will be recreated.',
+        )}
       </ConfirmDialog>
     </div>
   );

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { Trophy, X } from 'lucide-react';
-import type { AchievementDef } from '@/services/achievements';
+import { tr } from '@/i18n';
+import { achievementText, type AchievementDef } from '@/services/achievements';
 import { cn } from './ui';
 
 interface Toast {
@@ -42,9 +43,14 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
     (list: AchievementDef[]) => {
       if (!list.length) return;
       celebrate();
-      list.forEach((a) =>
-        toast({ tone: 'achievement', title: `Достижение: ${a.title}`, body: a.description }),
-      );
+      list.forEach((a) => {
+        const { title, description } = achievementText(a);
+        toast({
+          tone: 'achievement',
+          title: tr(`Достижение: ${title}`, `Achievement: ${title}`),
+          body: description,
+        });
+      });
     },
     [celebrate, toast],
   );
@@ -85,7 +91,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
             <button
               className="opacity-60 hover:opacity-100"
               onClick={() => dismiss(t.id)}
-              aria-label="Закрыть уведомление"
+              aria-label={tr('Закрыть уведомление', 'Dismiss notification')}
             >
               <X size={16} />
             </button>

@@ -284,6 +284,46 @@ test.describe('Hebrew90', () => {
     expect(patches).toBeGreaterThan(before);
   });
 
+  test('English mode: interface, lesson, vocabulary, exercises and dialogues switch to English', async ({
+    page,
+  }) => {
+    await openApp(page, '/settings');
+    await page.getByRole('radio', { name: 'English → Hebrew' }).click();
+    await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: /navigation/i }).first()).toContainText('Vocabulary');
+
+    // The choice survives a reload.
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+
+    await page.goto('./#/lesson/lesson-001');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Greetings and Small Talk');
+    await expect(page.getByText('Tired', { exact: true })).toBeVisible();
+    await expect(page.getByText(/doesn't have an English translation/)).toHaveCount(0);
+
+    await page.goto('./#/vocabulary');
+    await page.getByRole('searchbox').fill('coffee');
+    await expect(page.getByText('Coffee', { exact: true })).toBeVisible();
+
+    // Choice practice: Hebrew → English or English → Hebrew.
+    await page.goto('./#/session/practice?mode=choice&words=word-tired');
+    const radios = page.getByRole('radio');
+    await expect(radios.first()).toBeVisible();
+    const tiredOption = page.getByRole('radio', { name: /Tired|עייף/ });
+    await tiredOption.first().click();
+    await page.getByRole('button', { name: 'Check' }).click();
+    await expect(page.getByText('Correct!')).toBeVisible();
+
+    await page.goto('./#/conversations/dlg-coffee');
+    await expect(page.getByText('Barista').first()).toBeVisible();
+    await expect(page.getByText('Shalóm! Ma tirtsé?')).toBeVisible();
+
+    // Switch back to Russian.
+    await page.goto('./#/settings');
+    await page.getByRole('radio', { name: 'Русский → иврит' }).click();
+    await expect(page.getByRole('heading', { name: 'Настройки', level: 1 })).toBeVisible();
+  });
+
   test('works offline after the first load', async ({ page, context }) => {
     await openApp(page);
     await page.evaluate(async () => {

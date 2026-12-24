@@ -4,6 +4,7 @@ import { sentenceToTiles } from '@/services/answers';
 import { normalizeHebrew } from '@/utils/hebrew';
 import { normalizeRussian } from '@/utils/russian';
 import { sample, shuffle, shuffleAvoidingAdjacent, type Rng } from '@/utils/random';
+import { tr } from '@/i18n';
 import type { BuilderQuestion, ChoiceQuestion, MatchingQuestion, Question, TypeQuestion } from './types';
 
 export interface GenerationOptions {
@@ -72,7 +73,7 @@ export function mcHebrewToRussian(
     id: qid('mc-he-ru', w.id),
     type: 'mc-he-ru',
     wordIds: [w.id],
-    title: 'Выберите перевод',
+    title: tr('Выберите перевод', 'Choose the translation'),
     prompt: w.hebrew,
     promptLang: 'he',
     promptSub: w.transcription,
@@ -96,14 +97,14 @@ export function mcRussianToHebrew(
     id: qid('mc-ru-he', w.id),
     type: 'mc-ru-he',
     wordIds: [w.id],
-    title: 'Выберите слово на иврите',
+    title: tr('Выберите слово на иврите', 'Choose the Hebrew word'),
     prompt: w.translation,
     promptLang: 'ru',
     audio: w.hebrew,
     options: shuffle([w.hebrew, ...d.map((x) => x.hebrew)], rng),
     optionsLang: 'he',
     answer: w.hebrew,
-    hint: `Транскрипция: ${w.transcription}`,
+    hint: `${tr('Транскрипция', 'Transcription')}: ${w.transcription}`,
     explanation: `${w.hebrew} — ${w.transcription}`,
   };
 }
@@ -116,15 +117,20 @@ export function writeHebrew(w: VocabularyItem): TypeQuestion {
     id: qid('write-he', w.id),
     type: 'write-he',
     wordIds: [w.id],
-    title: 'Напишите на иврите',
+    title: tr('Напишите на иврите', 'Type in Hebrew'),
     prompt: w.translation,
     promptLang: 'ru',
     answerLang: 'he',
     audio: w.hebrew,
     accepted,
     displayAnswer: w.hebrew,
-    hint: `Транскрипция: ${w.transcription}`,
-    explanation: genderOf(w) ? 'Пишите форму мужского рода, если не указано иное.' : w.notes,
+    hint: `${tr('Транскрипция', 'Transcription')}: ${w.transcription}`,
+    explanation: genderOf(w)
+      ? tr(
+          'Пишите форму мужского рода, если не указано иное.',
+          'Use the masculine form unless stated otherwise.',
+        )
+      : w.notes,
   };
 }
 
@@ -134,7 +140,7 @@ export function writeRussian(w: VocabularyItem): TypeQuestion {
     id: qid('write-ru', w.id),
     type: 'write-ru',
     wordIds: [w.id],
-    title: 'Напишите перевод',
+    title: tr('Напишите перевод', 'Type the translation'),
     prompt: w.hebrew,
     promptLang: 'he',
     promptSub: w.transcription,
@@ -142,7 +148,7 @@ export function writeRussian(w: VocabularyItem): TypeQuestion {
     audio: w.hebrew,
     accepted: [w.translation, ...w.acceptedTranslations],
     displayAnswer: w.translation,
-    hint: `Начинается на «${w.translation.slice(0, 1)}»`,
+    hint: tr(`Начинается на «${w.translation.slice(0, 1)}»`, `Starts with “${w.translation.slice(0, 1)}”`),
     explanation: w.notes,
   };
 }
@@ -156,7 +162,9 @@ export function listeningChoose(w: VocabularyItem, pool: VocabularyItem[], rng: 
     id: qid('listening-choose', w.id),
     type: 'listening-choose',
     wordIds: [w.id],
-    title: asHebrew ? 'Послушайте и выберите слово' : 'Послушайте и выберите перевод',
+    title: asHebrew
+      ? tr('Послушайте и выберите слово', 'Listen and choose the word')
+      : tr('Послушайте и выберите перевод', 'Listen and choose the translation'),
     prompt: w.hebrew,
     promptLang: 'he',
     promptSub: w.transcription,
@@ -183,7 +191,7 @@ export function listeningType(
     id: qid('listening-type', ref),
     type: 'listening-type',
     wordIds,
-    title: 'Напишите, что услышали',
+    title: tr('Напишите, что услышали', 'Type what you hear'),
     prompt: text,
     promptLang: 'he',
     promptSub: transcription,
@@ -192,8 +200,8 @@ export function listeningType(
     audio: text,
     accepted: [text],
     displayAnswer: text,
-    explanation: `Перевод: ${translation}`,
-    hint: transcription ? `Транскрипция: ${transcription}` : undefined,
+    explanation: `${tr('Перевод', 'Translation')}: ${translation}`,
+    hint: transcription ? `${tr('Транскрипция', 'Transcription')}: ${transcription}` : undefined,
   };
 }
 
@@ -210,14 +218,20 @@ export function genderQuestion(w: VocabularyItem, rng: Rng): ChoiceQuestion | nu
       id: qid('gender-form', w.id),
       type: 'gender-form',
       wordIds: [w.id],
-      title: 'Мужской или женский род',
-      prompt: `${wantFem ? 'Женщина' : 'Мужчина'} говорит «${w.translation.toLowerCase()}» (${w.hebrew}). Как это звучит?`,
+      title: tr('Мужской или женский род', 'Masculine or feminine'),
+      prompt: tr(
+        `${wantFem ? 'Женщина' : 'Мужчина'} говорит «${w.translation.toLowerCase()}» (${w.hebrew}). Как это звучит?`,
+        `${wantFem ? 'A woman' : 'A man'} says “${w.translation.toLowerCase()}” (${w.hebrew}). How does it sound?`,
+      ),
       promptLang: 'ru',
       options: shuffle([m.transcription, f.transcription], rng),
       optionsLang: 'ru',
       answer: wantFem ? f.transcription : m.transcription,
       audio: undefined,
-      explanation: `${w.hebrew} пишется одинаково в обоих родах: ${m.transcription} (м.р.) / ${f.transcription} (ж.р.).`,
+      explanation: tr(
+        `${w.hebrew} пишется одинаково в обоих родах: ${m.transcription} (м.р.) / ${f.transcription} (ж.р.).`,
+        `${w.hebrew} is spelled the same in both genders: ${m.transcription} (m.) / ${f.transcription} (f.).`,
+      ),
     };
   }
   const wantFem = rng() < 0.5;
@@ -226,14 +240,20 @@ export function genderQuestion(w: VocabularyItem, rng: Rng): ChoiceQuestion | nu
     id: qid('gender-form', w.id),
     type: 'gender-form',
     wordIds: [w.id],
-    title: 'Мужской или женский род',
-    prompt: `${wantFem ? 'Говорит женщина' : 'Говорит мужчина'}. Выберите форму слова «${w.translation.toLowerCase()}».`,
+    title: tr('Мужской или женский род', 'Masculine or feminine'),
+    prompt: tr(
+      `${wantFem ? 'Говорит женщина' : 'Говорит мужчина'}. Выберите форму слова «${w.translation.toLowerCase()}».`,
+      `${wantFem ? 'A woman is speaking' : 'A man is speaking'}. Choose the form of “${w.translation.toLowerCase()}”.`,
+    ),
     promptLang: 'ru',
     options: shuffle([m.hebrew, f.hebrew], rng),
     optionsLang: 'he',
     answer: wantFem ? f.hebrew : m.hebrew,
     audio: wantFem ? f.hebrew : m.hebrew,
-    explanation: `Мужской род: ${m.hebrew} (${m.transcription}), женский: ${f.hebrew} (${f.transcription}).`,
+    explanation: tr(
+      `Мужской род: ${m.hebrew} (${m.transcription}), женский: ${f.hebrew} (${f.transcription}).`,
+      `Masculine: ${m.hebrew} (${m.transcription}), feminine: ${f.hebrew} (${f.transcription}).`,
+    ),
   };
 }
 
@@ -256,7 +276,7 @@ export function matchingQuestion(words: VocabularyItem[], rng: Rng, max = 5): Ma
     id: qid('matching', chosen.map((w) => w.id).join('+')),
     type: 'matching',
     wordIds: chosen.map((w) => w.id),
-    title: 'Соедините пары',
+    title: tr('Соедините пары', 'Match the pairs'),
     pairs: chosen.map((w) => ({ id: w.id, hebrew: w.hebrew, russian: w.translation, wordId: w.id })),
   };
 }
@@ -274,7 +294,7 @@ export function builderFromSentence(s: LessonSentence, pool: VocabularyItem[], r
     id: qid('sentence-builder', s.id),
     type: 'sentence-builder',
     wordIds: [],
-    title: 'Составьте предложение',
+    title: tr('Составьте предложение', 'Build the sentence'),
     prompt: s.translation,
     tiles: shuffle([...tiles, ...extras], rng),
     accepted: [s.hebrew, ...(s.alternativeHebrew ?? [])],
@@ -290,7 +310,7 @@ export function translateSentenceToRussian(s: LessonSentence): TypeQuestion {
     id: qid('write-ru', s.id),
     type: 'write-ru',
     wordIds: [],
-    title: 'Переведите предложение',
+    title: tr('Переведите предложение', 'Translate the sentence'),
     prompt: s.hebrew,
     promptLang: 'he',
     promptSub: s.transcription,
@@ -333,7 +353,7 @@ export function missingWordFromSentence(
     id: qid('missing-word', s.id),
     type: 'missing-word',
     wordIds: [target.id],
-    title: 'Вставьте пропущенное слово',
+    title: tr('Вставьте пропущенное слово', 'Fill in the missing word'),
     prompt: sentence,
     promptLang: 'he',
     promptSub: s.translation,
@@ -356,7 +376,7 @@ export function fromAuthored(e: AuthoredExercise, opts: GenerationOptions): Ques
         sourceId: e.id,
         type: e.promptLang === 'he' ? 'mc-he-ru' : 'mc-ru-he',
         wordIds: [],
-        title: 'Выберите ответ',
+        title: tr('Выберите ответ', 'Choose the answer'),
         prompt: e.prompt,
         promptLang: e.promptLang,
         options: shuffle(e.options, rng),
@@ -374,7 +394,7 @@ export function fromAuthored(e: AuthoredExercise, opts: GenerationOptions): Ques
         sourceId: e.id,
         type: 'write-he',
         wordIds: [],
-        title: 'Переведите на иврит',
+        title: tr('Переведите на иврит', 'Translate into Hebrew'),
         prompt: e.prompt,
         promptLang: 'ru',
         answerLang: 'he',
@@ -392,7 +412,7 @@ export function fromAuthored(e: AuthoredExercise, opts: GenerationOptions): Ques
         sourceId: e.id,
         type: 'write-ru',
         wordIds: [],
-        title: 'Переведите на русский',
+        title: tr('Переведите на русский', 'Translate into English'),
         prompt: e.prompt,
         promptLang: 'he',
         promptSub: e.transcription,
@@ -410,7 +430,7 @@ export function fromAuthored(e: AuthoredExercise, opts: GenerationOptions): Ques
         sourceId: e.id,
         type: 'sentence-builder',
         wordIds: [],
-        title: 'Составьте предложение',
+        title: tr('Составьте предложение', 'Build the sentence'),
         prompt: e.prompt,
         tiles: shuffle([...sentenceToTiles(e.answers[0] ?? ''), ...(e.extraTiles ?? [])], rng),
         accepted: e.answers,
@@ -428,7 +448,7 @@ export function fromAuthored(e: AuthoredExercise, opts: GenerationOptions): Ques
           sourceId: e.id,
           type: 'missing-word',
           wordIds: [],
-          title: 'Вставьте пропущенное слово',
+          title: tr('Вставьте пропущенное слово', 'Fill in the missing word'),
           prompt: e.sentence,
           promptLang: 'he',
           promptSub: e.translation,
@@ -447,7 +467,7 @@ export function fromAuthored(e: AuthoredExercise, opts: GenerationOptions): Ques
         sourceId: e.id,
         type: 'missing-word',
         wordIds: [],
-        title: 'Впишите пропущенное слово',
+        title: tr('Впишите пропущенное слово', 'Type the missing word'),
         prompt: e.sentence,
         promptLang: 'he',
         promptSub: e.translation,
@@ -466,7 +486,7 @@ export function fromAuthored(e: AuthoredExercise, opts: GenerationOptions): Ques
         sourceId: e.id,
         type: 'gender-form',
         wordIds: [],
-        title: 'Мужской или женский род',
+        title: tr('Мужской или женский род', 'Masculine or feminine'),
         prompt: e.situation,
         promptLang: 'ru',
         options: shuffle(e.options, rng),
@@ -485,7 +505,7 @@ export function fromAuthored(e: AuthoredExercise, opts: GenerationOptions): Ques
           sourceId: e.id,
           type: 'listening-choose',
           wordIds: [],
-          title: 'Послушайте и выберите перевод',
+          title: tr('Послушайте и выберите перевод', 'Listen and choose the translation'),
           prompt: e.text,
           promptLang: 'he',
           hidePrompt: true,
@@ -506,7 +526,7 @@ export function fromAuthored(e: AuthoredExercise, opts: GenerationOptions): Ques
         sourceId: e.id,
         type: 'matching',
         wordIds: [],
-        title: 'Соедините пары',
+        title: tr('Соедините пары', 'Match the pairs'),
         pairs: e.pairs.map((p, i) => ({ id: `${e.id}-${i}`, hebrew: p.hebrew, russian: p.russian })),
         hint: e.hint,
         explanation: e.explanation,

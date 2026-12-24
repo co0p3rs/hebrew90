@@ -13,6 +13,7 @@ import type { UserSettings } from '@/types';
 import { createBackup, restoreBackup } from './backup';
 import { db } from './database';
 import { withDefaults } from './settings';
+import { tr } from '@/i18n';
 
 /**
  * What is synced: everything in the backup except the per-answer history (`attempts`, which only grows
@@ -65,7 +66,7 @@ export function syncNow(f?: FetchLike): Promise<SyncResult> {
 
 async function doSync(f?: FetchLike): Promise<SyncResult> {
   const cfg = readSyncConfig();
-  if (!cfg?.token) throw new SyncError('Синхронизация не настроена.', 'auth');
+  if (!cfg?.token) throw new SyncError(tr('Синхронизация не настроена.', 'Sync is not set up.'), 'auth');
   try {
     let gistId = cfg.gistId ?? (await findGist(cfg.token, f));
     let pulled = false;
@@ -77,7 +78,10 @@ async function doSync(f?: FetchLike): Promise<SyncResult> {
         const parsed = parseBackup(raw);
         if (!parsed.ok)
           throw new SyncError(
-            'Данные в Gist повреждены и не были загружены. Локальный прогресс не изменён.',
+            tr(
+              'Данные в Gist повреждены и не были загружены. Локальный прогресс не изменён.',
+              'The data in the Gist is corrupted and was not loaded. Local progress is unchanged.',
+            ),
             'format',
           );
         await restoreBackup(parsed.backup, 'merge');
@@ -104,7 +108,7 @@ async function doSync(f?: FetchLike): Promise<SyncResult> {
 /** Validate the token, remember it locally and run the first sync. */
 export async function connectGist(token: string, f?: FetchLike): Promise<SyncResult> {
   const clean = token.trim();
-  if (!clean) throw new SyncError('Вставьте токен GitHub.', 'auth');
+  if (!clean) throw new SyncError(tr('Вставьте токен GitHub.', 'Paste your GitHub token.'), 'auth');
   const login = await getLogin(clean, f);
   writeSyncConfig({ token: clean, login, gistId: null, lastSyncAt: null, lastError: null });
   try {

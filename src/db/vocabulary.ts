@@ -1,4 +1,5 @@
-import { formatPath, vocabularySchema } from '@/services/lessonSchema';
+import { formatPath, localizeMessage, vocabularySchema } from '@/services/lessonSchema';
+import { tr } from '@/i18n';
 import { mergeWords, overwriteWord, vocabFromFile, type WordDuplicatePolicy } from '@/services/lessonImport';
 import type { VocabularyItem } from '@/types';
 import { normalizeHebrew } from '@/utils/hebrew';
@@ -39,7 +40,7 @@ export async function updateWord(
 ): Promise<void> {
   await db.transaction('rw', db.vocabulary, async () => {
     const w = await db.vocabulary.get(id);
-    if (!w) throw new Error('Слово не найдено');
+    if (!w) throw new Error(tr('Слово не найдено', 'Word not found'));
     await db.vocabulary.put({
       ...w,
       ...patch,
@@ -94,7 +95,10 @@ export function parseVocabularyImport(raw: string): VocabImportPreview {
   try {
     json = JSON.parse(raw);
   } catch (e) {
-    return { words: [], errors: [`Некорректный JSON: ${(e as Error).message}`] };
+    return {
+      words: [],
+      errors: [tr(`Некорректный JSON: ${(e as Error).message}`, `Invalid JSON: ${(e as Error).message}`)],
+    };
   }
   const list: unknown[] = Array.isArray(json)
     ? json
@@ -102,14 +106,26 @@ export function parseVocabularyImport(raw: string): VocabImportPreview {
       ? (json as { words: unknown[] }).words
       : [];
   if (!list.length)
-    return { words: [], errors: ['Ожидался массив слов или файл экспорта словаря Hebrew90 (поле words).'] };
+    return {
+      words: [],
+      errors: [
+        tr(
+          'Ожидался массив слов или файл экспорта словаря Hebrew90 (поле words).',
+          'Expected an array of words or a Hebrew90 vocabulary export file (the words field).',
+        ),
+      ],
+    };
   const now = new Date().toISOString();
   const words: VocabularyItem[] = [];
   const errors: string[] = [];
   list.forEach((item, i) => {
     const res = vocabularySchema.safeParse(item);
     if (!res.success) {
-      errors.push(...res.error.issues.map((iss) => `words[${i}].${formatPath(iss.path)}: ${iss.message}`));
+      errors.push(
+        ...res.error.issues.map(
+          (iss) => `words[${i}].${formatPath(iss.path)}: ${localizeMessage(iss.message)}`,
+        ),
+      );
       return;
     }
     const w = vocabFromFile(res.data, '', 'import', now);

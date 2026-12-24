@@ -1,11 +1,12 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowLeft } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { EmptyState } from '@/components/ui';
 import { db } from '@/db/database';
 import { markLessonStarted } from '@/db/progress';
 import { useSettings } from '@/hooks/useSettings';
+import { deepLoc, tr } from '@/i18n';
 import { useSpeech } from '@/hooks/useSpeech';
 import { isDue, masteryOf, sortForReview } from '@/services/srs';
 import type { Lesson, ReviewState, SessionKind, VocabularyItem } from '@/types';
@@ -51,7 +52,16 @@ export function SessionPage() {
   }, [id, run]);
 
   // Questions are generated once per run; later live updates (e.g. review changes while answering) are ignored.
-  const frozen = data;
+  // Content (words, lesson sentences, authored exercises) is localized before questions are generated.
+  const frozen = useMemo(
+    () =>
+      data && {
+        words: deepLoc(data.words),
+        reviews: data.reviews,
+        lesson: data.lesson ? deepLoc(data.lesson) : undefined,
+      },
+    [data],
+  );
 
   useEffect(() => {
     if (!frozen || !speech.ready || questions) return;
@@ -155,7 +165,7 @@ export function SessionPage() {
       <div
         className="flex min-h-dvh items-center justify-center"
         role="status"
-        aria-label="Подготовка занятия"
+        aria-label={tr('Подготовка занятия', 'Preparing the session')}
       >
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand-200 border-t-brand-600" />
       </div>
@@ -167,14 +177,17 @@ export function SessionPage() {
       <div className="mx-auto max-w-lg p-6">
         <EmptyState
           icon={<ArrowLeft />}
-          title="Урок не найден"
+          title={tr('Урок не найден', 'Lesson not found')}
           action={
             <Link className="btn-primary" to="/path">
-              К пути обучения
+              {tr('К пути обучения', 'Back to the learning path')}
             </Link>
           }
         >
-          Возможно, урок был удалён. Импортируйте его снова на странице «Импорт уроков».
+          {tr(
+            'Возможно, урок был удалён. Импортируйте его снова на странице «Импорт уроков».',
+            'The lesson may have been deleted. Import it again on the “Import lessons” page.',
+          )}
         </EmptyState>
       </div>
     );
@@ -185,23 +198,33 @@ export function SessionPage() {
       <div className="mx-auto max-w-lg p-6">
         <EmptyState
           icon={<ArrowLeft />}
-          title={mode === 'review' ? 'Сейчас нечего повторять' : 'Нет слов для практики'}
+          title={
+            mode === 'review'
+              ? tr('Сейчас нечего повторять', 'Nothing to review right now')
+              : tr('Нет слов для практики', 'No words to practise')
+          }
           action={
             <div className="flex flex-wrap justify-center gap-2">
               <Link className="btn-secondary" to="/review">
-                Назад
+                {tr('Назад', 'Back')}
               </Link>
               {mode === 'review' && (
                 <Link className="btn-primary" to="/session/practice?filter=weak">
-                  Практика трудных слов
+                  {tr('Практика трудных слов', 'Practise difficult words')}
                 </Link>
               )}
             </div>
           }
         >
           {mode === 'review'
-            ? 'Все запланированные повторения выполнены. Новые слова появятся в повторении после первого урока, а изученные — когда подойдёт их интервал.'
-            : 'Выберите слова в словаре или пройдите урок.'}
+            ? tr(
+                'Все запланированные повторения выполнены. Новые слова появятся в повторении после первого урока, а изученные — когда подойдёт их интервал.',
+                'All scheduled reviews are done. New words join reviews after your first lesson, and learned words come back when their interval is due.',
+              )
+            : tr(
+                'Выберите слова в словаре или пройдите урок.',
+                'Pick words in the vocabulary or complete a lesson.',
+              )}
         </EmptyState>
       </div>
     );
@@ -209,12 +232,15 @@ export function SessionPage() {
 
   const title =
     kind === 'lesson'
-      ? `Урок ${frozen?.lesson?.day}: ${frozen?.lesson?.title}`
+      ? tr(
+          `Урок ${frozen?.lesson?.day}: ${frozen?.lesson?.title}`,
+          `Lesson ${frozen?.lesson?.day}: ${frozen?.lesson?.title}`,
+        )
       : kind === 'review'
-        ? 'Умное повторение'
+        ? tr('Умное повторение', 'Smart review')
         : kind === 'mistakes'
-          ? 'Работа над ошибками'
-          : 'Практика слов';
+          ? tr('Работа над ошибками', 'Mistake review')
+          : tr('Практика слов', 'Word practice');
 
   return (
     <div className="px-4">

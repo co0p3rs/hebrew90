@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { He, cn } from '@/components/ui';
+import { tr } from '@/i18n';
 import { checkSentence } from '@/services/answers';
 import type { BuilderQuestion } from '../engine/types';
 import type { ExerciseProps } from './shared';
@@ -40,7 +41,7 @@ export function BuilderExercise({
       <div
         dir="rtl"
         lang="he"
-        aria-label="Ваше предложение"
+        aria-label={tr('Ваше предложение', 'Your sentence')}
         className={cn(
           'flex min-h-20 flex-wrap content-start items-start gap-2 rounded-2xl border-2 border-dashed p-3',
           result
@@ -52,7 +53,7 @@ export function BuilderExercise({
       >
         {chosen.length === 0 && (
           <span className="muted m-auto text-sm" dir="ltr">
-            Нажимайте на слова ниже — справа налево
+            {tr('Нажимайте на слова ниже — справа налево', 'Tap the words below — right to left')}
           </span>
         )}
         {chosen.map((i) => (
@@ -62,13 +63,18 @@ export function BuilderExercise({
             disabled={locked}
             onClick={() => remove(i)}
             className="hebrew animate-pop-in rounded-xl border-2 border-ink-200 bg-white px-3 py-2 text-xl shadow-sm dark:border-ink-700 dark:bg-ink-900"
-            aria-label={`Убрать слово ${q.tiles[i]}`}
+            aria-label={`${tr('Убрать слово', 'Remove word')} ${q.tiles[i]}`}
           >
             {q.tiles[i]}
           </button>
         ))}
       </div>
-      <div dir="rtl" lang="he" className="flex flex-wrap justify-center gap-2" aria-label="Доступные слова">
+      <div
+        dir="rtl"
+        lang="he"
+        className="flex flex-wrap justify-center gap-2"
+        aria-label={tr('Доступные слова', 'Available words')}
+      >
         {q.tiles.map((t, i) => {
           const used = chosen.includes(i);
           return (
@@ -83,7 +89,9 @@ export function BuilderExercise({
                   ? 'border-ink-100 bg-ink-100 text-transparent dark:border-ink-800 dark:bg-ink-800'
                   : 'border-ink-200 bg-white shadow-sm hover:border-brand-400 dark:border-ink-700 dark:bg-ink-900',
               )}
-              aria-label={used ? 'Слово использовано' : `Добавить слово ${t}`}
+              aria-label={
+                used ? tr('Слово использовано', 'Word used') : `${tr('Добавить слово', 'Add word')} ${t}`
+              }
             >
               {t}
             </button>
@@ -92,7 +100,7 @@ export function BuilderExercise({
       </div>
       {result && !result.correct && (
         <p className="text-center">
-          <span className="muted text-sm">Правильно: </span>
+          <span className="muted text-sm">{tr('Правильно:', 'Correct:')} </span>
           <He className="text-xl font-semibold">{q.displayAnswer}</He>
         </p>
       )}

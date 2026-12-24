@@ -39,6 +39,7 @@ export function vocabFromFile(
     forms: v.forms,
     examples: v.examples,
     notes: v.notes,
+    en: v.en,
     lessonIds: [lessonId],
     favorite: false,
     source,
@@ -55,6 +56,7 @@ export function lessonFromFile(file: LessonFile, source: 'seed' | 'import', now:
     title: l.title,
     description: l.description,
     topic: l.topic,
+    en: l.en,
     grammar: l.grammar,
     vocabularyIds: l.vocabulary.map((v) => v.id),
     sentences: l.sentences,
@@ -82,6 +84,7 @@ function sameContent(a: VocabularyItem, b: VocabularyItem): boolean {
       w.forms ?? null,
       w.examples.map((e) => normalizeHebrew(e.hebrew)).sort(),
       w.notes ?? '',
+      w.en ?? null,
     ]);
   return norm(a) === norm(b);
 }
@@ -141,6 +144,7 @@ export function mergeWords(existing: VocabularyItem, incoming: VocabularyItem, n
     forms: { ...(incoming.forms ?? {}), ...(existing.forms ?? {}) },
     examples: uniqueBy([...existing.examples, ...incoming.examples], (e) => normalizeHebrew(e.hebrew)),
     notes: existing.notes ?? incoming.notes,
+    en: existing.en || incoming.en ? { ...(incoming.en ?? {}), ...(existing.en ?? {}) } : undefined,
     lessonIds: [...new Set([...existing.lessonIds, ...incoming.lessonIds])],
     updatedAt: now,
   };
@@ -197,8 +201,10 @@ export function resolveImport(
     const effective: WordDuplicatePolicy = respectUserEdits && c.existing.userEdited ? 'skip' : policy;
     if (effective === 'skip' || c.identical) {
       skipped++;
-      if (linked.lessonIds.length !== c.existing.lessonIds.length)
-        wordsToPut.push({ ...linked, updatedAt: now });
+      // A word the user edited still receives a translation into a language it does not have yet.
+      const addEn = !c.existing.en && !!c.incoming.en;
+      if (linked.lessonIds.length !== c.existing.lessonIds.length || addEn)
+        wordsToPut.push({ ...linked, ...(addEn ? { en: c.incoming.en } : {}), updatedAt: now });
     } else if (effective === 'merge') {
       merged++;
       wordsToPut.push(mergeWords(linked, c.incoming, now));

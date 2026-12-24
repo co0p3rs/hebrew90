@@ -3,6 +3,7 @@ import { XP, sessionBonus } from '@/services/gamification';
 import { initialReviewState, schedule, type Quality } from '@/services/srs';
 import type { DailyActivity, ExerciseType, SessionKind, StudySession } from '@/types';
 import { toDateKey } from '@/utils/date';
+import { tr } from '@/i18n';
 import { db } from './database';
 import { computeAchievementStats } from './stats';
 
@@ -125,15 +126,20 @@ export async function completeSession(input: SessionInput): Promise<SessionResul
 
     const breakdown: { label: string; xp: number }[] = [];
     const base = sessionBonus(input.total, input.correctFirstTry);
-    if (input.total > 0) breakdown.push({ label: 'Занятие завершено', xp: XP.sessionCompleteBonus });
-    if (base > XP.sessionCompleteBonus) breakdown.push({ label: 'Без ошибок', xp: XP.perfectSessionBonus });
+    if (input.total > 0)
+      breakdown.push({ label: tr('Занятие завершено', 'Session complete'), xp: XP.sessionCompleteBonus });
+    if (base > XP.sessionCompleteBonus)
+      breakdown.push({ label: tr('Без ошибок', 'No mistakes'), xp: XP.perfectSessionBonus });
 
     if (input.kind === 'lesson' && input.lessonId) {
       const progress = await db.lessonProgress.get(input.lessonId);
       const acc = input.total ? input.correctFirstTry / input.total : 0;
       const firstCompletion = !progress?.completionBonusAwarded;
       if (firstCompletion)
-        breakdown.push({ label: 'Первое прохождение урока', xp: XP.lessonFirstCompletionBonus });
+        breakdown.push({
+          label: tr('Первое прохождение урока', 'First lesson completion'),
+          xp: XP.lessonFirstCompletionBonus,
+        });
       await db.lessonProgress.put({
         lessonId: input.lessonId,
         startedAt: progress?.startedAt ?? input.startedAt,
@@ -144,7 +150,7 @@ export async function completeSession(input: SessionInput): Promise<SessionResul
       });
     }
     if (input.kind === 'conversation')
-      breakdown.push({ label: 'Диалог завершён', xp: XP.conversationCompleteBonus });
+      breakdown.push({ label: tr('Диалог завершён', 'Dialogue complete'), xp: XP.conversationCompleteBonus });
 
     const bonusXp = breakdown.reduce((s, b) => s + b.xp, 0);
     const date = toDateKey(now);

@@ -6,426 +6,2149 @@
     "title": "Приветствие и Small Talk",
     "description": "Как поздороваться, спросить «как дела», рассказать о своём состоянии и поддержать короткий разговор с коллегой.",
     "topic": "Приветствия",
-    "contentVersion": 1,
+    "contentVersion": 2,
     "grammar": [
       {
         "id": "g-no-copula",
         "title": "В настоящем времени нет глагола «быть»",
         "explanation": "В иврите, как и в русском, в настоящем времени связка «есть/является» не нужна. Достаточно поставить местоимение и слово-характеристику:\nאני עייף — «я уставший», то есть «я устал».\nאני עסוק — «я занят».\nСлова עייף, רעב, עסוק, שמח — прилагательные, поэтому по-русски их удобно переводить кратко: «устал», «голоден», «занят», «рад».",
         "examples": [
-          { "hebrew": "אני עייף", "hebrewNikud": "אֲנִי עָיֵף", "transcription": "Ани́ ае́ф", "translation": "Я устал" },
-          { "hebrew": "אני עסוק", "hebrewNikud": "אֲנִי עָסוּק", "transcription": "Ани́ асу́к", "translation": "Я занят" }
-        ]
+          {
+            "hebrew": "אני עייף",
+            "hebrewNikud": "אֲנִי עָיֵף",
+            "transcription": "Ани́ ае́ф",
+            "translation": "Я устал",
+            "en": {
+              "transcription": "Aní ayéf",
+              "translation": "I'm tired"
+            }
+          },
+          {
+            "hebrew": "אני עסוק",
+            "hebrewNikud": "אֲנִי עָסוּק",
+            "transcription": "Ани́ асу́к",
+            "translation": "Я занят",
+            "en": {
+              "transcription": "Aní asúk",
+              "translation": "I'm busy"
+            }
+          }
+        ],
+        "en": {
+          "title": "No verb “to be” in the present tense",
+          "explanation": "Unlike English, Hebrew does not use “am / is / are” in the present tense. Just put the pronoun and the describing word together:\nאני עייף — “I (am) tired”.\nאני עסוק — “I (am) busy”.\nעייף, רעב, עסוק, שמח are adjectives: “tired”, “hungry”, “busy”, “happy”."
+        }
       },
       {
         "id": "g-gender",
         "title": "Мужской и женский род",
         "explanation": "Прилагательные и глаголы настоящего времени согласуются с тем, кто говорит или о ком говорят.\nМужчина говорит: אני עייף (ае́ф). Женщина говорит: אני עייפה (аефа́).\nЖенский род чаще всего получает окончание ־ה (-а): עסוק → עסוקה, רעב → רעבה, צריך → צריכה.\nУ некоторых глаголов женское окончание ־ת (-ет): עובד → עובדת (овэ́дет).\nВнимание: רוצה пишется одинаково в обоих родах, но читается по-разному: роцэ́ (м.р.) и роца́ (ж.р.).\nОбращение тоже зависит от рода: אתה (ата́) — «ты» мужчине, את (ат) — «ты» женщине. Вопрос מה איתך читается «ма итха́» мужчине и «ма ита́х» женщине.",
         "examples": [
-          { "hebrew": "אני עייפה", "hebrewNikud": "אֲנִי עֲיֵפָה", "transcription": "Ани́ аефа́", "translation": "Я устала" },
-          { "hebrew": "אני עובדת בבית", "hebrewNikud": "אֲנִי עוֹבֶדֶת בַּבַּיִת", "transcription": "Ани́ овэ́дет баба́йт", "translation": "Я работаю дома (говорит женщина)" },
-          { "hebrew": "אני רוצה קפה", "hebrewNikud": "אֲנִי רוֹצָה קָפֶה", "transcription": "Ани́ роца́ кафэ́", "translation": "Я хочу кофе (говорит женщина)" }
-        ]
+          {
+            "hebrew": "אני עייפה",
+            "hebrewNikud": "אֲנִי עֲיֵפָה",
+            "transcription": "Ани́ аефа́",
+            "translation": "Я устала",
+            "en": {
+              "transcription": "Aní ayefá",
+              "translation": "I'm tired (a woman speaking)"
+            }
+          },
+          {
+            "hebrew": "אני עובדת בבית",
+            "hebrewNikud": "אֲנִי עוֹבֶדֶת בַּבַּיִת",
+            "transcription": "Ани́ овэ́дет баба́йт",
+            "translation": "Я работаю дома (говорит женщина)",
+            "en": {
+              "transcription": "Aní ovédet babáyit",
+              "translation": "I work from home (a woman speaking)"
+            }
+          },
+          {
+            "hebrew": "אני רוצה קפה",
+            "hebrewNikud": "אֲנִי רוֹצָה קָפֶה",
+            "transcription": "Ани́ роца́ кафэ́",
+            "translation": "Я хочу кофе (говорит женщина)",
+            "en": {
+              "transcription": "Aní rotsá kafé",
+              "translation": "I want coffee (a woman speaking)"
+            }
+          }
+        ],
+        "en": {
+          "title": "Masculine and feminine",
+          "explanation": "Adjectives and present-tense verbs agree with the person who is speaking or being spoken about.\nA man says: אני עייף (ayéf). A woman says: אני עייפה (ayefá).\nThe feminine usually ends in ־ה (-a): עסוק → עסוקה, רעב → רעבה, צריך → צריכה.\nSome verbs take ־ת (-et) in the feminine: עובד → עובדת (ovédet).\nNote: רוצה is spelled the same in both genders but pronounced differently: rotsé (m.) and rotsá (f.).\n“You” also depends on gender: אתה (atá) to a man, את (at) to a woman. The question מה איתך is “ma itkhá” to a man and “ma itákh” to a woman."
+        }
       },
       {
         "id": "g-negation",
         "title": "Отрицание לא",
         "explanation": "Слово לא (ло) означает и «нет», и «не». Оно ставится прямо перед словом, которое отрицается:\nאני לא עסוק — «я не занят».\nОтдельно לא — это ответ «нет».",
         "examples": [
-          { "hebrew": "אני לא עסוק היום", "hebrewNikud": "אֲנִי לֹא עָסוּק הַיּוֹם", "transcription": "Ани́ ло асу́к айо́м", "translation": "Я сегодня не занят" }
-        ]
+          {
+            "hebrew": "אני לא עסוק היום",
+            "hebrewNikud": "אֲנִי לֹא עָסוּק הַיּוֹם",
+            "transcription": "Ани́ ло асу́к айо́м",
+            "translation": "Я сегодня не занят",
+            "en": {
+              "transcription": "Aní lo asúk hayóm",
+              "translation": "I'm not busy today"
+            }
+          }
+        ],
+        "en": {
+          "title": "Negation with לא",
+          "explanation": "לא (lo) means both “no” and “not”. It goes right before the word it negates:\nאני לא עסוק — “I am not busy”.\nOn its own, לא is the answer “no”."
+        }
       },
       {
         "id": "g-prefixes",
         "title": "Приставки ו (и) и ב (в)",
         "explanation": "Короткие служебные слова в иврите пишутся слитно со следующим словом.\nו — «и»: גם → וגם (вега́м, «и тоже / и ещё»), רוצה → ורוצה (вероцэ́, «и хочу»).\nב — «в»: בית (ба́йт, «дом») → בבית (баба́йт, «в доме», то есть «дома»). Здесь ב сливается с артиклем ה, поэтому читается «ба-».",
         "examples": [
-          { "hebrew": "אני עייף מאוד וגם רעב", "hebrewNikud": "אֲנִי עָיֵף מְאוֹד וְגַם רָעֵב", "transcription": "Ани́ ае́ф мео́д вега́м раэ́в", "translation": "Я очень устал и к тому же голоден" },
-          { "hebrew": "אני עובד בבית", "hebrewNikud": "אֲנִי עוֹבֵד בַּבַּיִת", "transcription": "Ани́ овэ́д баба́йт", "translation": "Я работаю дома" }
-        ]
+          {
+            "hebrew": "אני עייף מאוד וגם רעב",
+            "hebrewNikud": "אֲנִי עָיֵף מְאוֹד וְגַם רָעֵב",
+            "transcription": "Ани́ ае́ф мео́д вега́м раэ́в",
+            "translation": "Я очень устал и к тому же голоден",
+            "en": {
+              "transcription": "Aní ayéf me'ód vegám ra'év",
+              "translation": "I'm very tired and hungry too"
+            }
+          },
+          {
+            "hebrew": "אני עובד בבית",
+            "hebrewNikud": "אֲנִי עוֹבֵד בַּבַּיִת",
+            "transcription": "Ани́ овэ́д баба́йт",
+            "translation": "Я работаю дома",
+            "en": {
+              "transcription": "Aní ovéd babáyit",
+              "translation": "I work from home"
+            }
+          }
+        ],
+        "en": {
+          "title": "The prefixes ו (and) and ב (in)",
+          "explanation": "Short words like “and” and “in” are written together with the next word.\nו — “and”: גם → וגם (vegám, “and also”), רוצה → ורוצה (verotsé, “and want”).\nב — “in”: בית (báyit, “house”) → בבית (babáyit, “in the house”, i.e. “at home”). Here ב merges with the article ה, so it is read “ba-”."
+        }
       },
       {
         "id": "g-word-order",
         "title": "Где ставить היום, עכשיו, מאוד, קצת",
         "explanation": "Слова времени היום («сегодня») и עכשיו («сейчас») обычно стоят в конце или в начале предложения: אני עסוק היום / היום אני עסוק.\nקצת («немного») обычно ставят перед прилагательным: אני קצת עייף.\nמאוד («очень») чаще ставят после прилагательного: אני עייף מאוד. В разговоре встречается и вариант מאוד עייף.",
         "examples": [
-          { "hebrew": "היום אני עסוק מאוד", "hebrewNikud": "הַיּוֹם אֲנִי עָסוּק מְאוֹד", "transcription": "Айо́м ани́ асу́к мео́д", "translation": "Сегодня я очень занят" }
-        ]
+          {
+            "hebrew": "היום אני עסוק מאוד",
+            "hebrewNikud": "הַיּוֹם אֲנִי עָסוּק מְאוֹד",
+            "transcription": "Айо́м ани́ асу́к мео́д",
+            "translation": "Сегодня я очень занят",
+            "en": {
+              "transcription": "Hayóm aní asúk me'ód",
+              "translation": "Today I'm very busy"
+            }
+          }
+        ],
+        "en": {
+          "title": "Where to put היום, עכשיו, מאוד, קצת",
+          "explanation": "The time words היום (“today”) and עכשיו (“now”) usually go at the end or at the beginning of the sentence: אני עסוק היום / היום אני עסוק.\nקצת (“a little”) usually goes before the adjective: אני קצת עייף.\nמאוד (“very”) usually goes after the adjective: אני עייף מאוד. In speech you will also hear מאוד עייף."
+        }
       }
     ],
     "vocabulary": [
       {
-        "id": "word-tired", "hebrew": "עייף", "hebrewNikud": "עָיֵף", "transcription": "Ае́ф", "translation": "Уставший",
-        "acceptedTranslations": ["уставший", "устал", "усталый"], "partOfSpeech": "adjective", "category": "Состояние",
+        "id": "word-tired",
+        "hebrew": "עייף",
+        "hebrewNikud": "עָיֵף",
+        "transcription": "Ае́ф",
+        "translation": "Уставший",
+        "acceptedTranslations": [
+          "уставший",
+          "устал",
+          "усталый"
+        ],
+        "partOfSpeech": "adjective",
+        "category": "Состояние",
         "forms": {
-          "masculine": { "hebrew": "עייף", "hebrewNikud": "עָיֵף", "transcription": "Ае́ф" },
-          "feminine": { "hebrew": "עייפה", "hebrewNikud": "עֲיֵפָה", "transcription": "Аефа́" },
-          "masculinePlural": { "hebrew": "עייפים", "hebrewNikud": "עֲיֵפִים", "transcription": "Аефи́м" },
-          "femininePlural": { "hebrew": "עייפות", "hebrewNikud": "עֲיֵפוֹת", "transcription": "Аефо́т" }
+          "masculine": {
+            "hebrew": "עייף",
+            "hebrewNikud": "עָיֵף",
+            "transcription": "Ае́ф",
+            "en": {
+              "transcription": "Ayéf"
+            }
+          },
+          "feminine": {
+            "hebrew": "עייפה",
+            "hebrewNikud": "עֲיֵפָה",
+            "transcription": "Аефа́",
+            "en": {
+              "transcription": "Ayefá"
+            }
+          },
+          "masculinePlural": {
+            "hebrew": "עייפים",
+            "hebrewNikud": "עֲיֵפִים",
+            "transcription": "Аефи́м",
+            "en": {
+              "transcription": "Ayefím"
+            }
+          },
+          "femininePlural": {
+            "hebrew": "עייפות",
+            "hebrewNikud": "עֲיֵפוֹת",
+            "transcription": "Аефо́т",
+            "en": {
+              "transcription": "Ayefót"
+            }
+          }
         },
-        "examples": [{ "hebrew": "אני קצת עייף", "hebrewNikud": "אֲנִי קְצָת עָיֵף", "transcription": "Ани́ кцат ае́ф", "translation": "Я немного устал" }]
+        "examples": [
+          {
+            "hebrew": "אני קצת עייף",
+            "hebrewNikud": "אֲנִי קְצָת עָיֵף",
+            "transcription": "Ани́ кцат ае́ф",
+            "translation": "Я немного устал",
+            "en": {
+              "transcription": "Aní ktsat ayéf",
+              "translation": "I'm a little tired"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Ayéf",
+          "translation": "Tired",
+          "acceptedTranslations": [
+            "tired",
+            "weary"
+          ],
+          "category": "Feelings & states"
+        }
       },
       {
-        "id": "word-hungry", "hebrew": "רעב", "hebrewNikud": "רָעֵב", "transcription": "Раэ́в", "translation": "Голодный",
-        "acceptedTranslations": ["голодный", "голоден", "хочу есть"], "partOfSpeech": "adjective", "category": "Состояние",
+        "id": "word-hungry",
+        "hebrew": "רעב",
+        "hebrewNikud": "רָעֵב",
+        "transcription": "Раэ́в",
+        "translation": "Голодный",
+        "acceptedTranslations": [
+          "голодный",
+          "голоден",
+          "хочу есть"
+        ],
+        "partOfSpeech": "adjective",
+        "category": "Состояние",
         "forms": {
-          "masculine": { "hebrew": "רעב", "hebrewNikud": "רָעֵב", "transcription": "Раэ́в" },
-          "feminine": { "hebrew": "רעבה", "hebrewNikud": "רְעֵבָה", "transcription": "Реэва́" },
-          "masculinePlural": { "hebrew": "רעבים", "hebrewNikud": "רְעֵבִים", "transcription": "Реэви́м" },
-          "femininePlural": { "hebrew": "רעבות", "hebrewNikud": "רְעֵבוֹת", "transcription": "Реэво́т" }
+          "masculine": {
+            "hebrew": "רעב",
+            "hebrewNikud": "רָעֵב",
+            "transcription": "Раэ́в",
+            "en": {
+              "transcription": "Ra'év"
+            }
+          },
+          "feminine": {
+            "hebrew": "רעבה",
+            "hebrewNikud": "רְעֵבָה",
+            "transcription": "Реэва́",
+            "en": {
+              "transcription": "Re'evá"
+            }
+          },
+          "masculinePlural": {
+            "hebrew": "רעבים",
+            "hebrewNikud": "רְעֵבִים",
+            "transcription": "Реэви́м",
+            "en": {
+              "transcription": "Re'evím"
+            }
+          },
+          "femininePlural": {
+            "hebrew": "רעבות",
+            "hebrewNikud": "רְעֵבוֹת",
+            "transcription": "Реэво́т",
+            "en": {
+              "transcription": "Re'evót"
+            }
+          }
         },
-        "examples": [{ "hebrew": "אני עייף מאוד וגם רעב", "hebrewNikud": "אֲנִי עָיֵף מְאוֹד וְגַם רָעֵב", "transcription": "Ани́ ае́ф мео́д вега́м раэ́в", "translation": "Я очень устал и к тому же голоден" }]
+        "examples": [
+          {
+            "hebrew": "אני עייף מאוד וגם רעב",
+            "hebrewNikud": "אֲנִי עָיֵף מְאוֹד וְגַם רָעֵב",
+            "transcription": "Ани́ ае́ф мео́д вега́м раэ́в",
+            "translation": "Я очень устал и к тому же голоден",
+            "en": {
+              "transcription": "Aní ayéf me'ód vegám ra'év",
+              "translation": "I'm very tired and hungry too"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Ra'év",
+          "translation": "Hungry",
+          "acceptedTranslations": [
+            "hungry"
+          ],
+          "category": "Feelings & states"
+        }
       },
       {
-        "id": "word-busy", "hebrew": "עסוק", "hebrewNikud": "עָסוּק", "transcription": "Асу́к", "translation": "Занятой",
-        "acceptedTranslations": ["занятой", "занят"], "partOfSpeech": "adjective", "category": "Состояние",
+        "id": "word-busy",
+        "hebrew": "עסוק",
+        "hebrewNikud": "עָסוּק",
+        "transcription": "Асу́к",
+        "translation": "Занятой",
+        "acceptedTranslations": [
+          "занятой",
+          "занят"
+        ],
+        "partOfSpeech": "adjective",
+        "category": "Состояние",
         "forms": {
-          "masculine": { "hebrew": "עסוק", "hebrewNikud": "עָסוּק", "transcription": "Асу́к" },
-          "feminine": { "hebrew": "עסוקה", "hebrewNikud": "עֲסוּקָה", "transcription": "Асука́" },
-          "masculinePlural": { "hebrew": "עסוקים", "hebrewNikud": "עֲסוּקִים", "transcription": "Асуки́м" },
-          "femininePlural": { "hebrew": "עסוקות", "hebrewNikud": "עֲסוּקוֹת", "transcription": "Асуко́т" }
+          "masculine": {
+            "hebrew": "עסוק",
+            "hebrewNikud": "עָסוּק",
+            "transcription": "Асу́к",
+            "en": {
+              "transcription": "Asúk"
+            }
+          },
+          "feminine": {
+            "hebrew": "עסוקה",
+            "hebrewNikud": "עֲסוּקָה",
+            "transcription": "Асука́",
+            "en": {
+              "transcription": "Asuká"
+            }
+          },
+          "masculinePlural": {
+            "hebrew": "עסוקים",
+            "hebrewNikud": "עֲסוּקִים",
+            "transcription": "Асуки́м",
+            "en": {
+              "transcription": "Asukím"
+            }
+          },
+          "femininePlural": {
+            "hebrew": "עסוקות",
+            "hebrewNikud": "עֲסוּקוֹת",
+            "transcription": "Асуко́т",
+            "en": {
+              "transcription": "Asukót"
+            }
+          }
         },
-        "examples": [{ "hebrew": "אני עסוק מאוד היום", "hebrewNikud": "אֲנִי עָסוּק מְאוֹד הַיּוֹם", "transcription": "Ани́ асу́к мео́д айо́м", "translation": "Я сегодня очень занят" }]
+        "examples": [
+          {
+            "hebrew": "אני עסוק מאוד היום",
+            "hebrewNikud": "אֲנִי עָסוּק מְאוֹד הַיּוֹם",
+            "transcription": "Ани́ асу́к мео́д айо́м",
+            "translation": "Я сегодня очень занят",
+            "en": {
+              "transcription": "Aní asúk me'ód hayóm",
+              "translation": "I'm very busy today"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Asúk",
+          "translation": "Busy",
+          "acceptedTranslations": [
+            "busy"
+          ],
+          "category": "Feelings & states"
+        }
       },
       {
-        "id": "word-happy", "hebrew": "שמח", "hebrewNikud": "שָׂמֵחַ", "transcription": "Самэ́ах", "translation": "Радостный",
-        "acceptedTranslations": ["радостный", "рад", "весёлый", "счастливый"], "partOfSpeech": "adjective", "category": "Состояние",
+        "id": "word-happy",
+        "hebrew": "שמח",
+        "hebrewNikud": "שָׂמֵחַ",
+        "transcription": "Самэ́ах",
+        "translation": "Радостный",
+        "acceptedTranslations": [
+          "радостный",
+          "рад",
+          "весёлый",
+          "счастливый"
+        ],
+        "partOfSpeech": "adjective",
+        "category": "Состояние",
         "forms": {
-          "masculine": { "hebrew": "שמח", "hebrewNikud": "שָׂמֵחַ", "transcription": "Самэ́ах" },
-          "feminine": { "hebrew": "שמחה", "hebrewNikud": "שְׂמֵחָה", "transcription": "Смеха́" },
-          "masculinePlural": { "hebrew": "שמחים", "hebrewNikud": "שְׂמֵחִים", "transcription": "Смехи́м" },
-          "femininePlural": { "hebrew": "שמחות", "hebrewNikud": "שְׂמֵחוֹת", "transcription": "Смехо́т" }
+          "masculine": {
+            "hebrew": "שמח",
+            "hebrewNikud": "שָׂמֵחַ",
+            "transcription": "Самэ́ах",
+            "en": {
+              "transcription": "Saméakh"
+            }
+          },
+          "feminine": {
+            "hebrew": "שמחה",
+            "hebrewNikud": "שְׂמֵחָה",
+            "transcription": "Смеха́",
+            "en": {
+              "transcription": "Smekhá"
+            }
+          },
+          "masculinePlural": {
+            "hebrew": "שמחים",
+            "hebrewNikud": "שְׂמֵחִים",
+            "transcription": "Смехи́м",
+            "en": {
+              "transcription": "Smekhím"
+            }
+          },
+          "femininePlural": {
+            "hebrew": "שמחות",
+            "hebrewNikud": "שְׂמֵחוֹת",
+            "transcription": "Смехо́т",
+            "en": {
+              "transcription": "Smekhót"
+            }
+          }
         },
         "notes": "Буква ש здесь читается как «с» (син). Существительное שִׂמְחָה (симха́) — «радость» — не путать с формой женского рода שְׂמֵחָה (смеха́).",
-        "examples": [{ "hebrew": "אני שמח היום", "hebrewNikud": "אֲנִי שָׂמֵחַ הַיּוֹם", "transcription": "Ани́ самэ́ах айо́м", "translation": "Я сегодня рад" }]
+        "examples": [
+          {
+            "hebrew": "אני שמח היום",
+            "hebrewNikud": "אֲנִי שָׂמֵחַ הַיּוֹם",
+            "transcription": "Ани́ самэ́ах айо́м",
+            "translation": "Я сегодня рад",
+            "en": {
+              "transcription": "Aní saméakh hayóm",
+              "translation": "I'm happy today"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Saméakh",
+          "translation": "Happy",
+          "acceptedTranslations": [
+            "happy",
+            "glad",
+            "joyful",
+            "cheerful"
+          ],
+          "category": "Feelings & states",
+          "notes": "Here ש is read as “s” (sin). The noun שִׂמְחָה (simkhá) “joy” is a different word from the feminine form שְׂמֵחָה (smekhá)."
+        }
       },
       {
-        "id": "word-want", "hebrew": "רוצה", "hebrewNikud": "רוֹצֶה", "transcription": "Роцэ́", "translation": "Хочу",
-        "acceptedTranslations": ["хочу", "хочет", "хочешь", "хотеть", "хотящий"], "partOfSpeech": "verb", "category": "Глаголы",
+        "id": "word-want",
+        "hebrew": "רוצה",
+        "hebrewNikud": "רוֹצֶה",
+        "transcription": "Роцэ́",
+        "translation": "Хочу",
+        "acceptedTranslations": [
+          "хочу",
+          "хочет",
+          "хочешь",
+          "хотеть",
+          "хотящий"
+        ],
+        "partOfSpeech": "verb",
+        "category": "Глаголы",
         "forms": {
-          "masculine": { "hebrew": "רוצה", "hebrewNikud": "רוֹצֶה", "transcription": "Роцэ́" },
-          "feminine": { "hebrew": "רוצה", "hebrewNikud": "רוֹצָה", "transcription": "Роца́" },
-          "masculinePlural": { "hebrew": "רוצים", "hebrewNikud": "רוֹצִים", "transcription": "Роци́м" },
-          "femininePlural": { "hebrew": "רוצות", "hebrewNikud": "רוֹצוֹת", "transcription": "Роцо́т" }
+          "masculine": {
+            "hebrew": "רוצה",
+            "hebrewNikud": "רוֹצֶה",
+            "transcription": "Роцэ́",
+            "en": {
+              "transcription": "Rotsé"
+            }
+          },
+          "feminine": {
+            "hebrew": "רוצה",
+            "hebrewNikud": "רוֹצָה",
+            "transcription": "Роца́",
+            "en": {
+              "transcription": "Rotsá"
+            }
+          },
+          "masculinePlural": {
+            "hebrew": "רוצים",
+            "hebrewNikud": "רוֹצִים",
+            "transcription": "Роци́м",
+            "en": {
+              "transcription": "Rotsím"
+            }
+          },
+          "femininePlural": {
+            "hebrew": "רוצות",
+            "hebrewNikud": "רוֹצוֹת",
+            "transcription": "Роцо́т",
+            "en": {
+              "transcription": "Rotsót"
+            }
+          }
         },
         "notes": "Мужской и женский род пишутся одинаково (רוצה), различаются только произношением: роцэ́ / роца́.",
-        "examples": [{ "hebrew": "אני רוצה קפה", "hebrewNikud": "אֲנִי רוֹצֶה קָפֶה", "transcription": "Ани́ роцэ́ кафэ́", "translation": "Я хочу кофе" }]
+        "examples": [
+          {
+            "hebrew": "אני רוצה קפה",
+            "hebrewNikud": "אֲנִי רוֹצֶה קָפֶה",
+            "transcription": "Ани́ роцэ́ кафэ́",
+            "translation": "Я хочу кофе",
+            "en": {
+              "transcription": "Aní rotsé kafé",
+              "translation": "I want coffee"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Rotsé",
+          "translation": "Want",
+          "acceptedTranslations": [
+            "want",
+            "wants",
+            "i want",
+            "to want"
+          ],
+          "category": "Verbs",
+          "notes": "Masculine and feminine are spelled the same (רוצה) and differ only in pronunciation: rotsé / rotsá."
+        }
       },
       {
-        "id": "word-work", "hebrew": "עובד", "hebrewNikud": "עוֹבֵד", "transcription": "Овэ́д", "translation": "Работаю",
-        "acceptedTranslations": ["работаю", "работает", "работаешь", "работать", "работник"], "partOfSpeech": "verb", "category": "Глаголы",
+        "id": "word-work",
+        "hebrew": "עובד",
+        "hebrewNikud": "עוֹבֵד",
+        "transcription": "Овэ́д",
+        "translation": "Работаю",
+        "acceptedTranslations": [
+          "работаю",
+          "работает",
+          "работаешь",
+          "работать",
+          "работник"
+        ],
+        "partOfSpeech": "verb",
+        "category": "Глаголы",
         "forms": {
-          "masculine": { "hebrew": "עובד", "hebrewNikud": "עוֹבֵד", "transcription": "Овэ́д" },
-          "feminine": { "hebrew": "עובדת", "hebrewNikud": "עוֹבֶדֶת", "transcription": "Овэ́дет" },
-          "masculinePlural": { "hebrew": "עובדים", "hebrewNikud": "עוֹבְדִים", "transcription": "Овди́м" },
-          "femininePlural": { "hebrew": "עובדות", "hebrewNikud": "עוֹבְדוֹת", "transcription": "Овдо́т" }
+          "masculine": {
+            "hebrew": "עובד",
+            "hebrewNikud": "עוֹבֵד",
+            "transcription": "Овэ́д",
+            "en": {
+              "transcription": "Ovéd"
+            }
+          },
+          "feminine": {
+            "hebrew": "עובדת",
+            "hebrewNikud": "עוֹבֶדֶת",
+            "transcription": "Овэ́дет",
+            "en": {
+              "transcription": "Ovédet"
+            }
+          },
+          "masculinePlural": {
+            "hebrew": "עובדים",
+            "hebrewNikud": "עוֹבְדִים",
+            "transcription": "Овди́м",
+            "en": {
+              "transcription": "Ovdím"
+            }
+          },
+          "femininePlural": {
+            "hebrew": "עובדות",
+            "hebrewNikud": "עוֹבְדוֹת",
+            "transcription": "Овдо́т",
+            "en": {
+              "transcription": "Ovdót"
+            }
+          }
         },
         "notes": "Глагол настоящего времени: «работаю / работаешь / работает». Как существительное עובד означает «работник».",
-        "examples": [{ "hebrew": "אני עובד בבית היום", "hebrewNikud": "אֲנִי עוֹבֵד בַּבַּיִת הַיּוֹם", "transcription": "Ани́ овэ́д баба́йт айо́м", "translation": "Я сегодня работаю дома" }]
+        "examples": [
+          {
+            "hebrew": "אני עובד בבית היום",
+            "hebrewNikud": "אֲנִי עוֹבֵד בַּבַּיִת הַיּוֹם",
+            "transcription": "Ани́ овэ́д баба́йт айо́м",
+            "translation": "Я сегодня работаю дома",
+            "en": {
+              "transcription": "Aní ovéd babáyit hayóm",
+              "translation": "I'm working from home today"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Ovéd",
+          "translation": "Work",
+          "acceptedTranslations": [
+            "work",
+            "works",
+            "working",
+            "i work",
+            "to work",
+            "worker"
+          ],
+          "category": "Verbs",
+          "notes": "Present tense: “(I / you / he) work(s)”. As a noun, עובד means “worker”."
+        }
       },
       {
-        "id": "word-need", "hebrew": "צריך", "hebrewNikud": "צָרִיךְ", "transcription": "Цари́х", "translation": "Нужно",
-        "acceptedTranslations": ["нужно", "надо", "должен", "нужен"], "partOfSpeech": "verb", "category": "Глаголы",
+        "id": "word-need",
+        "hebrew": "צריך",
+        "hebrewNikud": "צָרִיךְ",
+        "transcription": "Цари́х",
+        "translation": "Нужно",
+        "acceptedTranslations": [
+          "нужно",
+          "надо",
+          "должен",
+          "нужен"
+        ],
+        "partOfSpeech": "verb",
+        "category": "Глаголы",
         "forms": {
-          "masculine": { "hebrew": "צריך", "hebrewNikud": "צָרִיךְ", "transcription": "Цари́х" },
-          "feminine": { "hebrew": "צריכה", "hebrewNikud": "צְרִיכָה", "transcription": "Цриха́" },
-          "masculinePlural": { "hebrew": "צריכים", "hebrewNikud": "צְרִיכִים", "transcription": "Црихи́м" },
-          "femininePlural": { "hebrew": "צריכות", "hebrewNikud": "צְרִיכוֹת", "transcription": "Црихо́т" }
+          "masculine": {
+            "hebrew": "צריך",
+            "hebrewNikud": "צָרִיךְ",
+            "transcription": "Цари́х",
+            "en": {
+              "transcription": "Tsaríkh"
+            }
+          },
+          "feminine": {
+            "hebrew": "צריכה",
+            "hebrewNikud": "צְרִיכָה",
+            "transcription": "Цриха́",
+            "en": {
+              "transcription": "Tsrikhá"
+            }
+          },
+          "masculinePlural": {
+            "hebrew": "צריכים",
+            "hebrewNikud": "צְרִיכִים",
+            "transcription": "Црихи́м",
+            "en": {
+              "transcription": "Tsrikhím"
+            }
+          },
+          "femininePlural": {
+            "hebrew": "צריכות",
+            "hebrewNikud": "צְרִיכוֹת",
+            "transcription": "Црихо́т",
+            "en": {
+              "transcription": "Tsrikhót"
+            }
+          }
         },
         "notes": "אני צריך — «мне нужно / я должен». Обратите внимание на конечную ך в мужском роде и обычную כ в женском (צריכה).",
-        "examples": [{ "hebrew": "אני צריך קפה", "hebrewNikud": "אֲנִי צָרִיךְ קָפֶה", "transcription": "Ани́ цари́х кафэ́", "translation": "Мне нужен кофе" }]
+        "examples": [
+          {
+            "hebrew": "אני צריך קפה",
+            "hebrewNikud": "אֲנִי צָרִיךְ קָפֶה",
+            "transcription": "Ани́ цари́х кафэ́",
+            "translation": "Мне нужен кофе",
+            "en": {
+              "transcription": "Aní tsaríkh kafé",
+              "translation": "I need coffee"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Tsaríkh",
+          "translation": "Need",
+          "acceptedTranslations": [
+            "need",
+            "needs",
+            "i need",
+            "have to",
+            "must",
+            "should"
+          ],
+          "category": "Verbs",
+          "notes": "אני צריך — “I need / I have to”. Note the final ך in the masculine and the regular כ in the feminine (צריכה)."
+        }
       },
       {
-        "id": "word-today", "hebrew": "היום", "hebrewNikud": "הַיּוֹם", "transcription": "Айо́м", "translation": "Сегодня",
-        "acceptedTranslations": ["сегодня"], "partOfSpeech": "adverb", "category": "Время",
+        "id": "word-today",
+        "hebrew": "היום",
+        "hebrewNikud": "הַיּוֹם",
+        "transcription": "Айо́м",
+        "translation": "Сегодня",
+        "acceptedTranslations": [
+          "сегодня"
+        ],
+        "partOfSpeech": "adverb",
+        "category": "Время",
         "notes": "Буквально «этот день»: ה (артикль) + יום (йом, «день»).",
-        "examples": [{ "hebrew": "אני לא עסוק היום", "hebrewNikud": "אֲנִי לֹא עָסוּק הַיּוֹם", "transcription": "Ани́ ло асу́к айо́м", "translation": "Я сегодня не занят" }]
+        "examples": [
+          {
+            "hebrew": "אני לא עסוק היום",
+            "hebrewNikud": "אֲנִי לֹא עָסוּק הַיּוֹם",
+            "transcription": "Ани́ ло асу́к айо́м",
+            "translation": "Я сегодня не занят",
+            "en": {
+              "transcription": "Aní lo asúk hayóm",
+              "translation": "I'm not busy today"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Hayóm",
+          "translation": "Today",
+          "acceptedTranslations": [
+            "today"
+          ],
+          "category": "Time",
+          "notes": "Literally “the day”: ה (“the”) + יום (yom, “day”)."
+        }
       },
       {
-        "id": "word-now", "hebrew": "עכשיו", "hebrewNikud": "עַכְשָׁיו", "transcription": "Ахша́в", "translation": "Сейчас",
-        "acceptedTranslations": ["сейчас", "теперь"], "partOfSpeech": "adverb", "category": "Время",
+        "id": "word-now",
+        "hebrew": "עכשיו",
+        "hebrewNikud": "עַכְשָׁיו",
+        "transcription": "Ахша́в",
+        "translation": "Сейчас",
+        "acceptedTranslations": [
+          "сейчас",
+          "теперь"
+        ],
+        "partOfSpeech": "adverb",
+        "category": "Время",
         "notes": "Буква ו в конце не читается.",
-        "examples": [{ "hebrew": "אני עסוק עכשיו", "hebrewNikud": "אֲנִי עָסוּק עַכְשָׁיו", "transcription": "Ани́ асу́к ахша́в", "translation": "Я сейчас занят" }]
+        "examples": [
+          {
+            "hebrew": "אני עסוק עכשיו",
+            "hebrewNikud": "אֲנִי עָסוּק עַכְשָׁיו",
+            "transcription": "Ани́ асу́к ахша́в",
+            "translation": "Я сейчас занят",
+            "en": {
+              "transcription": "Aní asúk akhsháv",
+              "translation": "I'm busy right now"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Akhsháv",
+          "translation": "Now",
+          "acceptedTranslations": [
+            "now",
+            "right now"
+          ],
+          "category": "Time",
+          "notes": "The final ו is silent."
+        }
       },
       {
-        "id": "word-very", "hebrew": "מאוד", "hebrewNikud": "מְאוֹד", "transcription": "Мео́д", "translation": "Очень",
-        "acceptedTranslations": ["очень"], "partOfSpeech": "adverb", "category": "Связки и наречия",
-        "examples": [{ "hebrew": "אני עייף מאוד", "hebrewNikud": "אֲנִי עָיֵף מְאוֹד", "transcription": "Ани́ ае́ф мео́д", "translation": "Я очень устал" }]
+        "id": "word-very",
+        "hebrew": "מאוד",
+        "hebrewNikud": "מְאוֹד",
+        "transcription": "Мео́д",
+        "translation": "Очень",
+        "acceptedTranslations": [
+          "очень"
+        ],
+        "partOfSpeech": "adverb",
+        "category": "Связки и наречия",
+        "examples": [
+          {
+            "hebrew": "אני עייף מאוד",
+            "hebrewNikud": "אֲנִי עָיֵף מְאוֹד",
+            "transcription": "Ани́ ае́ф мео́д",
+            "translation": "Я очень устал",
+            "en": {
+              "transcription": "Aní ayéf me'ód",
+              "translation": "I'm very tired"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Me'ód",
+          "translation": "Very",
+          "acceptedTranslations": [
+            "very",
+            "really"
+          ],
+          "category": "Connectors & adverbs"
+        }
       },
       {
-        "id": "word-a-little", "hebrew": "קצת", "hebrewNikud": "קְצָת", "transcription": "Кцат", "translation": "Немного",
-        "acceptedTranslations": ["немного", "немножко", "чуть-чуть", "слегка"], "partOfSpeech": "adverb", "category": "Связки и наречия",
-        "examples": [{ "hebrew": "אני קצת עייף", "hebrewNikud": "אֲנִי קְצָת עָיֵף", "transcription": "Ани́ кцат ае́ф", "translation": "Я немного устал" }]
+        "id": "word-a-little",
+        "hebrew": "קצת",
+        "hebrewNikud": "קְצָת",
+        "transcription": "Кцат",
+        "translation": "Немного",
+        "acceptedTranslations": [
+          "немного",
+          "немножко",
+          "чуть-чуть",
+          "слегка"
+        ],
+        "partOfSpeech": "adverb",
+        "category": "Связки и наречия",
+        "examples": [
+          {
+            "hebrew": "אני קצת עייף",
+            "hebrewNikud": "אֲנִי קְצָת עָיֵף",
+            "transcription": "Ани́ кцат ае́ф",
+            "translation": "Я немного устал",
+            "en": {
+              "transcription": "Aní ktsat ayéf",
+              "translation": "I'm a little tired"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Ktsat",
+          "translation": "A little",
+          "acceptedTranslations": [
+            "a little",
+            "a bit",
+            "a little bit",
+            "slightly"
+          ],
+          "category": "Connectors & adverbs"
+        }
       },
       {
-        "id": "word-but", "hebrew": "אבל", "hebrewNikud": "אֲבָל", "transcription": "Ава́ль", "translation": "Но",
-        "acceptedTranslations": ["но", "однако"], "partOfSpeech": "conjunction", "category": "Связки и наречия",
-        "examples": [{ "hebrew": "אני עסוק מאוד היום, אבל הכל בסדר", "hebrewNikud": "אֲנִי עָסוּק מְאוֹד הַיּוֹם, אֲבָל הַכֹּל בְּסֵדֶר", "transcription": "Ани́ асу́к мео́д айо́м, ава́ль ако́ль бесэ́дер", "translation": "Я сегодня очень занят, но всё нормально" }]
+        "id": "word-but",
+        "hebrew": "אבל",
+        "hebrewNikud": "אֲבָל",
+        "transcription": "Ава́ль",
+        "translation": "Но",
+        "acceptedTranslations": [
+          "но",
+          "однако"
+        ],
+        "partOfSpeech": "conjunction",
+        "category": "Связки и наречия",
+        "examples": [
+          {
+            "hebrew": "אני עסוק מאוד היום, אבל הכל בסדר",
+            "hebrewNikud": "אֲנִי עָסוּק מְאוֹד הַיּוֹם, אֲבָל הַכֹּל בְּסֵדֶר",
+            "transcription": "Ани́ асу́к мео́д айо́м, ава́ль ако́ль бесэ́дер",
+            "translation": "Я сегодня очень занят, но всё нормально",
+            "en": {
+              "transcription": "Aní asúk me'ód hayóm, avál hakól beséder",
+              "translation": "I'm very busy today, but everything's fine"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Avál",
+          "translation": "But",
+          "acceptedTranslations": [
+            "but",
+            "however"
+          ],
+          "category": "Connectors & adverbs"
+        }
       },
       {
-        "id": "word-also", "hebrew": "גם", "hebrewNikud": "גַּם", "transcription": "Гам", "translation": "Тоже",
-        "acceptedTranslations": ["тоже", "также"], "partOfSpeech": "adverb", "category": "Связки и наречия",
+        "id": "word-also",
+        "hebrew": "גם",
+        "hebrewNikud": "גַּם",
+        "transcription": "Гам",
+        "translation": "Тоже",
+        "acceptedTranslations": [
+          "тоже",
+          "также"
+        ],
+        "partOfSpeech": "adverb",
+        "category": "Связки и наречия",
         "notes": "Ставится перед словом, к которому относится: גם אני — «я тоже».",
-        "examples": [{ "hebrew": "גם אני עייף", "hebrewNikud": "גַּם אֲנִי עָיֵף", "transcription": "Гам ани́ ае́ф", "translation": "Я тоже устал" }]
+        "examples": [
+          {
+            "hebrew": "גם אני עייף",
+            "hebrewNikud": "גַּם אֲנִי עָיֵף",
+            "transcription": "Гам ани́ ае́ф",
+            "translation": "Я тоже устал",
+            "en": {
+              "transcription": "Gam aní ayéf",
+              "translation": "I'm tired too"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Gam",
+          "translation": "Also",
+          "acceptedTranslations": [
+            "also",
+            "too",
+            "as well"
+          ],
+          "category": "Connectors & adverbs",
+          "notes": "Goes before the word it refers to: גם אני — “me too”."
+        }
       },
       {
-        "id": "word-no", "hebrew": "לא", "hebrewNikud": "לֹא", "transcription": "Ло", "translation": "Нет, не",
-        "acceptedTranslations": ["нет", "не"], "partOfSpeech": "particle", "category": "Связки и наречия",
-        "examples": [{ "hebrew": "אני לא עסוק היום", "hebrewNikud": "אֲנִי לֹא עָסוּק הַיּוֹם", "transcription": "Ани́ ло асу́к айо́м", "translation": "Я сегодня не занят" }]
+        "id": "word-no",
+        "hebrew": "לא",
+        "hebrewNikud": "לֹא",
+        "transcription": "Ло",
+        "translation": "Нет, не",
+        "acceptedTranslations": [
+          "нет",
+          "не"
+        ],
+        "partOfSpeech": "particle",
+        "category": "Связки и наречия",
+        "examples": [
+          {
+            "hebrew": "אני לא עסוק היום",
+            "hebrewNikud": "אֲנִי לֹא עָסוּק הַיּוֹם",
+            "transcription": "Ани́ ло асу́к айо́м",
+            "translation": "Я сегодня не занят",
+            "en": {
+              "transcription": "Aní lo asúk hayóm",
+              "translation": "I'm not busy today"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Lo",
+          "translation": "No, not",
+          "acceptedTranslations": [
+            "no",
+            "not"
+          ],
+          "category": "Connectors & adverbs"
+        }
       },
       {
-        "id": "word-at-home", "hebrew": "בבית", "hebrewNikud": "בַּבַּיִת", "transcription": "Баба́йт", "translation": "Дома",
-        "acceptedTranslations": ["дома", "в доме"], "partOfSpeech": "phrase", "category": "Места",
+        "id": "word-at-home",
+        "hebrew": "בבית",
+        "hebrewNikud": "בַּבַּיִת",
+        "transcription": "Баба́йт",
+        "translation": "Дома",
+        "acceptedTranslations": [
+          "дома",
+          "в доме"
+        ],
+        "partOfSpeech": "phrase",
+        "category": "Места",
         "notes": "ב («в») + הבית («дом») = בבית. Само слово בית (ба́йт) — «дом».",
-        "examples": [{ "hebrew": "אני עובד בבית היום", "hebrewNikud": "אֲנִי עוֹבֵד בַּבַּיִת הַיּוֹם", "transcription": "Ани́ овэ́д баба́йт айо́м", "translation": "Я сегодня работаю дома" }]
+        "examples": [
+          {
+            "hebrew": "אני עובד בבית היום",
+            "hebrewNikud": "אֲנִי עוֹבֵד בַּבַּיִת הַיּוֹם",
+            "transcription": "Ани́ овэ́д баба́йт айо́м",
+            "translation": "Я сегодня работаю дома",
+            "en": {
+              "transcription": "Aní ovéd babáyit hayóm",
+              "translation": "I'm working from home today"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Babáyit",
+          "translation": "At home",
+          "acceptedTranslations": [
+            "at home",
+            "home",
+            "in the house"
+          ],
+          "category": "Places",
+          "notes": "ב (“in”) + הבית (“the house”) = בבית. The word בית (báyit) means “house, home”."
+        }
       },
       {
-        "id": "word-shalom", "hebrew": "שלום", "hebrewNikud": "שָׁלוֹם", "transcription": "Шало́м", "translation": "Привет",
-        "acceptedTranslations": ["привет", "здравствуйте", "здравствуй", "мир"], "partOfSpeech": "interjection", "category": "Приветствия",
+        "id": "word-shalom",
+        "hebrew": "שלום",
+        "hebrewNikud": "שָׁלוֹם",
+        "transcription": "Шало́м",
+        "translation": "Привет",
+        "acceptedTranslations": [
+          "привет",
+          "здравствуйте",
+          "здравствуй",
+          "мир"
+        ],
+        "partOfSpeech": "interjection",
+        "category": "Приветствия",
         "notes": "Буквально «мир». Подходит и для приветствия, и для прощания.",
-        "examples": [{ "hebrew": "שלום, מה נשמע?", "hebrewNikud": "שָׁלוֹם, מַה נִּשְׁמָע?", "transcription": "Шало́м, ма нишма́?", "translation": "Привет, как дела?" }]
+        "examples": [
+          {
+            "hebrew": "שלום, מה נשמע?",
+            "hebrewNikud": "שָׁלוֹם, מַה נִּשְׁמָע?",
+            "transcription": "Шало́м, ма нишма́?",
+            "translation": "Привет, как дела?",
+            "en": {
+              "transcription": "Shalóm, ma nishmá?",
+              "translation": "Hi, how are you?"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Shalóm",
+          "translation": "Hello",
+          "acceptedTranslations": [
+            "hello",
+            "hi",
+            "peace",
+            "goodbye",
+            "bye"
+          ],
+          "category": "Greetings",
+          "notes": "Literally “peace”. Works both as hello and goodbye."
+        }
       },
       {
-        "id": "word-good-morning", "hebrew": "בוקר טוב", "hebrewNikud": "בֹּקֶר טוֹב", "transcription": "Бо́кер тов", "translation": "Доброе утро",
-        "acceptedTranslations": ["доброе утро", "с добрым утром"], "partOfSpeech": "phrase", "category": "Приветствия",
+        "id": "word-good-morning",
+        "hebrew": "בוקר טוב",
+        "hebrewNikud": "בֹּקֶר טוֹב",
+        "transcription": "Бо́кер тов",
+        "translation": "Доброе утро",
+        "acceptedTranslations": [
+          "доброе утро",
+          "с добрым утром"
+        ],
+        "partOfSpeech": "phrase",
+        "category": "Приветствия",
         "notes": "בוקר — «утро», טוב — «хороший». Прилагательное стоит после существительного.",
-        "examples": [{ "hebrew": "בוקר טוב! מה נשמע?", "hebrewNikud": "בֹּקֶר טוֹב! מַה נִּשְׁמָע?", "transcription": "Бо́кер тов! Ма нишма́?", "translation": "Доброе утро! Как дела?" }]
+        "examples": [
+          {
+            "hebrew": "בוקר טוב! מה נשמע?",
+            "hebrewNikud": "בֹּקֶר טוֹב! מַה נִּשְׁמָע?",
+            "transcription": "Бо́кер тов! Ма нишма́?",
+            "translation": "Доброе утро! Как дела?",
+            "en": {
+              "transcription": "Bóker tov! Ma nishmá?",
+              "translation": "Good morning! How are you?"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Bóker tov",
+          "translation": "Good morning",
+          "acceptedTranslations": [
+            "good morning",
+            "morning"
+          ],
+          "category": "Greetings",
+          "notes": "בוקר — “morning”, טוב — “good”. The adjective comes after the noun."
+        }
       },
       {
-        "id": "word-ma-nishma", "hebrew": "מה נשמע", "hebrewNikud": "מַה נִּשְׁמָע", "transcription": "Ма нишма́", "translation": "Как дела?",
-        "acceptedTranslations": ["как дела", "что слышно", "как ты"], "partOfSpeech": "phrase", "category": "Приветствия",
+        "id": "word-ma-nishma",
+        "hebrew": "מה נשמע",
+        "hebrewNikud": "מַה נִּשְׁמָע",
+        "transcription": "Ма нишма́",
+        "translation": "Как дела?",
+        "acceptedTranslations": [
+          "как дела",
+          "что слышно",
+          "как ты"
+        ],
+        "partOfSpeech": "phrase",
+        "category": "Приветствия",
         "notes": "Буквально «что слышно?». Самый частый вопрос при встрече.",
-        "examples": [{ "hebrew": "היי, מה נשמע?", "hebrewNikud": "הַיי, מַה נִּשְׁמָע?", "transcription": "Хай, ма нишма́?", "translation": "Привет, как дела?" }]
+        "examples": [
+          {
+            "hebrew": "היי, מה נשמע?",
+            "hebrewNikud": "הַיי, מַה נִּשְׁמָע?",
+            "transcription": "Хай, ма нишма́?",
+            "translation": "Привет, как дела?",
+            "en": {
+              "transcription": "Hay, ma nishmá?",
+              "translation": "Hi, how are you?"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Ma nishmá",
+          "translation": "How are you?",
+          "acceptedTranslations": [
+            "how are you",
+            "how's it going",
+            "what's up",
+            "what's new"
+          ],
+          "category": "Greetings",
+          "notes": "Literally “what is heard?”. The most common question when you meet someone."
+        }
       },
       {
-        "id": "word-ma-kore", "hebrew": "מה קורה", "hebrewNikud": "מַה קּוֹרֶה", "transcription": "Ма корэ́", "translation": "Как жизнь?",
-        "acceptedTranslations": ["как жизнь", "что нового", "что происходит", "как дела"], "partOfSpeech": "phrase", "category": "Приветствия",
+        "id": "word-ma-kore",
+        "hebrew": "מה קורה",
+        "hebrewNikud": "מַה קּוֹרֶה",
+        "transcription": "Ма корэ́",
+        "translation": "Как жизнь?",
+        "acceptedTranslations": [
+          "как жизнь",
+          "что нового",
+          "что происходит",
+          "как дела"
+        ],
+        "partOfSpeech": "phrase",
+        "category": "Приветствия",
         "notes": "Буквально «что происходит?». Неформально, между знакомыми.",
-        "examples": [{ "hebrew": "מה קורה? הכל בסדר?", "hebrewNikud": "מַה קּוֹרֶה? הַכֹּל בְּסֵדֶר?", "transcription": "Ма корэ́? Ако́ль бесэ́дер?", "translation": "Как жизнь? Всё нормально?" }]
+        "examples": [
+          {
+            "hebrew": "מה קורה? הכל בסדר?",
+            "hebrewNikud": "מַה קּוֹרֶה? הַכֹּל בְּסֵדֶר?",
+            "transcription": "Ма корэ́? Ако́ль бесэ́дер?",
+            "translation": "Как жизнь? Всё нормально?",
+            "en": {
+              "transcription": "Ma koré? Hakól beséder?",
+              "translation": "What's up? Everything OK?"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Ma koré",
+          "translation": "What's up?",
+          "acceptedTranslations": [
+            "what's up",
+            "what's happening",
+            "how's it going",
+            "how are you"
+          ],
+          "category": "Greetings",
+          "notes": "Literally “what is happening?”. Informal, between friends."
+        }
       },
       {
-        "id": "word-hakol-beseder", "hebrew": "הכל בסדר", "hebrewNikud": "הַכֹּל בְּסֵדֶר", "transcription": "Ако́ль бесэ́дер", "translation": "Всё нормально",
-        "acceptedTranslations": ["всё нормально", "всё в порядке", "всё хорошо"], "partOfSpeech": "phrase", "category": "Приветствия",
+        "id": "word-hakol-beseder",
+        "hebrew": "הכל בסדר",
+        "hebrewNikud": "הַכֹּל בְּסֵדֶר",
+        "transcription": "Ако́ль бесэ́дер",
+        "translation": "Всё нормально",
+        "acceptedTranslations": [
+          "всё нормально",
+          "всё в порядке",
+          "всё хорошо"
+        ],
+        "partOfSpeech": "phrase",
+        "category": "Приветствия",
         "notes": "הכל — «всё», בסדר — «в порядке». Иногда пишется הכול.",
-        "examples": [{ "hebrew": "הכל בסדר, תודה. מה איתך?", "hebrewNikud": "הַכֹּל בְּסֵדֶר, תּוֹדָה. מָה אִתְּךָ?", "transcription": "Ако́ль бесэ́дер, тода́. Ма итха́?", "translation": "Всё нормально, спасибо. А у тебя?" }]
+        "examples": [
+          {
+            "hebrew": "הכל בסדר, תודה. מה איתך?",
+            "hebrewNikud": "הַכֹּל בְּסֵדֶר, תּוֹדָה. מָה אִתְּךָ?",
+            "transcription": "Ако́ль бесэ́дер, тода́. Ма итха́?",
+            "translation": "Всё нормально, спасибо. А у тебя?",
+            "en": {
+              "transcription": "Hakól beséder, todá. Ma itkhá?",
+              "translation": "Everything's fine, thanks. And you?"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Hakól beséder",
+          "translation": "Everything's fine",
+          "acceptedTranslations": [
+            "everything's fine",
+            "everything is fine",
+            "all good",
+            "everything is ok",
+            "all is well",
+            "it's all good"
+          ],
+          "category": "Greetings",
+          "notes": "הכל — “everything”, בסדר — “in order, OK”. Sometimes spelled הכול."
+        }
       },
       {
-        "id": "word-toda", "hebrew": "תודה", "hebrewNikud": "תּוֹדָה", "transcription": "Тода́", "translation": "Спасибо",
-        "acceptedTranslations": ["спасибо", "благодарю"], "partOfSpeech": "interjection", "category": "Приветствия",
-        "examples": [{ "hebrew": "תודה, הכל בסדר", "hebrewNikud": "תּוֹדָה, הַכֹּל בְּסֵדֶר", "transcription": "Тода́, ако́ль бесэ́дер", "translation": "Спасибо, всё нормально" }]
+        "id": "word-toda",
+        "hebrew": "תודה",
+        "hebrewNikud": "תּוֹדָה",
+        "transcription": "Тода́",
+        "translation": "Спасибо",
+        "acceptedTranslations": [
+          "спасибо",
+          "благодарю"
+        ],
+        "partOfSpeech": "interjection",
+        "category": "Приветствия",
+        "examples": [
+          {
+            "hebrew": "תודה, הכל בסדר",
+            "hebrewNikud": "תּוֹדָה, הַכֹּל בְּסֵדֶר",
+            "transcription": "Тода́, ако́ль бесэ́дер",
+            "translation": "Спасибо, всё нормально",
+            "en": {
+              "transcription": "Todá, hakól beséder",
+              "translation": "Thanks, everything's fine"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Todá",
+          "translation": "Thank you",
+          "acceptedTranslations": [
+            "thank you",
+            "thanks"
+          ],
+          "category": "Greetings"
+        }
       },
       {
-        "id": "word-sababa", "hebrew": "סבבה", "hebrewNikud": "סַבָּבָה", "transcription": "Саба́ба", "translation": "Отлично",
-        "acceptedTranslations": ["отлично", "классно", "окей", "супер", "круто", "договорились"], "partOfSpeech": "interjection", "category": "Приветствия",
+        "id": "word-sababa",
+        "hebrew": "סבבה",
+        "hebrewNikud": "סַבָּבָה",
+        "transcription": "Саба́ба",
+        "translation": "Отлично",
+        "acceptedTranslations": [
+          "отлично",
+          "классно",
+          "окей",
+          "супер",
+          "круто",
+          "договорились"
+        ],
+        "partOfSpeech": "interjection",
+        "category": "Приветствия",
         "notes": "Разговорное слово (сленг арабского происхождения): «отлично», «окей», «договорились».",
-        "examples": [{ "hebrew": "סבבה, תודה!", "hebrewNikud": "סַבָּבָה, תּוֹדָה!", "transcription": "Саба́ба, тода́!", "translation": "Отлично, спасибо!" }]
+        "examples": [
+          {
+            "hebrew": "סבבה, תודה!",
+            "hebrewNikud": "סַבָּבָה, תּוֹדָה!",
+            "transcription": "Саба́ба, тода́!",
+            "translation": "Отлично, спасибо!",
+            "en": {
+              "transcription": "Sabába, todá!",
+              "translation": "Great, thanks!"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Sabába",
+          "translation": "Great",
+          "acceptedTranslations": [
+            "great",
+            "cool",
+            "ok",
+            "okay",
+            "awesome",
+            "deal"
+          ],
+          "category": "Greetings",
+          "notes": "Slang (of Arabic origin): “great”, “OK”, “deal”."
+        }
       },
       {
-        "id": "word-ani", "hebrew": "אני", "hebrewNikud": "אֲנִי", "transcription": "Ани́", "translation": "Я",
-        "acceptedTranslations": ["я"], "partOfSpeech": "pronoun", "category": "Местоимения",
-        "examples": [{ "hebrew": "אני שמח", "hebrewNikud": "אֲנִי שָׂמֵחַ", "transcription": "Ани́ самэ́ах", "translation": "Я рад" }]
+        "id": "word-ani",
+        "hebrew": "אני",
+        "hebrewNikud": "אֲנִי",
+        "transcription": "Ани́",
+        "translation": "Я",
+        "acceptedTranslations": [
+          "я"
+        ],
+        "partOfSpeech": "pronoun",
+        "category": "Местоимения",
+        "examples": [
+          {
+            "hebrew": "אני שמח",
+            "hebrewNikud": "אֲנִי שָׂמֵחַ",
+            "transcription": "Ани́ самэ́ах",
+            "translation": "Я рад",
+            "en": {
+              "transcription": "Aní saméakh",
+              "translation": "I'm happy"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Aní",
+          "translation": "I",
+          "acceptedTranslations": [
+            "i",
+            "me"
+          ],
+          "category": "Pronouns"
+        }
       },
       {
-        "id": "word-ata", "hebrew": "אתה", "hebrewNikud": "אַתָּה", "transcription": "Ата́", "translation": "Ты (к мужчине)",
-        "acceptedTranslations": ["ты"], "partOfSpeech": "pronoun", "category": "Местоимения",
+        "id": "word-ata",
+        "hebrew": "אתה",
+        "hebrewNikud": "אַתָּה",
+        "transcription": "Ата́",
+        "translation": "Ты (к мужчине)",
+        "acceptedTranslations": [
+          "ты"
+        ],
+        "partOfSpeech": "pronoun",
+        "category": "Местоимения",
         "forms": {
-          "masculine": { "hebrew": "אתה", "hebrewNikud": "אַתָּה", "transcription": "Ата́" },
-          "feminine": { "hebrew": "את", "hebrewNikud": "אַתְּ", "transcription": "Ат" }
+          "masculine": {
+            "hebrew": "אתה",
+            "hebrewNikud": "אַתָּה",
+            "transcription": "Ата́",
+            "en": {
+              "transcription": "Atá"
+            }
+          },
+          "feminine": {
+            "hebrew": "את",
+            "hebrewNikud": "אַתְּ",
+            "transcription": "Ат",
+            "en": {
+              "transcription": "At"
+            }
+          }
         },
-        "examples": [{ "hebrew": "אתה עסוק היום?", "hebrewNikud": "אַתָּה עָסוּק הַיּוֹם?", "transcription": "Ата́ асу́к айо́м?", "translation": "Ты сегодня занят?" }]
+        "examples": [
+          {
+            "hebrew": "אתה עסוק היום?",
+            "hebrewNikud": "אַתָּה עָסוּק הַיּוֹם?",
+            "transcription": "Ата́ асу́к айо́м?",
+            "translation": "Ты сегодня занят?",
+            "en": {
+              "transcription": "Atá asúk hayóm?",
+              "translation": "Are you busy today?"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Atá",
+          "translation": "You (to a man)",
+          "acceptedTranslations": [
+            "you"
+          ],
+          "category": "Pronouns"
+        }
       },
       {
-        "id": "word-at", "hebrew": "את", "hebrewNikud": "אַתְּ", "transcription": "Ат", "translation": "Ты (к женщине)",
-        "acceptedTranslations": ["ты"], "partOfSpeech": "pronoun", "category": "Местоимения",
+        "id": "word-at",
+        "hebrew": "את",
+        "hebrewNikud": "אַתְּ",
+        "transcription": "Ат",
+        "translation": "Ты (к женщине)",
+        "acceptedTranslations": [
+          "ты"
+        ],
+        "partOfSpeech": "pronoun",
+        "category": "Местоимения",
         "forms": {
-          "masculine": { "hebrew": "אתה", "hebrewNikud": "אַתָּה", "transcription": "Ата́" },
-          "feminine": { "hebrew": "את", "hebrewNikud": "אַתְּ", "transcription": "Ат" }
+          "masculine": {
+            "hebrew": "אתה",
+            "hebrewNikud": "אַתָּה",
+            "transcription": "Ата́",
+            "en": {
+              "transcription": "Atá"
+            }
+          },
+          "feminine": {
+            "hebrew": "את",
+            "hebrewNikud": "אַתְּ",
+            "transcription": "Ат",
+            "en": {
+              "transcription": "At"
+            }
+          }
         },
-        "examples": [{ "hebrew": "את רוצה קפה?", "hebrewNikud": "אַתְּ רוֹצָה קָפֶה?", "transcription": "Ат роца́ кафэ́?", "translation": "Ты хочешь кофе? (к женщине)" }]
+        "examples": [
+          {
+            "hebrew": "את רוצה קפה?",
+            "hebrewNikud": "אַתְּ רוֹצָה קָפֶה?",
+            "transcription": "Ат роца́ кафэ́?",
+            "translation": "Ты хочешь кофе? (к женщине)",
+            "en": {
+              "transcription": "At rotsá kafé?",
+              "translation": "Do you want coffee? (to a woman)"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "At",
+          "translation": "You (to a woman)",
+          "acceptedTranslations": [
+            "you"
+          ],
+          "category": "Pronouns"
+        }
       },
       {
-        "id": "word-hu", "hebrew": "הוא", "hebrewNikud": "הוּא", "transcription": "Ху", "translation": "Он",
-        "acceptedTranslations": ["он"], "partOfSpeech": "pronoun", "category": "Местоимения",
-        "examples": [{ "hebrew": "הוא עובד בבית", "hebrewNikud": "הוּא עוֹבֵד בַּבַּיִת", "transcription": "Ху овэ́д баба́йт", "translation": "Он работает дома" }]
+        "id": "word-hu",
+        "hebrew": "הוא",
+        "hebrewNikud": "הוּא",
+        "transcription": "Ху",
+        "translation": "Он",
+        "acceptedTranslations": [
+          "он"
+        ],
+        "partOfSpeech": "pronoun",
+        "category": "Местоимения",
+        "examples": [
+          {
+            "hebrew": "הוא עובד בבית",
+            "hebrewNikud": "הוּא עוֹבֵד בַּבַּיִת",
+            "transcription": "Ху овэ́д баба́йт",
+            "translation": "Он работает дома",
+            "en": {
+              "transcription": "Hu ovéd babáyit",
+              "translation": "He works from home"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Hu",
+          "translation": "He",
+          "acceptedTranslations": [
+            "he"
+          ],
+          "category": "Pronouns"
+        }
       },
       {
-        "id": "word-hi", "hebrew": "היא", "hebrewNikud": "הִיא", "transcription": "Хи", "translation": "Она",
-        "acceptedTranslations": ["она"], "partOfSpeech": "pronoun", "category": "Местоимения",
-        "examples": [{ "hebrew": "היא קצת עייפה", "hebrewNikud": "הִיא קְצָת עֲיֵפָה", "transcription": "Хи кцат аефа́", "translation": "Она немного устала" }]
+        "id": "word-hi",
+        "hebrew": "היא",
+        "hebrewNikud": "הִיא",
+        "transcription": "Хи",
+        "translation": "Она",
+        "acceptedTranslations": [
+          "она"
+        ],
+        "partOfSpeech": "pronoun",
+        "category": "Местоимения",
+        "examples": [
+          {
+            "hebrew": "היא קצת עייפה",
+            "hebrewNikud": "הִיא קְצָת עֲיֵפָה",
+            "transcription": "Хи кцат аефа́",
+            "translation": "Она немного устала",
+            "en": {
+              "transcription": "Hi ktsat ayefá",
+              "translation": "She is a little tired"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Hi",
+          "translation": "She",
+          "acceptedTranslations": [
+            "she"
+          ],
+          "category": "Pronouns"
+        }
       },
       {
-        "id": "word-anachnu", "hebrew": "אנחנו", "hebrewNikud": "אֲנַחְנוּ", "transcription": "Ана́хну", "translation": "Мы",
-        "acceptedTranslations": ["мы"], "partOfSpeech": "pronoun", "category": "Местоимения",
-        "examples": [{ "hebrew": "אנחנו עסוקים היום", "hebrewNikud": "אֲנַחְנוּ עֲסוּקִים הַיּוֹם", "transcription": "Ана́хну асуки́м айо́м", "translation": "Мы сегодня заняты" }]
+        "id": "word-anachnu",
+        "hebrew": "אנחנו",
+        "hebrewNikud": "אֲנַחְנוּ",
+        "transcription": "Ана́хну",
+        "translation": "Мы",
+        "acceptedTranslations": [
+          "мы"
+        ],
+        "partOfSpeech": "pronoun",
+        "category": "Местоимения",
+        "examples": [
+          {
+            "hebrew": "אנחנו עסוקים היום",
+            "hebrewNikud": "אֲנַחְנוּ עֲסוּקִים הַיּוֹם",
+            "transcription": "Ана́хну асуки́м айо́м",
+            "translation": "Мы сегодня заняты",
+            "en": {
+              "transcription": "Anákhnu asukím hayóm",
+              "translation": "We're busy today"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Anákhnu",
+          "translation": "We",
+          "acceptedTranslations": [
+            "we",
+            "us"
+          ],
+          "category": "Pronouns"
+        }
       },
       {
-        "id": "word-coffee", "hebrew": "קפה", "hebrewNikud": "קָפֶה", "transcription": "Кафэ́", "translation": "Кофе",
-        "acceptedTranslations": ["кофе"], "partOfSpeech": "noun", "category": "Еда и напитки",
+        "id": "word-coffee",
+        "hebrew": "קפה",
+        "hebrewNikud": "קָפֶה",
+        "transcription": "Кафэ́",
+        "translation": "Кофе",
+        "acceptedTranslations": [
+          "кофе"
+        ],
+        "partOfSpeech": "noun",
+        "category": "Еда и напитки",
         "notes": "Существительное мужского рода. Также означает «кафе».",
-        "examples": [{ "hebrew": "אני רוצה קפה", "hebrewNikud": "אֲנִי רוֹצֶה קָפֶה", "transcription": "Ани́ роцэ́ кафэ́", "translation": "Я хочу кофе" }]
+        "examples": [
+          {
+            "hebrew": "אני רוצה קפה",
+            "hebrewNikud": "אֲנִי רוֹצֶה קָפֶה",
+            "transcription": "Ани́ роцэ́ кафэ́",
+            "translation": "Я хочу кофе",
+            "en": {
+              "transcription": "Aní rotsé kafé",
+              "translation": "I want coffee"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Kafé",
+          "translation": "Coffee",
+          "acceptedTranslations": [
+            "coffee"
+          ],
+          "category": "Food & drinks",
+          "notes": "Masculine noun. Also means “café”."
+        }
       },
       {
-        "id": "word-vegam", "hebrew": "וגם", "hebrewNikud": "וְגַם", "transcription": "Вега́м", "translation": "И тоже",
-        "acceptedTranslations": ["и тоже", "и также", "и ещё", "а также", "к тому же"], "partOfSpeech": "conjunction", "category": "Связки и наречия",
+        "id": "word-vegam",
+        "hebrew": "וגם",
+        "hebrewNikud": "וְגַם",
+        "transcription": "Вега́м",
+        "translation": "И тоже",
+        "acceptedTranslations": [
+          "и тоже",
+          "и также",
+          "и ещё",
+          "а также",
+          "к тому же"
+        ],
+        "partOfSpeech": "conjunction",
+        "category": "Связки и наречия",
         "notes": "ו («и») + גם («тоже»). Соединяет два признака: «устал и к тому же голоден».",
-        "examples": [{ "hebrew": "אני עייף מאוד וגם רעב", "hebrewNikud": "אֲנִי עָיֵף מְאוֹד וְגַם רָעֵב", "transcription": "Ани́ ае́ф мео́д вега́м раэ́в", "translation": "Я очень устал и к тому же голоден" }]
+        "examples": [
+          {
+            "hebrew": "אני עייף מאוד וגם רעב",
+            "hebrewNikud": "אֲנִי עָיֵף מְאוֹד וְגַם רָעֵב",
+            "transcription": "Ани́ ае́ф мео́д вега́м раэ́в",
+            "translation": "Я очень устал и к тому же голоден",
+            "en": {
+              "transcription": "Aní ayéf me'ód vegám ra'év",
+              "translation": "I'm very tired and hungry too"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Vegám",
+          "translation": "And also",
+          "acceptedTranslations": [
+            "and also",
+            "and too",
+            "as well as",
+            "and"
+          ],
+          "category": "Connectors & adverbs",
+          "notes": "ו (“and”) + גם (“also”). Links two things: “tired, and hungry too”."
+        }
       },
       {
-        "id": "word-ma-itcha", "hebrew": "מה איתך", "hebrewNikud": "מָה אִתְּךָ", "transcription": "Ма итха́ / Ма ита́х", "translation": "А у тебя?",
-        "acceptedTranslations": ["а у тебя", "а ты", "как у тебя", "а у тебя как"], "partOfSpeech": "phrase", "category": "Приветствия",
+        "id": "word-ma-itcha",
+        "hebrew": "מה איתך",
+        "hebrewNikud": "מָה אִתְּךָ",
+        "transcription": "Ма итха́ / Ма ита́х",
+        "translation": "А у тебя?",
+        "acceptedTranslations": [
+          "а у тебя",
+          "а ты",
+          "как у тебя",
+          "а у тебя как"
+        ],
+        "partOfSpeech": "phrase",
+        "category": "Приветствия",
         "forms": {
-          "masculine": { "hebrew": "מה איתך", "hebrewNikud": "מָה אִתְּךָ", "transcription": "Ма итха́" },
-          "feminine": { "hebrew": "מה איתך", "hebrewNikud": "מָה אִתָּךְ", "transcription": "Ма ита́х" }
+          "masculine": {
+            "hebrew": "מה איתך",
+            "hebrewNikud": "מָה אִתְּךָ",
+            "transcription": "Ма итха́",
+            "en": {
+              "transcription": "Ma itkhá"
+            }
+          },
+          "feminine": {
+            "hebrew": "מה איתך",
+            "hebrewNikud": "מָה אִתָּךְ",
+            "transcription": "Ма ита́х",
+            "en": {
+              "transcription": "Ma itákh"
+            }
+          }
         },
         "notes": "Пишется одинаково, но мужчине говорят «ма итха́», а женщине — «ма ита́х». Буквально «что с тобой?» в значении «а как ты?» (не «что случилось»).",
-        "examples": [{ "hebrew": "הכל בסדר, תודה. מה איתך?", "hebrewNikud": "הַכֹּל בְּסֵדֶר, תּוֹדָה. מָה אִתְּךָ?", "transcription": "Ако́ль бесэ́дер, тода́. Ма итха́?", "translation": "Всё нормально, спасибо. А у тебя?" }]
+        "examples": [
+          {
+            "hebrew": "הכל בסדר, תודה. מה איתך?",
+            "hebrewNikud": "הַכֹּל בְּסֵדֶר, תּוֹדָה. מָה אִתְּךָ?",
+            "transcription": "Ако́ль бесэ́дер, тода́. Ма итха́?",
+            "translation": "Всё нормально, спасибо. А у тебя?",
+            "en": {
+              "transcription": "Hakól beséder, todá. Ma itkhá?",
+              "translation": "Everything's fine, thanks. And you?"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Ma itkhá / Ma itákh",
+          "translation": "And you?",
+          "acceptedTranslations": [
+            "and you",
+            "how about you",
+            "what about you",
+            "and how are you"
+          ],
+          "category": "Greetings",
+          "notes": "Spelled the same, but you say “ma itkhá” to a man and “ma itákh” to a woman. Literally “what with you?”, meaning “how about you?”."
+        }
       }
     ],
     "sentences": [
       {
-        "id": "s-001-1", "hebrew": "אני קצת עייף", "hebrewNikud": "אֲנִי קְצָת עָיֵף", "transcription": "Ани́ кцат ае́ф", "translation": "Я немного устал",
-        "acceptedTranslations": ["я немного устал", "я слегка устал", "я чуть-чуть устал", "я немного уставший"],
-        "alternativeHebrew": ["אני עייף קצת"]
+        "id": "s-001-1",
+        "hebrew": "אני קצת עייף",
+        "hebrewNikud": "אֲנִי קְצָת עָיֵף",
+        "transcription": "Ани́ кцат ае́ф",
+        "translation": "Я немного устал",
+        "acceptedTranslations": [
+          "я немного устал",
+          "я слегка устал",
+          "я чуть-чуть устал",
+          "я немного уставший"
+        ],
+        "alternativeHebrew": [
+          "אני עייף קצת"
+        ],
+        "en": {
+          "transcription": "Aní ktsat ayéf",
+          "translation": "I'm a little tired",
+          "acceptedTranslations": [
+            "i'm a little tired",
+            "i am a little tired",
+            "i'm a bit tired",
+            "i am a bit tired",
+            "i'm slightly tired",
+            "i am slightly tired"
+          ]
+        }
       },
       {
-        "id": "s-001-2", "hebrew": "אני עסוק מאוד היום", "hebrewNikud": "אֲנִי עָסוּק מְאוֹד הַיּוֹם", "transcription": "Ани́ асу́к мео́д айо́м", "translation": "Я сегодня очень занят",
-        "acceptedTranslations": ["я очень занят сегодня", "сегодня я очень занят", "я сегодня очень занят"],
-        "alternativeHebrew": ["היום אני עסוק מאוד", "אני היום עסוק מאוד"]
+        "id": "s-001-2",
+        "hebrew": "אני עסוק מאוד היום",
+        "hebrewNikud": "אֲנִי עָסוּק מְאוֹד הַיּוֹם",
+        "transcription": "Ани́ асу́к мео́д айо́м",
+        "translation": "Я сегодня очень занят",
+        "acceptedTranslations": [
+          "я очень занят сегодня",
+          "сегодня я очень занят",
+          "я сегодня очень занят"
+        ],
+        "alternativeHebrew": [
+          "היום אני עסוק מאוד",
+          "אני היום עסוק מאוד"
+        ],
+        "en": {
+          "transcription": "Aní asúk me'ód hayóm",
+          "translation": "I'm very busy today",
+          "acceptedTranslations": [
+            "i'm very busy today",
+            "i am very busy today",
+            "today i'm very busy",
+            "today i am very busy"
+          ]
+        }
       },
       {
-        "id": "s-001-3", "hebrew": "אני לא עסוק היום", "hebrewNikud": "אֲנִי לֹא עָסוּק הַיּוֹם", "transcription": "Ани́ ло асу́к айо́м", "translation": "Я сегодня не занят",
-        "acceptedTranslations": ["я не занят сегодня", "сегодня я не занят", "я сегодня не занят"],
-        "alternativeHebrew": ["היום אני לא עסוק", "אני היום לא עסוק"]
+        "id": "s-001-3",
+        "hebrew": "אני לא עסוק היום",
+        "hebrewNikud": "אֲנִי לֹא עָסוּק הַיּוֹם",
+        "transcription": "Ани́ ло асу́к айо́м",
+        "translation": "Я сегодня не занят",
+        "acceptedTranslations": [
+          "я не занят сегодня",
+          "сегодня я не занят",
+          "я сегодня не занят"
+        ],
+        "alternativeHebrew": [
+          "היום אני לא עסוק",
+          "אני היום לא עסוק"
+        ],
+        "en": {
+          "transcription": "Aní lo asúk hayóm",
+          "translation": "I'm not busy today",
+          "acceptedTranslations": [
+            "i'm not busy today",
+            "i am not busy today",
+            "today i'm not busy",
+            "today i am not busy"
+          ]
+        }
       },
       {
-        "id": "s-001-4", "hebrew": "אני עייף מאוד וגם רעב", "hebrewNikud": "אֲנִי עָיֵף מְאוֹד וְגַם רָעֵב", "transcription": "Ани́ ае́ф мео́д вега́м раэ́в", "translation": "Я очень устал и к тому же голоден",
-        "acceptedTranslations": ["я очень устал и к тому же голоден", "я очень устал и ещё голоден", "я очень устал и тоже голоден", "я очень устал и также голоден", "я очень устал и голоден", "я очень устал и хочу есть"]
+        "id": "s-001-4",
+        "hebrew": "אני עייף מאוד וגם רעב",
+        "hebrewNikud": "אֲנִי עָיֵף מְאוֹד וְגַם רָעֵב",
+        "transcription": "Ани́ ае́ф мео́д вега́м раэ́в",
+        "translation": "Я очень устал и к тому же голоден",
+        "acceptedTranslations": [
+          "я очень устал и к тому же голоден",
+          "я очень устал и ещё голоден",
+          "я очень устал и тоже голоден",
+          "я очень устал и также голоден",
+          "я очень устал и голоден",
+          "я очень устал и хочу есть"
+        ],
+        "en": {
+          "transcription": "Aní ayéf me'ód vegám ra'év",
+          "translation": "I'm very tired and hungry too",
+          "acceptedTranslations": [
+            "i'm very tired and hungry too",
+            "i am very tired and hungry too",
+            "i'm very tired and also hungry",
+            "i am very tired and also hungry",
+            "i'm very tired and hungry",
+            "i am very tired and hungry"
+          ]
+        }
       },
       {
-        "id": "s-001-5", "hebrew": "אני עובד בבית היום", "hebrewNikud": "אֲנִי עוֹבֵד בַּבַּיִת הַיּוֹם", "transcription": "Ани́ овэ́д баба́йт айо́м", "translation": "Я сегодня работаю дома",
-        "acceptedTranslations": ["я работаю дома сегодня", "сегодня я работаю дома", "я сегодня работаю дома", "я работаю из дома сегодня", "сегодня я работаю из дома"],
-        "alternativeHebrew": ["היום אני עובד בבית", "אני היום עובד בבית", "אני עובד היום בבית"]
+        "id": "s-001-5",
+        "hebrew": "אני עובד בבית היום",
+        "hebrewNikud": "אֲנִי עוֹבֵד בַּבַּיִת הַיּוֹם",
+        "transcription": "Ани́ овэ́д баба́йт айо́м",
+        "translation": "Я сегодня работаю дома",
+        "acceptedTranslations": [
+          "я работаю дома сегодня",
+          "сегодня я работаю дома",
+          "я сегодня работаю дома",
+          "я работаю из дома сегодня",
+          "сегодня я работаю из дома"
+        ],
+        "alternativeHebrew": [
+          "היום אני עובד בבית",
+          "אני היום עובד בבית",
+          "אני עובד היום בבית"
+        ],
+        "en": {
+          "transcription": "Aní ovéd babáyit hayóm",
+          "translation": "I'm working from home today",
+          "acceptedTranslations": [
+            "i'm working from home today",
+            "i am working from home today",
+            "i work from home today",
+            "i'm working at home today",
+            "i am working at home today",
+            "today i'm working from home",
+            "today i work from home"
+          ]
+        }
       },
       {
-        "id": "s-001-6", "hebrew": "אני קצת עייף ורוצה קפה", "hebrewNikud": "אֲנִי קְצָת עָיֵף וְרוֹצֶה קָפֶה", "transcription": "Ани́ кцат ае́ф ве-роцэ́ кафэ́", "translation": "Я немного устал и хочу кофе",
-        "acceptedTranslations": ["я немного устал и хочу кофе", "я слегка устал и хочу кофе", "я чуть-чуть устал и хочу кофе"]
+        "id": "s-001-6",
+        "hebrew": "אני קצת עייף ורוצה קפה",
+        "hebrewNikud": "אֲנִי קְצָת עָיֵף וְרוֹצֶה קָפֶה",
+        "transcription": "Ани́ кцат ае́ф ве-роцэ́ кафэ́",
+        "translation": "Я немного устал и хочу кофе",
+        "acceptedTranslations": [
+          "я немного устал и хочу кофе",
+          "я слегка устал и хочу кофе",
+          "я чуть-чуть устал и хочу кофе"
+        ],
+        "en": {
+          "transcription": "Aní ktsat ayéf verotsé kafé",
+          "translation": "I'm a little tired and want coffee",
+          "acceptedTranslations": [
+            "i'm a little tired and want coffee",
+            "i am a little tired and want coffee",
+            "i'm a bit tired and want coffee",
+            "i'm a little tired and i want coffee",
+            "i am a little tired and i want coffee",
+            "i'm a bit tired and i want coffee"
+          ]
+        }
       },
       {
-        "id": "s-001-7", "hebrew": "הכל בסדר, תודה. מה איתך?", "hebrewNikud": "הַכֹּל בְּסֵדֶר, תּוֹדָה. מָה אִתְּךָ?", "transcription": "Ако́ль бесэ́дер, тода́. Ма итха́?", "translation": "Всё нормально, спасибо. А у тебя?",
-        "acceptedTranslations": ["всё нормально спасибо а у тебя", "всё в порядке спасибо а у тебя", "всё хорошо спасибо а у тебя", "всё нормально спасибо а ты", "всё в порядке спасибо а ты", "всё хорошо спасибо а ты"],
-        "notes": "Мужчине: «ма итха́», женщине: «ма ита́х»."
+        "id": "s-001-7",
+        "hebrew": "הכל בסדר, תודה. מה איתך?",
+        "hebrewNikud": "הַכֹּל בְּסֵדֶר, תּוֹדָה. מָה אִתְּךָ?",
+        "transcription": "Ако́ль бесэ́дер, тода́. Ма итха́?",
+        "translation": "Всё нормально, спасибо. А у тебя?",
+        "acceptedTranslations": [
+          "всё нормально спасибо а у тебя",
+          "всё в порядке спасибо а у тебя",
+          "всё хорошо спасибо а у тебя",
+          "всё нормально спасибо а ты",
+          "всё в порядке спасибо а ты",
+          "всё хорошо спасибо а ты"
+        ],
+        "notes": "Мужчине: «ма итха́», женщине: «ма ита́х».",
+        "en": {
+          "transcription": "Hakól beséder, todá. Ma itkhá?",
+          "translation": "Everything's fine, thanks. And you?",
+          "acceptedTranslations": [
+            "everything's fine thanks and you",
+            "everything is fine thanks and you",
+            "all good thanks and you",
+            "everything's fine thank you and you",
+            "everything is fine thank you and you",
+            "everything's fine thanks how about you",
+            "everything is fine thanks how about you"
+          ],
+          "notes": "To a man: “ma itkhá”, to a woman: “ma itákh”."
+        }
       },
       {
-        "id": "s-001-8", "hebrew": "אני עסוק מאוד היום, אבל הכל בסדר", "hebrewNikud": "אֲנִי עָסוּק מְאוֹד הַיּוֹם, אֲבָל הַכֹּל בְּסֵדֶר", "transcription": "Ани́ асу́к мео́д айо́м, ава́ль ако́ль бесэ́дер", "translation": "Я сегодня очень занят, но всё нормально",
-        "acceptedTranslations": ["я очень занят сегодня но всё нормально", "я сегодня очень занят но всё нормально", "я сегодня очень занят но всё в порядке", "я очень занят сегодня но всё в порядке", "сегодня я очень занят но всё нормально", "я сегодня очень занят но всё хорошо"],
-        "alternativeHebrew": ["היום אני עסוק מאוד, אבל הכל בסדר"]
+        "id": "s-001-8",
+        "hebrew": "אני עסוק מאוד היום, אבל הכל בסדר",
+        "hebrewNikud": "אֲנִי עָסוּק מְאוֹד הַיּוֹם, אֲבָל הַכֹּל בְּסֵדֶר",
+        "transcription": "Ани́ асу́к мео́д айо́м, ава́ль ако́ль бесэ́дер",
+        "translation": "Я сегодня очень занят, но всё нормально",
+        "acceptedTranslations": [
+          "я очень занят сегодня но всё нормально",
+          "я сегодня очень занят но всё нормально",
+          "я сегодня очень занят но всё в порядке",
+          "я очень занят сегодня но всё в порядке",
+          "сегодня я очень занят но всё нормально",
+          "я сегодня очень занят но всё хорошо"
+        ],
+        "alternativeHebrew": [
+          "היום אני עסוק מאוד, אבל הכל בסדר"
+        ],
+        "en": {
+          "transcription": "Aní asúk me'ód hayóm, avál hakól beséder",
+          "translation": "I'm very busy today, but everything's fine",
+          "acceptedTranslations": [
+            "i'm very busy today but everything's fine",
+            "i am very busy today but everything is fine",
+            "i'm very busy today but everything is fine",
+            "i am very busy today but everything's fine",
+            "i'm very busy today but all good",
+            "today i'm very busy but everything's fine"
+          ]
+        }
       }
     ],
     "exercises": [
       {
-        "id": "ex-001-gender-1", "type": "gender-form",
+        "id": "ex-001-gender-1",
+        "type": "gender-form",
         "situation": "Говорит женщина: «Я немного устала».",
-        "options": ["אני קצת עייף", "אני קצת עייפה"], "answer": "אני קצת עייפה",
-        "explanation": "Женщина говорит о себе в женском роде: עייפה (аефа́)."
+        "options": [
+          "אני קצת עייף",
+          "אני קצת עייפה"
+        ],
+        "answer": "אני קצת עייפה",
+        "explanation": "Женщина говорит о себе в женском роде: עייפה (аефа́).",
+        "en": {
+          "situation": "A woman says: “I'm a little tired.”",
+          "explanation": "A woman speaks about herself in the feminine: עייפה (ayefá)."
+        }
       },
       {
-        "id": "ex-001-gender-2", "type": "gender-form",
+        "id": "ex-001-gender-2",
+        "type": "gender-form",
         "situation": "Говорит мужчина: «Я сегодня очень занят».",
-        "options": ["אני עסוק מאוד היום", "אני עסוקה מאוד היום"], "answer": "אני עסוק מאוד היום",
-        "explanation": "Мужчина говорит о себе в мужском роде: עסוק (асу́к). עסוקה (асука́) — женский род."
+        "options": [
+          "אני עסוק מאוד היום",
+          "אני עסוקה מאוד היום"
+        ],
+        "answer": "אני עסוק מאוד היום",
+        "explanation": "Мужчина говорит о себе в мужском роде: עסוק (асу́к). עסוקה (асука́) — женский род.",
+        "en": {
+          "situation": "A man says: “I'm very busy today.”",
+          "explanation": "A man speaks about himself in the masculine: עסוק (asúk). עסוקה (asuká) is feminine."
+        }
       },
       {
-        "id": "ex-001-gender-3", "type": "gender-form",
+        "id": "ex-001-gender-3",
+        "type": "gender-form",
         "situation": "Вы обращаетесь к коллеге-женщине: «Ты сегодня занята?» Как сказать «ты»?",
-        "options": ["אתה", "את"], "answer": "את",
-        "explanation": "К женщине — את (ат), к мужчине — אתה (ата́)."
+        "options": [
+          "אתה",
+          "את"
+        ],
+        "answer": "את",
+        "explanation": "К женщине — את (ат), к мужчине — אתה (ата́).",
+        "en": {
+          "situation": "You ask a female colleague: “Are you busy today?” How do you say “you”?",
+          "explanation": "To a woman — את (at), to a man — אתה (atá)."
+        }
       },
       {
-        "id": "ex-001-gender-4", "type": "gender-form",
+        "id": "ex-001-gender-4",
+        "type": "gender-form",
         "situation": "Говорит женщина: «Мне нужен кофе».",
-        "options": ["אני צריך קפה", "אני צריכה קפה"], "answer": "אני צריכה קפה",
-        "explanation": "Женский род: צריכה (цриха́). Мужской: צריך (цари́х)."
+        "options": [
+          "אני צריך קפה",
+          "אני צריכה קפה"
+        ],
+        "answer": "אני צריכה קפה",
+        "explanation": "Женский род: צריכה (цриха́). Мужской: צריך (цари́х).",
+        "en": {
+          "situation": "A woman says: “I need coffee.”",
+          "explanation": "Feminine: צריכה (tsrikhá). Masculine: צריך (tsaríkh)."
+        }
       },
       {
-        "id": "ex-001-gender-5", "type": "gender-form",
+        "id": "ex-001-gender-5",
+        "type": "gender-form",
         "situation": "Говорит женщина: «Я сегодня работаю дома».",
-        "options": ["אני עובד בבית היום", "אני עובדת בבית היום"], "answer": "אני עובדת בבית היום",
-        "explanation": "Женский род: עובדת (овэ́дет), с окончанием ־ת."
+        "options": [
+          "אני עובד בבית היום",
+          "אני עובדת בבית היום"
+        ],
+        "answer": "אני עובדת בבית היום",
+        "explanation": "Женский род: עובדת (овэ́дет), с окончанием ־ת.",
+        "en": {
+          "situation": "A woman says: “I'm working from home today.”",
+          "explanation": "Feminine: עובדת (ovédet), with the ending ־ת."
+        }
       },
       {
-        "id": "ex-001-gender-6", "type": "gender-form",
+        "id": "ex-001-gender-6",
+        "type": "gender-form",
         "situation": "Говорит женщина: «Я хочу кофе». Какое слово «хочу» правильное?",
-        "options": ["רוצה", "רוצת", "רוצים"], "answer": "רוצה",
-        "explanation": "רוצה пишется одинаково в мужском и женском роде. Женщина произносит «роца́», мужчина — «роцэ́». רוצים — множественное число."
+        "options": [
+          "רוצה",
+          "רוצת",
+          "רוצים"
+        ],
+        "answer": "רוצה",
+        "explanation": "רוצה пишется одинаково в мужском и женском роде. Женщина произносит «роца́», мужчина — «роцэ́». רוצים — множественное число.",
+        "en": {
+          "situation": "A woman says: “I want coffee.” Which word for “want” is correct?",
+          "explanation": "רוצה is spelled the same in both genders: a woman says “rotsá”, a man says “rotsé”. רוצים is plural."
+        }
       },
       {
-        "id": "ex-001-missing-1", "type": "missing-word",
-        "sentence": "אני ___ עייף", "translation": "Я немного устал", "answer": "קצת", "options": ["קצת", "גם", "אבל"],
-        "explanation": "קצת — «немного»."
+        "id": "ex-001-missing-1",
+        "type": "missing-word",
+        "sentence": "אני ___ עייף",
+        "translation": "Я немного устал",
+        "answer": "קצת",
+        "options": [
+          "קצת",
+          "גם",
+          "אבל"
+        ],
+        "explanation": "קצת — «немного».",
+        "en": {
+          "translation": "I'm a little tired",
+          "explanation": "קצת means “a little”."
+        }
       },
       {
-        "id": "ex-001-missing-2", "type": "missing-word",
-        "sentence": "אני ___ עסוק היום", "translation": "Я сегодня не занят", "answer": "לא", "options": ["לא", "גם", "מאוד"],
-        "explanation": "Отрицание לא ставится перед словом, которое отрицается."
+        "id": "ex-001-missing-2",
+        "type": "missing-word",
+        "sentence": "אני ___ עסוק היום",
+        "translation": "Я сегодня не занят",
+        "answer": "לא",
+        "options": [
+          "לא",
+          "גם",
+          "מאוד"
+        ],
+        "explanation": "Отрицание לא ставится перед словом, которое отрицается.",
+        "en": {
+          "translation": "I'm not busy today",
+          "explanation": "The negation לא goes right before the word it negates."
+        }
       },
       {
-        "id": "ex-001-missing-3", "type": "missing-word",
-        "sentence": "הכל ___, תודה", "translation": "Всё нормально, спасибо", "answer": "בסדר", "options": ["בסדר", "היום", "קצת"],
-        "explanation": "הכל בסדר — «всё в порядке»."
+        "id": "ex-001-missing-3",
+        "type": "missing-word",
+        "sentence": "הכל ___, תודה",
+        "translation": "Всё нормально, спасибо",
+        "answer": "בסדר",
+        "options": [
+          "בסדר",
+          "היום",
+          "קצת"
+        ],
+        "explanation": "הכל בסדר — «всё в порядке».",
+        "en": {
+          "translation": "Everything's fine, thanks",
+          "explanation": "הכל בסדר — “everything is fine”."
+        }
       },
       {
-        "id": "ex-001-missing-4", "type": "missing-word",
-        "sentence": "אני עסוק מאוד היום, ___ הכל בסדר", "translation": "Я сегодня очень занят, но всё нормально", "answer": "אבל", "options": ["אבל", "וגם", "לא"],
-        "explanation": "אבל — «но»."
+        "id": "ex-001-missing-4",
+        "type": "missing-word",
+        "sentence": "אני עסוק מאוד היום, ___ הכל בסדר",
+        "translation": "Я сегодня очень занят, но всё нормально",
+        "answer": "אבל",
+        "options": [
+          "אבל",
+          "וגם",
+          "לא"
+        ],
+        "explanation": "אבל — «но».",
+        "en": {
+          "translation": "I'm very busy today, but everything's fine",
+          "explanation": "אבל means “but”."
+        }
       },
       {
-        "id": "ex-001-choice-1", "type": "choice",
+        "id": "ex-001-choice-1",
+        "type": "choice",
         "prompt": "Коллега спрашивает «מה נשמע?». Какой ответ подходит?",
-        "promptLang": "ru", "optionsLang": "he",
-        "options": ["הכל בסדר, תודה", "בוקר טוב", "אני רוצה קפה"], "answer": "הכל בסדר, תודה",
-        "explanation": "מה נשמע — «как дела?». Естественный ответ: הכל בסדר, תודה — «всё нормально, спасибо»."
+        "promptLang": "ru",
+        "optionsLang": "he",
+        "options": [
+          "הכל בסדר, תודה",
+          "בוקר טוב",
+          "אני רוצה קפה"
+        ],
+        "answer": "הכל בסדר, תודה",
+        "explanation": "מה נשמע — «как дела?». Естественный ответ: הכל בסדר, תודה — «всё нормально, спасибо».",
+        "en": {
+          "prompt": "A colleague asks “מה נשמע?”. Which answer fits?",
+          "explanation": "מה נשמע means “how are you?”. A natural answer is הכל בסדר, תודה — “everything's fine, thanks”."
+        }
       },
       {
-        "id": "ex-001-choice-2", "type": "choice",
-        "prompt": "סבבה", "promptLang": "he", "optionsLang": "ru",
-        "options": ["Отлично", "Спасибо", "Сегодня", "Немного"], "answer": "Отлично",
-        "explanation": "סבבה — разговорное «отлично / окей»."
+        "id": "ex-001-choice-2",
+        "type": "choice",
+        "prompt": "סבבה",
+        "promptLang": "he",
+        "optionsLang": "ru",
+        "options": [
+          "Отлично",
+          "Спасибо",
+          "Сегодня",
+          "Немного"
+        ],
+        "answer": "Отлично",
+        "explanation": "סבבה — разговорное «отлично / окей».",
+        "en": {
+          "options": [
+            "Great",
+            "Thank you",
+            "Today",
+            "A little"
+          ],
+          "answer": "Great",
+          "explanation": "סבבה is slang for “great / OK”."
+        }
       },
       {
-        "id": "ex-001-to-he-1", "type": "translate-to-hebrew",
+        "id": "ex-001-to-he-1",
+        "type": "translate-to-hebrew",
         "prompt": "Я сейчас занят (говорит мужчина)",
-        "answers": ["אני עסוק עכשיו", "עכשיו אני עסוק", "אני עכשיו עסוק"],
-        "hint": "Я — אני, занят — עסוק, сейчас — עכשיו"
+        "answers": [
+          "אני עסוק עכשיו",
+          "עכשיו אני עסוק",
+          "אני עכשיו עסוק"
+        ],
+        "hint": "Я — אני, занят — עסוק, сейчас — עכשיו",
+        "en": {
+          "prompt": "I'm busy right now (a man speaking)",
+          "hint": "I — אני, busy — עסוק, now — עכשיו"
+        }
       },
       {
-        "id": "ex-001-to-ru-1", "type": "translate-to-russian",
-        "prompt": "אני רוצה קפה", "transcription": "Ани́ роцэ́ кафэ́",
-        "answers": ["я хочу кофе", "хочу кофе"]
+        "id": "ex-001-to-ru-1",
+        "type": "translate-to-russian",
+        "prompt": "אני רוצה קפה",
+        "transcription": "Ани́ роцэ́ кафэ́",
+        "answers": [
+          "я хочу кофе",
+          "хочу кофе"
+        ],
+        "en": {
+          "transcription": "Aní rotsé kafé",
+          "answers": [
+            "i want coffee",
+            "i'd like coffee",
+            "i would like coffee",
+            "want coffee"
+          ]
+        }
       },
       {
-        "id": "ex-001-builder-1", "type": "sentence-builder",
+        "id": "ex-001-builder-1",
+        "type": "sentence-builder",
         "prompt": "Я хочу кофе",
-        "answers": ["אני רוצה קפה"], "extraTiles": ["עייף", "לא"]
+        "answers": [
+          "אני רוצה קפה"
+        ],
+        "extraTiles": [
+          "עייף",
+          "לא"
+        ],
+        "en": {
+          "prompt": "I want coffee"
+        }
       },
       {
-        "id": "ex-001-listen-1", "type": "listening",
-        "text": "בוקר טוב", "translation": "Доброе утро", "mode": "type"
+        "id": "ex-001-listen-1",
+        "type": "listening",
+        "text": "בוקר טוב",
+        "translation": "Доброе утро",
+        "mode": "type",
+        "en": {
+          "translation": "Good morning"
+        }
       },
       {
-        "id": "ex-001-listen-2", "type": "listening",
-        "text": "מה נשמע", "translation": "Как дела?", "mode": "choose-translation",
-        "options": ["Как дела?", "Спасибо", "Доброе утро", "Всё нормально"]
+        "id": "ex-001-listen-2",
+        "type": "listening",
+        "text": "מה נשמע",
+        "translation": "Как дела?",
+        "mode": "choose-translation",
+        "options": [
+          "Как дела?",
+          "Спасибо",
+          "Доброе утро",
+          "Всё нормально"
+        ],
+        "en": {
+          "translation": "How are you?",
+          "options": [
+            "How are you?",
+            "Thank you",
+            "Good morning",
+            "Everything's fine"
+          ]
+        }
       },
       {
-        "id": "ex-001-match-pronouns", "type": "matching",
+        "id": "ex-001-match-pronouns",
+        "type": "matching",
         "pairs": [
-          { "hebrew": "אני", "russian": "я" },
-          { "hebrew": "אתה", "russian": "ты (м.р.)" },
-          { "hebrew": "את", "russian": "ты (ж.р.)" },
-          { "hebrew": "הוא", "russian": "он" },
-          { "hebrew": "היא", "russian": "она" },
-          { "hebrew": "אנחנו", "russian": "мы" }
-        ]
+          {
+            "hebrew": "אני",
+            "russian": "я"
+          },
+          {
+            "hebrew": "אתה",
+            "russian": "ты (м.р.)"
+          },
+          {
+            "hebrew": "את",
+            "russian": "ты (ж.р.)"
+          },
+          {
+            "hebrew": "הוא",
+            "russian": "он"
+          },
+          {
+            "hebrew": "היא",
+            "russian": "она"
+          },
+          {
+            "hebrew": "אנחנו",
+            "russian": "мы"
+          }
+        ],
+        "en": {
+          "pairs": [
+            {
+              "hebrew": "אני",
+              "russian": "I"
+            },
+            {
+              "hebrew": "אתה",
+              "russian": "you (m.)"
+            },
+            {
+              "hebrew": "את",
+              "russian": "you (f.)"
+            },
+            {
+              "hebrew": "הוא",
+              "russian": "he"
+            },
+            {
+              "hebrew": "היא",
+              "russian": "she"
+            },
+            {
+              "hebrew": "אנחנו",
+              "russian": "we"
+            }
+          ]
+        }
       }
     ],
     "dialogues": [
@@ -437,48 +2160,241 @@
         "startNodeId": "n1",
         "nodes": [
           {
-            "id": "n1", "speaker": "Дана",
-            "hebrew": "בוקר טוב! מה נשמע?", "transcription": "Бо́кер тов! Ма нишма́?", "translation": "Доброе утро! Как дела?",
+            "id": "n1",
+            "speaker": "Дана",
+            "hebrew": "בוקר טוב! מה נשמע?",
+            "transcription": "Бо́кер тов! Ма нишма́?",
+            "translation": "Доброе утро! Как дела?",
             "responses": [
-              { "id": "r1", "hebrew": "בוקר טוב! הכל בסדר, תודה. מה איתך?", "transcription": "Бо́кер тов! Ако́ль бесэ́дер, тода́. Ма ита́х?", "translation": "Доброе утро! Всё нормально, спасибо. А у тебя?", "quality": "best", "feedback": "Отлично: приветствие, ответ и встречный вопрос. Дана — женщина, поэтому «ма ита́х».", "next": "n2" },
-              { "id": "r2", "hebrew": "סבבה, תודה!", "transcription": "Саба́ба, тода́!", "translation": "Отлично, спасибо!", "quality": "good", "feedback": "Хорошо! Чтобы разговор продолжился, можно спросить в ответ: מה איתך? (ма ита́х?)", "next": "n2" },
-              { "id": "r3", "hebrew": "אני קפה", "transcription": "Ани́ кафэ́", "translation": "Я — кофе", "quality": "wrong", "feedback": "Получилось «я — кофе» :) Дана спрашивает, как дела. Попробуйте ответить «всё нормально».", "next": null }
-            ]
+              {
+                "id": "r1",
+                "hebrew": "בוקר טוב! הכל בסדר, תודה. מה איתך?",
+                "transcription": "Бо́кер тов! Ако́ль бесэ́дер, тода́. Ма ита́х?",
+                "translation": "Доброе утро! Всё нормально, спасибо. А у тебя?",
+                "quality": "best",
+                "feedback": "Отлично: приветствие, ответ и встречный вопрос. Дана — женщина, поэтому «ма ита́х».",
+                "next": "n2",
+                "en": {
+                  "transcription": "Bóker tov! Hakól beséder, todá. Ma itákh?",
+                  "translation": "Good morning! Everything's fine, thanks. And you?",
+                  "feedback": "Excellent: a greeting, an answer and a question back. Dana is a woman, so it's “ma itákh”."
+                }
+              },
+              {
+                "id": "r2",
+                "hebrew": "סבבה, תודה!",
+                "transcription": "Саба́ба, тода́!",
+                "translation": "Отлично, спасибо!",
+                "quality": "good",
+                "feedback": "Хорошо! Чтобы разговор продолжился, можно спросить в ответ: מה איתך? (ма ита́х?)",
+                "next": "n2",
+                "en": {
+                  "transcription": "Sabába, todá!",
+                  "translation": "Great, thanks!",
+                  "feedback": "Good! To keep the conversation going, you can ask back: מה איתך? (ma itákh?)"
+                }
+              },
+              {
+                "id": "r3",
+                "hebrew": "אני קפה",
+                "transcription": "Ани́ кафэ́",
+                "translation": "Я — кофе",
+                "quality": "wrong",
+                "feedback": "Получилось «я — кофе» :) Дана спрашивает, как дела. Попробуйте ответить «всё нормально».",
+                "next": null,
+                "en": {
+                  "transcription": "Aní kafé",
+                  "translation": "I am coffee",
+                  "feedback": "That means “I am coffee” :) Dana is asking how you are. Try answering “everything's fine”."
+                }
+              }
+            ],
+            "en": {
+              "speaker": "Dana",
+              "transcription": "Bóker tov! Ma nishmá?",
+              "translation": "Good morning! How are you?"
+            }
           },
           {
-            "id": "n2", "speaker": "Дана",
-            "hebrew": "יופי! אני קצת עייפה היום. ואתה?", "transcription": "Йо́фи! Ани́ кцат аефа́ айо́м. Ве-ата́?", "translation": "Супер! Я сегодня немного устала. А ты?",
+            "id": "n2",
+            "speaker": "Дана",
+            "hebrew": "יופי! אני קצת עייפה היום. ואתה?",
+            "transcription": "Йо́фи! Ани́ кцат аефа́ айо́м. Ве-ата́?",
+            "translation": "Супер! Я сегодня немного устала. А ты?",
             "responses": [
-              { "id": "r1", "hebrew": "אני עסוק מאוד היום, אבל הכל בסדר", "transcription": "Ани́ асу́к мео́д айо́м, ава́ль ако́ль бесэ́дер", "translation": "Я сегодня очень занят, но всё нормально", "quality": "best", "feedback": "Прекрасно — вы использовали אבל, чтобы соединить две мысли.", "next": "n3" },
-              { "id": "r2", "hebrew": "גם אני קצת עייף ורוצה קפה", "transcription": "Гам ани́ кцат ае́ф ве-роцэ́ кафэ́", "translation": "Я тоже немного устал и хочу кофе", "quality": "best", "feedback": "Отлично! גם אני — «я тоже».", "next": "n3" },
-              { "id": "r3", "hebrew": "אני עייפה", "transcription": "Ани́ аефа́", "translation": "Я устала (ж.р.)", "quality": "wrong", "feedback": "עייפה — женская форма. Мужчина говорит о себе: אני עייף (ани́ ае́ф).", "next": null }
-            ]
+              {
+                "id": "r1",
+                "hebrew": "אני עסוק מאוד היום, אבל הכל בסדר",
+                "transcription": "Ани́ асу́к мео́д айо́м, ава́ль ако́ль бесэ́дер",
+                "translation": "Я сегодня очень занят, но всё нормально",
+                "quality": "best",
+                "feedback": "Прекрасно — вы использовали אבל, чтобы соединить две мысли.",
+                "next": "n3",
+                "en": {
+                  "transcription": "Aní asúk me'ód hayóm, avál hakól beséder",
+                  "translation": "I'm very busy today, but everything's fine",
+                  "feedback": "Excellent — you used אבל to link two ideas."
+                }
+              },
+              {
+                "id": "r2",
+                "hebrew": "גם אני קצת עייף ורוצה קפה",
+                "transcription": "Гам ани́ кцат ае́ф ве-роцэ́ кафэ́",
+                "translation": "Я тоже немного устал и хочу кофе",
+                "quality": "best",
+                "feedback": "Отлично! גם אני — «я тоже».",
+                "next": "n3",
+                "en": {
+                  "transcription": "Gam aní ktsat ayéf verotsé kafé",
+                  "translation": "I'm a little tired too and want coffee",
+                  "feedback": "Excellent! גם אני means “me too”."
+                }
+              },
+              {
+                "id": "r3",
+                "hebrew": "אני עייפה",
+                "transcription": "Ани́ аефа́",
+                "translation": "Я устала (ж.р.)",
+                "quality": "wrong",
+                "feedback": "עייפה — женская форма. Мужчина говорит о себе: אני עייף (ани́ ае́ф).",
+                "next": null,
+                "en": {
+                  "transcription": "Aní ayefá",
+                  "translation": "I'm tired (feminine)",
+                  "feedback": "עייפה is the feminine form. A man says about himself: אני עייף (aní ayéf)."
+                }
+              }
+            ],
+            "en": {
+              "speaker": "Dana",
+              "transcription": "Yófi! Aní ktsat ayefá hayóm. Ve-atá?",
+              "translation": "Great! I'm a little tired today. And you?"
+            }
           },
           {
-            "id": "n3", "speaker": "Дана",
-            "hebrew": "אני הולכת לקנות קפה. גם אתה רוצה?", "transcription": "Ани́ холе́хет ликно́т кафэ́. Гам ата́ роцэ́?", "translation": "Я иду за кофе. Ты тоже хочешь?",
+            "id": "n3",
+            "speaker": "Дана",
+            "hebrew": "אני הולכת לקנות קפה. גם אתה רוצה?",
+            "transcription": "Ани́ холе́хет ликно́т кафэ́. Гам ата́ роцэ́?",
+            "translation": "Я иду за кофе. Ты тоже хочешь?",
             "responses": [
-              { "id": "r1", "hebrew": "כן, תודה!", "transcription": "Кен, тода́!", "translation": "Да, спасибо!", "quality": "best", "feedback": "Коротко и вежливо. כן — «да».", "next": "n4" },
-              { "id": "r2", "hebrew": "לא, תודה. אני עובד עכשיו", "transcription": "Ло, тода́. Ани́ овэ́д ахша́в", "translation": "Нет, спасибо. Я сейчас работаю", "quality": "good", "feedback": "Верно и естественно: לא, תודה — «нет, спасибо».", "next": "n5" },
-              { "id": "r3", "hebrew": "אני לא קפה", "transcription": "Ани́ ло кафэ́", "translation": "Я не кофе", "quality": "wrong", "feedback": "Получилось «я не кофе». Скажите כן, תודה («да, спасибо») или לא, תודה («нет, спасибо»).", "next": null }
-            ]
+              {
+                "id": "r1",
+                "hebrew": "כן, תודה!",
+                "transcription": "Кен, тода́!",
+                "translation": "Да, спасибо!",
+                "quality": "best",
+                "feedback": "Коротко и вежливо. כן — «да».",
+                "next": "n4",
+                "en": {
+                  "transcription": "Ken, todá!",
+                  "translation": "Yes, thanks!",
+                  "feedback": "Short and polite. כן means “yes”."
+                }
+              },
+              {
+                "id": "r2",
+                "hebrew": "לא, תודה. אני עובד עכשיו",
+                "transcription": "Ло, тода́. Ани́ овэ́д ахша́в",
+                "translation": "Нет, спасибо. Я сейчас работаю",
+                "quality": "good",
+                "feedback": "Верно и естественно: לא, תודה — «нет, спасибо».",
+                "next": "n5",
+                "en": {
+                  "transcription": "Lo, todá. Aní ovéd akhsháv",
+                  "translation": "No, thanks. I'm working right now",
+                  "feedback": "Correct and natural: לא, תודה — “no, thanks”."
+                }
+              },
+              {
+                "id": "r3",
+                "hebrew": "אני לא קפה",
+                "transcription": "Ани́ ло кафэ́",
+                "translation": "Я не кофе",
+                "quality": "wrong",
+                "feedback": "Получилось «я не кофе». Скажите כן, תודה («да, спасибо») или לא, תודה («нет, спасибо»).",
+                "next": null,
+                "en": {
+                  "transcription": "Aní lo kafé",
+                  "translation": "I'm not coffee",
+                  "feedback": "That means “I am not coffee”. Say כן, תודה (“yes, thanks”) or לא, תודה (“no, thanks”)."
+                }
+              }
+            ],
+            "en": {
+              "speaker": "Dana",
+              "transcription": "Aní holékhet liknót kafé. Gam atá rotsé?",
+              "translation": "I'm going to get coffee. Do you want some too?"
+            }
           },
           {
-            "id": "n4", "speaker": "Дана",
-            "hebrew": "סבבה! אני כבר חוזרת", "transcription": "Саба́ба! Ани́ квар хозэ́рет", "translation": "Отлично! Я скоро вернусь",
+            "id": "n4",
+            "speaker": "Дана",
+            "hebrew": "סבבה! אני כבר חוזרת",
+            "transcription": "Саба́ба! Ани́ квар хозэ́рет",
+            "translation": "Отлично! Я скоро вернусь",
             "responses": [
-              { "id": "r1", "hebrew": "תודה!", "transcription": "Тода́!", "translation": "Спасибо!", "quality": "best", "feedback": "Разговор завершён — отличная работа!", "next": null }
-            ]
+              {
+                "id": "r1",
+                "hebrew": "תודה!",
+                "transcription": "Тода́!",
+                "translation": "Спасибо!",
+                "quality": "best",
+                "feedback": "Разговор завершён — отличная работа!",
+                "next": null,
+                "en": {
+                  "transcription": "Todá!",
+                  "translation": "Thanks!",
+                  "feedback": "Conversation complete — well done!"
+                }
+              }
+            ],
+            "en": {
+              "speaker": "Dana",
+              "transcription": "Sabába! Aní kvar khozéret",
+              "translation": "Great! I'll be right back"
+            }
           },
           {
-            "id": "n5", "speaker": "Дана",
-            "hebrew": "אין בעיה. בהצלחה היום!", "transcription": "Эйн бая́. Беацлаха́ айо́м!", "translation": "Без проблем. Удачи сегодня!",
+            "id": "n5",
+            "speaker": "Дана",
+            "hebrew": "אין בעיה. בהצלחה היום!",
+            "transcription": "Эйн бая́. Беацлаха́ айо́м!",
+            "translation": "Без проблем. Удачи сегодня!",
             "responses": [
-              { "id": "r1", "hebrew": "תודה!", "transcription": "Тода́!", "translation": "Спасибо!", "quality": "best", "feedback": "Разговор завершён — отличная работа!", "next": null }
-            ]
+              {
+                "id": "r1",
+                "hebrew": "תודה!",
+                "transcription": "Тода́!",
+                "translation": "Спасибо!",
+                "quality": "best",
+                "feedback": "Разговор завершён — отличная работа!",
+                "next": null,
+                "en": {
+                  "transcription": "Todá!",
+                  "translation": "Thanks!",
+                  "feedback": "Conversation complete — well done!"
+                }
+              }
+            ],
+            "en": {
+              "speaker": "Dana",
+              "transcription": "Eyn bayá. Behatslakhá hayóm!",
+              "translation": "No problem. Good luck today!"
+            }
           }
-        ]
+        ],
+        "en": {
+          "title": "Morning at the office",
+          "description": "Your colleague Dana greets you in the morning. Keep the small talk going.",
+          "setting": "The office, morning. You arrive at work; your colleague Dana is standing by the coffee machine."
+        }
       }
-    ]
+    ],
+    "en": {
+      "title": "Greetings and Small Talk",
+      "description": "How to say hello, ask “how are you”, talk about how you feel and keep up a short chat with a colleague.",
+      "topic": "Greetings"
+    }
   }
 }

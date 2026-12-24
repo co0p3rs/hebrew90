@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { HebrewInput, type HebrewInputHandle } from '@/components/HebrewInput';
 import { useSettings } from '@/hooks/useSettings';
+import { getLang, tr } from '@/i18n';
 import { checkHebrewAnswer, checkRussianAnswer } from '@/services/answers';
 import type { TypeQuestion } from '../engine/types';
 import { Prompt } from './Prompt';
@@ -60,21 +61,21 @@ export function TypeExercise({
           disabled={locked}
           showKeyboard={settings.exercise.showHebrewKeyboard}
           mapPhysical={settings.exercise.mapPhysicalKeyboard}
-          placeholder="Пишите на иврите…"
-          ariaLabel="Ответ на иврите"
+          placeholder={tr('Пишите на иврите…', 'Type in Hebrew…')}
+          ariaLabel={tr('Ответ на иврите', 'Answer in Hebrew')}
           autoFocus
           tone={tone}
         />
       ) : (
         <input
           className={`input text-xl ${tone === 'correct' ? 'border-brand-500 bg-brand-50 dark:bg-brand-950/40' : tone === 'wrong' ? 'border-red-400 bg-red-50 dark:bg-red-950/40' : ''}`}
-          lang="ru"
+          lang={getLang()}
           dir="ltr"
           autoComplete="off"
           spellCheck={false}
           autoFocus
-          aria-label="Ответ на русском"
-          placeholder="Ответ по-русски…"
+          aria-label={tr('Ответ на русском', 'Answer in English')}
+          placeholder={tr('Ответ по-русски…', 'Answer in English…')}
           disabled={locked}
           value={value}
           onChange={(e) => setValue(e.target.value)}

@@ -1,5 +1,7 @@
 // Minimal GitHub Gist client (browser fetch, no server). Used for optional cross-device sync.
 
+import { tr } from '@/i18n';
+
 export const GIST_FILENAME = 'hebrew90-progress.json';
 export const GIST_DESCRIPTION = 'Hebrew90 — прогресс обучения (синхронизация)';
 const API = 'https://api.github.com';
@@ -40,16 +42,38 @@ async function gh(
     });
   } catch {
     throw new SyncError(
-      'Нет соединения с GitHub. Синхронизация повторится, когда появится интернет.',
+      tr(
+        'Нет соединения с GitHub. Синхронизация повторится, когда появится интернет.',
+        'No connection to GitHub. Sync will retry once you are back online.',
+      ),
       'network',
     );
   }
   if (res.status === 401)
-    throw new SyncError('Токен GitHub недействителен, истёк или был отозван. Создайте новый токен.', 'auth');
+    throw new SyncError(
+      tr(
+        'Токен GitHub недействителен, истёк или был отозван. Создайте новый токен.',
+        'The GitHub token is invalid, expired or revoked. Create a new token.',
+      ),
+      'auth',
+    );
   if (res.status === 403 || res.status === 404) {
-    throw new SyncError('У токена нет доступа к Gist. При создании токена отметьте право «gist».', 'scope');
+    throw new SyncError(
+      tr(
+        'У токена нет доступа к Gist. При создании токена отметьте право «gist».',
+        'The token has no access to Gist. When creating the token, select the “gist” scope.',
+      ),
+      'scope',
+    );
   }
-  if (!res.ok) throw new SyncError(`GitHub вернул ошибку ${res.status}. Попробуйте позже.`, 'other');
+  if (!res.ok)
+    throw new SyncError(
+      tr(
+        `GitHub вернул ошибку ${res.status}. Попробуйте позже.`,
+        `GitHub returned error ${res.status}. Please try again later.`,
+      ),
+      'other',
+    );
   return res;
 }
 
@@ -65,7 +89,13 @@ export async function getLogin(token: string, f?: FetchLike): Promise<string> {
       .map((s) => s.trim())
       .includes('gist')
   ) {
-    throw new SyncError('У токена нет права «gist». Создайте токен с отмеченным пунктом «gist».', 'scope');
+    throw new SyncError(
+      tr(
+        'У токена нет права «gist». Создайте токен с отмеченным пунктом «gist».',
+        'The token lacks the “gist” scope. Create a token with “gist” selected.',
+      ),
+      'scope',
+    );
   }
   const body = (await res.json()) as { login?: string };
   return body.login ?? '';
@@ -114,7 +144,10 @@ export async function readGist(
     try {
       return await (await f(file.raw_url, { cache: 'no-store' })).text();
     } catch {
-      throw new SyncError('Не удалось скачать данные из Gist.', 'network');
+      throw new SyncError(
+        tr('Не удалось скачать данные из Gist.', 'Could not download data from Gist.'),
+        'network',
+      );
     }
   }
   return file.content ?? null;

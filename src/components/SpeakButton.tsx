@@ -1,5 +1,6 @@
 import { Volume2, VolumeX } from 'lucide-react';
 import { useSpeech } from '@/hooks/useSpeech';
+import { tr } from '@/i18n';
 import { cn } from './ui';
 
 export function SpeakButton({
@@ -7,7 +8,7 @@ export function SpeakButton({
   rate,
   size = 'md',
   className,
-  label = 'Произнести',
+  label = tr('Произнести', 'Play'),
 }: {
   text: string;
   rate?: number;
@@ -27,8 +28,8 @@ export function SpeakButton({
           dims,
           className,
         )}
-        title="Голос для иврита не найден в этом браузере"
-        aria-label="Озвучка недоступна: нет голоса для иврита"
+        title={tr('Голос для иврита не найден в этом браузере', 'No Hebrew voice found in this browser')}
+        aria-label={tr('Озвучка недоступна: нет голоса для иврита', 'Audio unavailable: no Hebrew voice')}
         role="img"
       >
         <VolumeX size={icon} />

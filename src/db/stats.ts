@@ -1,5 +1,6 @@
 import { LETTERS } from '@/data/alphabet';
 import { BUILT_IN_DIALOGUES } from '@/data/conversations';
+import { deepLoc } from '@/i18n';
 import type { AchievementStats } from '@/services/achievements';
 import { accuracy, currentStreak, isActiveDay, levelFromXp, longestStreak } from '@/services/gamification';
 import { isDue, isLearned, masteryOf, MASTERY_ORDER } from '@/services/srs';
@@ -104,5 +105,5 @@ export async function computeAchievementStats(): Promise<AchievementStats> {
 
 export async function allDialogues() {
   const lessons = await db.lessons.orderBy('day').toArray();
-  return [...lessons.flatMap((l) => l.dialogues), ...BUILT_IN_DIALOGUES];
+  return deepLoc([...lessons.flatMap((l) => l.dialogues), ...BUILT_IN_DIALOGUES]);
 }

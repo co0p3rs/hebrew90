@@ -1,6 +1,7 @@
 import { Eraser, Undo2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CURSIVE_FONT_FAMILY } from '@/hooks/useCursiveFont';
+import { tr } from '@/i18n';
 
 interface Props {
   letter: string;
@@ -89,7 +90,7 @@ export function HandwritingCanvas({ letter, guide }: Props) {
       <canvas
         ref={canvasRef}
         className="h-72 w-full touch-none rounded-3xl border-2 border-ink-200 bg-white dark:border-ink-700 dark:bg-ink-900"
-        aria-label={`Поле для письма буквы ${letter}`}
+        aria-label={`${tr('Поле для письма буквы', 'Writing area for the letter')} ${letter}`}
         role="img"
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -117,10 +118,10 @@ export function HandwritingCanvas({ letter, guide }: Props) {
           onClick={() => setStrokes((s) => s.slice(0, -1))}
           disabled={!strokes.length}
         >
-          <Undo2 size={16} /> Отменить штрих
+          <Undo2 size={16} /> {tr('Отменить штрих', 'Undo stroke')}
         </button>
         <button className="btn-secondary btn-sm" onClick={() => setStrokes([])} disabled={!strokes.length}>
-          <Eraser size={16} /> Очистить
+          <Eraser size={16} /> {tr('Очистить', 'Clear')}
         </button>
       </div>
     </div>

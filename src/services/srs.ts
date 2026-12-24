@@ -13,6 +13,7 @@
  *   flashcards: «Не знаю» = 1, «Сложно» = 3, «Знаю» = 4, «Легко» = 5
  *   exercises:  wrong = 1, correct with hint = 3, correct recognition = 4, correct production (typed) = 5
  */
+import { tr } from '@/i18n';
 import type { MasteryLevel, ReviewState } from '@/types';
 
 export const DEFAULT_EASE = 2.5;
@@ -92,13 +93,16 @@ export function isLearned(state: ReviewState | undefined): boolean {
   return !!state && state.firstLearnedAt !== null && state.repetitions >= 1;
 }
 
-export const MASTERY_LABELS: Record<MasteryLevel, string> = {
-  new: 'Новое',
-  learning: 'Изучаю',
-  reviewing: 'Повторяю',
-  known: 'Знаю',
-  mastered: 'Освоено',
-};
+export function masteryLabel(m: MasteryLevel): string {
+  const labels: Record<MasteryLevel, [string, string]> = {
+    new: ['Новое', 'New'],
+    learning: ['Изучаю', 'Learning'],
+    reviewing: ['Повторяю', 'Reviewing'],
+    known: ['Знаю', 'Known'],
+    mastered: ['Освоено', 'Mastered'],
+  };
+  return tr(...labels[m]);
+}
 
 export const MASTERY_ORDER: MasteryLevel[] = ['new', 'learning', 'reviewing', 'known', 'mastered'];
 

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { ReviewState } from '@/types';
+import { getLang, tr } from '@/i18n';
 import { formatPath } from './lessonSchema';
 
 export const BACKUP_FORMAT = 'hebrew90-backup';
@@ -40,6 +41,17 @@ export const backupSchema = z.object({
 export type BackupFile = z.infer<typeof backupSchema>;
 export type BackupData = BackupFile['data'];
 
+/** Schema messages are written in Russian (built at module load); translate them when reported. */
+function localizeBackupMessage(message: string): string {
+  if (getLang() !== 'en') return message;
+  if (message === 'это не файл резервной копии Hebrew90') return 'this is not a Hebrew90 backup file';
+  let m = message.match(/^каждая запись должна иметь поле «(.*)»$/);
+  if (m) return `every record must have the “${m[1]}” field`;
+  m = message.match(/^версия копии новее приложения \(поддерживается до (.*)\)$/);
+  if (m) return `the backup version is newer than the app (up to ${m[1]} is supported)`;
+  return message;
+}
+
 export type BackupParse = { ok: true; backup: BackupFile } | { ok: false; errors: string[] };
 
 export function parseBackup(raw: string): BackupParse {
@@ -47,13 +59,18 @@ export function parseBackup(raw: string): BackupParse {
   try {
     json = JSON.parse(raw);
   } catch (e) {
-    return { ok: false, errors: [`Некорректный JSON: ${(e as Error).message}`] };
+    return {
+      ok: false,
+      errors: [tr(`Некорректный JSON: ${(e as Error).message}`, `Invalid JSON: ${(e as Error).message}`)],
+    };
   }
   const res = backupSchema.safeParse(json);
   if (!res.success)
     return {
       ok: false,
-      errors: res.error.issues.slice(0, 20).map((i) => `${formatPath(i.path)}: ${i.message}`),
+      errors: res.error.issues
+        .slice(0, 20)
+        .map((i) => `${formatPath(i.path)}: ${localizeBackupMessage(i.message)}`),
     };
   return { ok: true, backup: res.data };
 }

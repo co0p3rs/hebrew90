@@ -1,5 +1,6 @@
 import { RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { tr } from '@/i18n';
 
 /**
  * Registers the service worker (production only) and asks before activating a new version,
@@ -35,14 +36,14 @@ export function UpdatePrompt() {
       >
         <RefreshCw className="shrink-0 text-brand-600" size={20} />
         <div className="flex-1 text-sm">
-          <div className="font-semibold">Доступна новая версия</div>
-          <div className="muted">Ваш прогресс сохранится.</div>
+          <div className="font-semibold">{tr('Доступна новая версия', 'A new version is available')}</div>
+          <div className="muted">{tr('Ваш прогресс сохранится.', 'Your progress will be kept.')}</div>
         </div>
         <button className="btn-ghost btn-sm" onClick={() => setUpdate(null)}>
-          Позже
+          {tr('Позже', 'Later')}
         </button>
         <button className="btn-primary btn-sm" onClick={() => void update(true)}>
-          Обновить
+          {tr('Обновить', 'Update')}
         </button>
       </div>
     );
@@ -53,7 +54,7 @@ export function UpdatePrompt() {
         role="status"
         className="fixed inset-x-3 bottom-24 z-[60] mx-auto max-w-md rounded-2xl bg-ink-900 p-3 text-center text-sm text-white shadow-lg lg:bottom-6"
       >
-        Приложение готово к работе офлайн
+        {tr('Приложение готово к работе офлайн', 'The app is ready to work offline')}
       </div>
     );
   }

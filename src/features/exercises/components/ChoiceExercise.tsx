@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { He, cn } from '@/components/ui';
+import { tr } from '@/i18n';
 import { normalizeHebrew } from '@/utils/hebrew';
 import type { ChoiceQuestion } from '../engine/types';
 import { Prompt } from './Prompt';
@@ -55,7 +56,7 @@ export function ChoiceExercise({
       <div
         className={cn('grid gap-3', q.options.length > 3 && 'sm:grid-cols-2')}
         role="radiogroup"
-        aria-label="Варианты ответа"
+        aria-label={tr('Варианты ответа', 'Answer options')}
       >
         {q.options.map((o, i) => {
           const isSel = selected === o;

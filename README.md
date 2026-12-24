@@ -1,11 +1,12 @@
 # Hebrew90 — иврит за 90 дней
 
 A free, personal Hebrew learning web app for Russian speakers in Israel, focused on practical
-conversational Hebrew. Russian interface, works offline, installs as a PWA, and keeps **all data on your
+conversational Hebrew. Learn from **Russian or English** (switchable interface and translations), works offline, installs as a PWA, and keeps **all data on your
 device** — no accounts, no server, no paid APIs, no ads, no analytics.
 
 ## Features
 
+- **Two languages** — choose «Русский → иврит» or “English → Hebrew” in onboarding or Settings: the interface, translations, Latin/Cyrillic transcriptions, grammar, exercises, dialogues and answer checking all switch. Lesson JSON supports optional `en` fields.
 - **Dashboard** — day X/90, daily XP goal, streaks, words learned/due, accuracy, weekly chart, upcoming reviews, recent sessions.
 - **Learning path** — 90-day roadmap (3 months, 23 topics). A day becomes available only when a real lesson for it exists.
 - **Lesson 1 built in** — «Приветствие и Small Talk»: 31 words with forms, nikud, stress-marked transcription, 8 practice sentences, 5 grammar sections, 18 authored exercises and a branching dialogue.

@@ -16,12 +16,14 @@ import { EmptyState, He, PageHeader, ProgressBar, StatTile, cn } from '@/compone
 import { db } from '@/db/database';
 import { buildOverview } from '@/db/stats';
 import { useSettings } from '@/hooks/useSettings';
+import { deepLoc, tr } from '@/i18n';
 import { accuracy, programDay } from '@/services/gamification';
-import { MASTERY_LABELS, MASTERY_ORDER } from '@/services/srs';
+import { masteryLabel, MASTERY_ORDER } from '@/services/srs';
 import { addDays, formatDayMonth, formatDuration, lastNDays, parseDateKey, toDateKey } from '@/utils/date';
 
 const MASTERY_FILL = ['#aebdb6', '#fb7185', '#fbbf24', '#38bdf8', '#16bd5b'];
-const MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const MONTHS_SHORT_RU = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const MONTHS_SHORT_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function StatisticsPage() {
   const settings = useSettings();
@@ -33,7 +35,13 @@ export function StatisticsPage() {
       db.lessons.toArray(),
       db.lessonProgress.toArray(),
     ]);
-    return { overview: buildOverview(days, words, reviews), words, reviews, lessons, progress };
+    return {
+      overview: buildOverview(days, words, reviews),
+      words: deepLoc(words),
+      reviews,
+      lessons,
+      progress,
+    };
   }, []);
   if (!data) return null;
   const { overview: o, words, reviews } = data;
@@ -43,10 +51,18 @@ export function StatisticsPage() {
   if (o.totalExercises === 0) {
     return (
       <div className="space-y-6">
-        <PageHeader title="Статистика" />
-        <EmptyState icon={<BarChart3 />} title="Статистика появится после первых занятий">
-          Здесь будут время занятий, точность, рост словаря, освоение слов и календарь активности — только по
-          вашим реальным ответам.
+        <PageHeader title={tr('Статистика', 'Statistics')} />
+        <EmptyState
+          icon={<BarChart3 />}
+          title={tr(
+            'Статистика появится после первых занятий',
+            'Statistics will appear after your first sessions',
+          )}
+        >
+          {tr(
+            'Здесь будут время занятий, точность, рост словаря, освоение слов и календарь активности — только по вашим реальным ответам.',
+            'Here you’ll see study time, accuracy, vocabulary growth, word mastery and an activity calendar — based only on your real answers.',
+          )}
         </EmptyState>
       </div>
     );
@@ -70,7 +86,10 @@ export function StatisticsPage() {
   const months = [...monthMap.entries()]
     .sort()
     .slice(-6)
-    .map(([k, xp]) => ({ label: `${MONTHS_SHORT[Number(k.slice(5, 7)) - 1]} ${k.slice(2, 4)}`, xp }));
+    .map(([k, xp]) => ({
+      label: `${tr(MONTHS_SHORT_RU[Number(k.slice(5, 7)) - 1] ?? '', MONTHS_SHORT_EN[Number(k.slice(5, 7)) - 1] ?? '')} ${k.slice(2, 4)}`,
+      xp,
+    }));
 
   const learnedDates = reviews
     .map((r) => r.firstLearnedAt)
@@ -91,7 +110,7 @@ export function StatisticsPage() {
   });
 
   const mastery = MASTERY_ORDER.map((m, i) => ({
-    label: MASTERY_LABELS[m],
+    label: masteryLabel(m),
     value: o.mastery[m],
     fill: MASTERY_FILL[i],
   }));
@@ -139,51 +158,57 @@ export function StatisticsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Статистика" subtitle="Только реальные данные ваших занятий на этом устройстве." />
+      <PageHeader
+        title={tr('Статистика', 'Statistics')}
+        subtitle={tr(
+          'Только реальные данные ваших занятий на этом устройстве.',
+          'Only real data from your sessions on this device.',
+        )}
+      />
 
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatTile
           icon={<Clock size={20} />}
-          label="Время занятий"
+          label={tr('Время занятий', 'Study time')}
           value={formatDuration(o.totalStudySeconds)}
-          hint={`Сегодня: ${formatDuration(todaySec)}`}
+          hint={tr(`Сегодня: ${formatDuration(todaySec)}`, `Today: ${formatDuration(todaySec)}`)}
           tone="sky"
         />
         <StatTile
           icon={<ListChecks size={20} />}
-          label="Упражнений"
+          label={tr('Упражнений', 'Exercises')}
           value={o.totalExercises}
           hint={`✓ ${o.totalCorrect} · ✗ ${o.totalIncorrect}`}
         />
         <StatTile
           icon={<Target size={20} />}
-          label="Точность"
+          label={tr('Точность', 'Accuracy')}
           value={`${Math.round(o.accuracy * 100)}%`}
           tone="violet"
         />
         <StatTile
           icon={<Flame size={20} />}
-          label="Серия"
-          value={`${o.currentStreak} дн.`}
-          hint={`Рекорд: ${o.longestStreak} дн.`}
+          label={tr('Серия', 'Streak')}
+          value={tr(`${o.currentStreak} дн.`, `${o.currentStreak} d`)}
+          hint={tr(`Рекорд: ${o.longestStreak} дн.`, `Best: ${o.longestStreak} d`)}
           tone="rose"
         />
       </div>
 
       <section className="card space-y-3">
         <h2 className="flex items-center gap-2 font-bold">
-          <TrendingUp size={18} /> Прогресс к цели 90 дней
+          <TrendingUp size={18} /> {tr('Прогресс к цели 90 дней', 'Progress toward the 90-day goal')}
         </h2>
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <div className="muted text-xs">День программы</div>
+            <div className="muted text-xs">{tr('День программы', 'Program day')}</div>
             <div className="text-xl font-bold">{day} / 90</div>
             <ProgressBar value={day / 90} className="mt-1 h-2" tone="amber" />
           </div>
           <div>
-            <div className="muted text-xs">Пройдено уроков</div>
+            <div className="muted text-xs">{tr('Пройдено уроков', 'Lessons completed')}</div>
             <div className="text-xl font-bold">
-              {completedLessons} / {data.lessons.length} доступных
+              {completedLessons} / {data.lessons.length} {tr('доступных', 'available')}
             </div>
             <ProgressBar
               value={data.lessons.length ? completedLessons / data.lessons.length : 0}
@@ -191,11 +216,15 @@ export function StatisticsPage() {
             />
           </div>
           <div>
-            <div className="muted text-xs">Уровень</div>
+            <div className="muted text-xs">{tr('Уровень', 'Level')}</div>
             <div className="text-xl font-bold">
               {o.level.level} · {o.totalXp} XP
             </div>
-            <ProgressBar value={o.level.progress} className="mt-1 h-2" label="До следующего уровня" />
+            <ProgressBar
+              value={o.level.progress}
+              className="mt-1 h-2"
+              label={tr('До следующего уровня', 'To the next level')}
+            />
           </div>
         </div>
       </section>
@@ -203,7 +232,7 @@ export function StatisticsPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="card">
           <h2 className="mb-3 flex items-center gap-2 font-bold">
-            <Zap size={18} /> XP за 14 дней
+            <Zap size={18} /> {tr('XP за 14 дней', 'XP over 14 days')}
           </h2>
           <div className="h-52">
             <ResponsiveContainer>
@@ -219,7 +248,7 @@ export function StatisticsPage() {
         </section>
         <section className="card">
           <h2 className="mb-3 flex items-center gap-2 font-bold">
-            <Clock size={18} /> Минуты занятий за 14 дней
+            <Clock size={18} /> {tr('Минуты занятий за 14 дней', 'Study minutes over 14 days')}
           </h2>
           <div className="h-52">
             <ResponsiveContainer>
@@ -228,13 +257,13 @@ export function StatisticsPage() {
                 <XAxis dataKey="label" tick={{ fontSize: 10, fill: 'currentColor' }} interval={1} />
                 <YAxis width={32} tick={{ fontSize: 11, fill: 'currentColor' }} />
                 <Tooltip />
-                <Bar dataKey="min" name="Минуты" fill="#38bdf8" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="min" name={tr('Минуты', 'Minutes')} fill="#38bdf8" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </section>
         <section className="card">
-          <h2 className="mb-3 font-bold">XP по неделям</h2>
+          <h2 className="mb-3 font-bold">{tr('XP по неделям', 'XP by week')}</h2>
           <div className="h-52">
             <ResponsiveContainer>
               <BarChart data={weeks}>
@@ -248,7 +277,7 @@ export function StatisticsPage() {
           </div>
         </section>
         <section className="card">
-          <h2 className="mb-3 font-bold">XP по месяцам</h2>
+          <h2 className="mb-3 font-bold">{tr('XP по месяцам', 'XP by month')}</h2>
           <div className="h-52">
             <ResponsiveContainer>
               <BarChart data={months}>
@@ -262,7 +291,9 @@ export function StatisticsPage() {
           </div>
         </section>
         <section className="card">
-          <h2 className="mb-3 font-bold">Рост словаря (выученные слова)</h2>
+          <h2 className="mb-3 font-bold">
+            {tr('Рост словаря (выученные слова)', 'Vocabulary growth (words learned)')}
+          </h2>
           <div className="h-52">
             <ResponsiveContainer>
               <AreaChart data={growth}>
@@ -270,13 +301,19 @@ export function StatisticsPage() {
                 <XAxis dataKey="label" tick={{ fontSize: 10, fill: 'currentColor' }} />
                 <YAxis width={32} allowDecimals={false} tick={{ fontSize: 11, fill: 'currentColor' }} />
                 <Tooltip />
-                <Area dataKey="words" name="Слов" stroke="#16bd5b" fill="#16bd5b" fillOpacity={0.25} />
+                <Area
+                  dataKey="words"
+                  name={tr('Слов', 'Words')}
+                  stroke="#16bd5b"
+                  fill="#16bd5b"
+                  fillOpacity={0.25}
+                />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </section>
         <section className="card">
-          <h2 className="mb-3 font-bold">Уровни освоения слов</h2>
+          <h2 className="mb-3 font-bold">{tr('Уровни освоения слов', 'Word mastery levels')}</h2>
           <div className="h-52">
             <ResponsiveContainer>
               <BarChart data={mastery} layout="vertical">
@@ -288,7 +325,7 @@ export function StatisticsPage() {
                   tick={{ fontSize: 12, fill: 'currentColor' }}
                 />
                 <Tooltip />
-                <Bar dataKey="value" name="Слов" radius={[0, 6, 6, 0]}>
+                <Bar dataKey="value" name={tr('Слов', 'Words')} radius={[0, 6, 6, 0]}>
                   {mastery.map((m) => (
                     <Cell key={m.label} fill={m.fill} />
                   ))}
@@ -300,13 +337,16 @@ export function StatisticsPage() {
       </div>
 
       <section className="card">
-        <h2 className="mb-3 font-bold">Календарь активности</h2>
+        <h2 className="mb-3 font-bold">{tr('Календарь активности', 'Activity calendar')}</h2>
         <div className="overflow-x-auto">
           <div
             className="grid grid-flow-col grid-rows-7 gap-1"
             style={{ width: 'max-content' }}
             role="img"
-            aria-label="Календарь активности за последние 18 недель"
+            aria-label={tr(
+              'Календарь активности за последние 18 недель',
+              'Activity calendar for the last 18 weeks',
+            )}
           >
             {calDays.map((d) => {
               const xp = byDate.get(d)?.xp ?? 0;
@@ -321,19 +361,19 @@ export function StatisticsPage() {
           </div>
         </div>
         <div className="muted mt-2 flex items-center gap-1 text-xs">
-          Меньше{' '}
+          {tr('Меньше', 'Less')}{' '}
           {LEVEL_CLS.map((c) => (
             <span key={c} className={cn('h-3 w-3 rounded-[3px]', c)} />
           ))}{' '}
-          Больше
+          {tr('Больше', 'More')}
         </div>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="card">
-          <h2 className="mb-3 font-bold">Самые трудные слова</h2>
+          <h2 className="mb-3 font-bold">{tr('Самые трудные слова', 'Hardest words')}</h2>
           {difficult.length === 0 ? (
-            <p className="muted text-sm">Пока ошибок нет — отлично!</p>
+            <p className="muted text-sm">{tr('Пока ошибок нет — отлично!', 'No mistakes so far — great!')}</p>
           ) : (
             <ul className="divide-y divide-ink-100 dark:divide-ink-800">
               {difficult.map((r) => {
@@ -343,7 +383,11 @@ export function StatisticsPage() {
                     <span>
                       <span className="font-medium">{w?.translation}</span>{' '}
                       <span className="muted">
-                        · ошибок {r.incorrectCount}, верно {r.correctCount}
+                        ·{' '}
+                        {tr(
+                          `ошибок ${r.incorrectCount}, верно ${r.correctCount}`,
+                          `${r.incorrectCount} wrong, ${r.correctCount} correct`,
+                        )}
                       </span>
                     </span>
                     <He className="text-lg">{w?.hebrew}</He>
@@ -354,9 +398,14 @@ export function StatisticsPage() {
           )}
         </section>
         <section className="card">
-          <h2 className="mb-3 font-bold">Сильные категории</h2>
+          <h2 className="mb-3 font-bold">{tr('Сильные категории', 'Strongest categories')}</h2>
           {categories.length === 0 ? (
-            <p className="muted text-sm">Нужно больше ответов (минимум 3 в категории).</p>
+            <p className="muted text-sm">
+              {tr(
+                'Нужно больше ответов (минимум 3 в категории).',
+                'More answers needed (at least 3 per category).',
+              )}
+            </p>
           ) : (
             <ul className="space-y-3">
               {categories.map((c) => (
@@ -364,7 +413,7 @@ export function StatisticsPage() {
                   <div className="mb-1 flex justify-between">
                     <span>{c.name}</span>
                     <span className="font-semibold">
-                      {Math.round(c.acc * 100)}% · {c.n} отв.
+                      {Math.round(c.acc * 100)}% · {c.n} {tr('отв.', 'ans.')}
                     </span>
                   </div>
                   <ProgressBar value={c.acc} className="h-2" label={c.name} />

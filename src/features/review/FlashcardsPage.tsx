@@ -8,32 +8,33 @@ import { EmptyState, He, ProgressBar, cn } from '@/components/ui';
 import { db } from '@/db/database';
 import { completeSession, recordAnswer } from '@/db/progress';
 import { useSettings } from '@/hooks/useSettings';
+import { deepLoc, tr } from '@/i18n';
 import { XP } from '@/services/gamification';
 import { isDue, sortForReview, type Quality } from '@/services/srs';
 import type { VocabularyItem } from '@/types';
 import { shuffle, uid } from '@/utils/random';
 
-const BUTTONS: { label: string; quality: Quality; key: string; cls: string }[] = [
+const buttons = (): { label: string; quality: Quality; key: string; cls: string }[] => [
   {
-    label: 'Не знаю',
+    label: tr('Не знаю', 'Don’t know'),
     quality: 1,
     key: '1',
     cls: 'bg-red-100 text-red-800 hover:bg-red-200 dark:bg-red-950 dark:text-red-200',
   },
   {
-    label: 'Сложно',
+    label: tr('Сложно', 'Hard'),
     quality: 3,
     key: '2',
     cls: 'bg-amber-100 text-amber-800 hover:bg-amber-200 dark:bg-amber-950 dark:text-amber-200',
   },
   {
-    label: 'Знаю',
+    label: tr('Знаю', 'Know it'),
     quality: 4,
     key: '3',
     cls: 'bg-brand-100 text-brand-800 hover:bg-brand-200 dark:bg-brand-950 dark:text-brand-200',
   },
   {
-    label: 'Легко',
+    label: tr('Легко', 'Easy'),
     quality: 5,
     key: '4',
     cls: 'bg-sky-100 text-sky-800 hover:bg-sky-200 dark:bg-sky-950 dark:text-sky-200',
@@ -56,7 +57,7 @@ export function FlashcardsPage() {
   const [done, setDone] = useState(false);
 
   const data = useLiveQuery(
-    async () => ({ words: await db.vocabulary.toArray(), reviews: await db.reviews.toArray() }),
+    async () => ({ words: deepLoc(await db.vocabulary.toArray()), reviews: await db.reviews.toArray() }),
     [],
   );
 
@@ -93,7 +94,7 @@ export function FlashcardsPage() {
         xp,
         durationMs: Date.now() - cardStart.current,
         prompt: card.hebrew,
-        userAnswer: BUTTONS.find((b) => b.quality === quality)?.label ?? '',
+        userAnswer: buttons().find((b) => b.quality === quality)?.label ?? '',
         expectedAnswer: card.translation,
         grades: [{ wordId: card.id, quality }],
       });
@@ -128,7 +129,7 @@ export function FlashcardsPage() {
         e.preventDefault();
         setFlipped((f) => !f);
       }
-      const b = BUTTONS.find((x) => x.key === e.key);
+      const b = buttons().find((x) => x.key === e.key);
       if (b && flipped) void grade(b.quality);
       if (e.key === 'Escape') navigate('/review');
     };
@@ -137,20 +138,28 @@ export function FlashcardsPage() {
   }, [flipped, grade, done, navigate]);
 
   if (!deck)
-    return <div className="flex min-h-dvh items-center justify-center" role="status" aria-label="Загрузка" />;
+    return (
+      <div
+        className="flex min-h-dvh items-center justify-center"
+        role="status"
+        aria-label={tr('Загрузка', 'Loading')}
+      />
+    );
   if (deck.length === 0) {
     return (
       <div className="mx-auto max-w-lg p-6">
         <EmptyState
           icon={<Layers />}
-          title="Карточек нет"
+          title={tr('Карточек нет', 'No flashcards')}
           action={
             <Link to="/review" className="btn-primary">
-              Назад
+              {tr('Назад', 'Back')}
             </Link>
           }
         >
-          {source === 'due' ? 'Сейчас нет слов, которые пора повторить.' : 'В выбранном наборе нет слов.'}
+          {source === 'due'
+            ? tr('Сейчас нет слов, которые пора повторить.', 'No words are due for review right now.')
+            : tr('В выбранном наборе нет слов.', 'The selected set has no words.')}
         </EmptyState>
       </div>
     );
@@ -159,13 +168,16 @@ export function FlashcardsPage() {
   if (done) {
     return (
       <div className="mx-auto max-w-md space-y-4 p-6 text-center" data-testid="flashcards-done">
-        <h1 className="text-2xl font-bold">Карточки пройдены!</h1>
+        <h1 className="text-2xl font-bold">{tr('Карточки пройдены!', 'Flashcards complete!')}</h1>
         <p className="muted">
-          Вы знали {stats.known} из {deck.length} · +{stats.xp} XP (+ бонус за занятие)
+          {tr(
+            `Вы знали ${stats.known} из ${deck.length} · +${stats.xp} XP (+ бонус за занятие)`,
+            `You knew ${stats.known} of ${deck.length} · +${stats.xp} XP (+ session bonus)`,
+          )}
         </p>
         <div className="flex justify-center gap-2">
           <Link to="/review" className="btn-primary">
-            Готово
+            {tr('Готово', 'Done')}
           </Link>
         </div>
       </div>
@@ -177,10 +189,14 @@ export function FlashcardsPage() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col px-4 py-3">
       <div className="flex items-center gap-3">
-        <Link to="/review" className="btn-ghost btn-sm" aria-label="Выйти">
+        <Link to="/review" className="btn-ghost btn-sm" aria-label={tr('Выйти', 'Exit')}>
           <X size={20} />
         </Link>
-        <ProgressBar value={i / deck.length} label="Прогресс карточек" className="flex-1" />
+        <ProgressBar
+          value={i / deck.length}
+          label={tr('Прогресс карточек', 'Flashcard progress')}
+          className="flex-1"
+        />
         <span className="muted text-sm">
           {i + 1}/{deck.length}
         </span>
@@ -191,14 +207,17 @@ export function FlashcardsPage() {
           type="button"
           onClick={() => setFlipped((x) => !x)}
           className="card relative flex min-h-80 w-full flex-col items-center justify-center gap-4 text-center transition hover:shadow-lg"
-          aria-label={flipped ? 'Показать лицевую сторону' : 'Перевернуть карточку'}
+          aria-label={
+            flipped ? tr('Показать лицевую сторону', 'Show front') : tr('Перевернуть карточку', 'Flip card')
+          }
         >
           <He className="text-5xl font-bold sm:text-6xl">
             {settings.showNikud && card.hebrewNikud ? card.hebrewNikud : card.hebrew}
           </He>
           {!flipped && (
             <span className="muted flex items-center gap-1 text-sm">
-              <RotateCw size={14} /> Нажмите или пробел, чтобы перевернуть
+              <RotateCw size={14} />{' '}
+              {tr('Нажмите или пробел, чтобы перевернуть', 'Tap or press Space to flip')}
             </span>
           )}
           {flipped && (
@@ -208,10 +227,10 @@ export function FlashcardsPage() {
               {f?.masculine && f.feminine && (
                 <div className="flex justify-center gap-3 text-sm">
                   <span className="chip bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200">
-                    м.р. <He>{f.masculine.hebrew}</He> · {f.masculine.transcription}
+                    {tr('м.р.', 'm.')} <He>{f.masculine.hebrew}</He> · {f.masculine.transcription}
                   </span>
                   <span className="chip bg-pink-100 text-pink-800 dark:bg-pink-900/40 dark:text-pink-200">
-                    ж.р. <He>{f.feminine.hebrew}</He> · {f.feminine.transcription}
+                    {tr('ж.р.', 'f.')} <He>{f.feminine.hebrew}</He> · {f.feminine.transcription}
                   </span>
                 </div>
               )}
@@ -231,7 +250,7 @@ export function FlashcardsPage() {
       </div>
 
       <div className="safe-bottom grid grid-cols-4 gap-2 pb-4">
-        {BUTTONS.map((b) => (
+        {buttons().map((b) => (
           <button
             key={b.label}
             disabled={!flipped}

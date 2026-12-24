@@ -13,8 +13,20 @@
         "title": "Глагол «жить» — גר",
         "explanation": "Настоящее время согласуется с родом и числом: גר (гар) — м.р., גרה (гара́) — ж.р., גרים (гари́м) — мн.ч. м.р., גרות (гаро́т) — мн.ч. ж.р.",
         "examples": [
-          { "hebrew": "אני גר בתל אביב", "transcription": "Ани́ гар бе-Тель-Ави́в", "translation": "Я живу в Тель-Авиве (м.р.)" }
-        ]
+          {
+            "hebrew": "אני גר בתל אביב",
+            "transcription": "Ани́ гар бе-Тель-Ави́в",
+            "translation": "Я живу в Тель-Авиве (м.р.)",
+            "en": {
+              "transcription": "Aní gar be-Tel Avív",
+              "translation": "I live in Tel Aviv (m.)"
+            }
+          }
+        ],
+        "en": {
+          "title": "The verb “to live” — גר",
+          "explanation": "The present tense agrees with gender and number: גר (gar) — m., גרה (gará) — f., גרים (garím) — m. pl., גרות (garót) — f. pl."
+        }
       }
     ],
     "vocabulary": [
@@ -24,19 +36,68 @@
         "hebrewNikud": "גָּר",
         "transcription": "Гар",
         "translation": "Живу",
-        "acceptedTranslations": ["живу", "живёт", "живёшь", "жить"],
+        "acceptedTranslations": [
+          "живу",
+          "живёт",
+          "живёшь",
+          "жить"
+        ],
         "partOfSpeech": "verb",
         "category": "Глаголы",
         "forms": {
-          "masculine": { "hebrew": "גר", "transcription": "Гар" },
-          "feminine": { "hebrew": "גרה", "transcription": "Гара́" },
-          "masculinePlural": { "hebrew": "גרים", "transcription": "Гари́м" },
-          "femininePlural": { "hebrew": "גרות", "transcription": "Гаро́т" }
+          "masculine": {
+            "hebrew": "גר",
+            "transcription": "Гар",
+            "en": {
+              "transcription": "Gar"
+            }
+          },
+          "feminine": {
+            "hebrew": "גרה",
+            "transcription": "Гара́",
+            "en": {
+              "transcription": "Gará"
+            }
+          },
+          "masculinePlural": {
+            "hebrew": "גרים",
+            "transcription": "Гари́м",
+            "en": {
+              "transcription": "Garím"
+            }
+          },
+          "femininePlural": {
+            "hebrew": "גרות",
+            "transcription": "Гаро́т",
+            "en": {
+              "transcription": "Garót"
+            }
+          }
         },
         "examples": [
-          { "hebrew": "איפה אתה גר?", "transcription": "Эйфо́ ата́ гар?", "translation": "Где ты живёшь?" }
+          {
+            "hebrew": "איפה אתה גר?",
+            "transcription": "Эйфо́ ата́ гар?",
+            "translation": "Где ты живёшь?",
+            "en": {
+              "transcription": "Éyfo atá gar?",
+              "translation": "Where do you live?"
+            }
+          }
         ],
-        "notes": "Необязательное поле с пояснением."
+        "notes": "Необязательное поле с пояснением.",
+        "en": {
+          "transcription": "Gar",
+          "translation": "Live",
+          "acceptedTranslations": [
+            "live",
+            "lives",
+            "i live",
+            "to live"
+          ],
+          "category": "Verbs",
+          "notes": "Optional explanation field."
+        }
       },
       {
         "id": "word-where",
@@ -44,12 +105,30 @@
         "hebrewNikud": "אֵיפֹה",
         "transcription": "Эйфо́",
         "translation": "Где",
-        "acceptedTranslations": ["где"],
+        "acceptedTranslations": [
+          "где"
+        ],
         "partOfSpeech": "adverb",
         "category": "Вопросы",
         "examples": [
-          { "hebrew": "איפה הבית?", "transcription": "Эйфо́ а-ба́йт?", "translation": "Где дом?" }
-        ]
+          {
+            "hebrew": "איפה הבית?",
+            "transcription": "Эйфо́ а-ба́йт?",
+            "translation": "Где дом?",
+            "en": {
+              "transcription": "Éyfo ha-báyit?",
+              "translation": "Where is the house?"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Éyfo",
+          "translation": "Where",
+          "acceptedTranslations": [
+            "where"
+          ],
+          "category": "Questions"
+        }
       },
       {
         "id": "word-here",
@@ -57,12 +136,31 @@
         "hebrewNikud": "פֹּה",
         "transcription": "По",
         "translation": "Здесь",
-        "acceptedTranslations": ["здесь", "тут"],
+        "acceptedTranslations": [
+          "здесь",
+          "тут"
+        ],
         "partOfSpeech": "adverb",
         "category": "Места",
         "examples": [
-          { "hebrew": "אני גר פה", "transcription": "Ани́ гар по", "translation": "Я живу здесь" }
-        ]
+          {
+            "hebrew": "אני גר פה",
+            "transcription": "Ани́ гар по",
+            "translation": "Я живу здесь",
+            "en": {
+              "transcription": "Aní gar po",
+              "translation": "I live here"
+            }
+          }
+        ],
+        "en": {
+          "transcription": "Po",
+          "translation": "Here",
+          "acceptedTranslations": [
+            "here"
+          ],
+          "category": "Places"
+        }
       }
     ],
     "sentences": [
@@ -71,19 +169,161 @@
         "hebrew": "איפה אתה גר?",
         "transcription": "Эйфо́ ата́ гар?",
         "translation": "Где ты живёшь?",
-        "acceptedTranslations": ["где ты живёшь", "ты где живёшь"],
-        "alternativeHebrew": ["אתה גר איפה?"]
+        "acceptedTranslations": [
+          "где ты живёшь",
+          "ты где живёшь"
+        ],
+        "alternativeHebrew": [
+          "אתה גר איפה?"
+        ],
+        "en": {
+          "transcription": "Éyfo atá gar?",
+          "translation": "Where do you live?",
+          "acceptedTranslations": [
+            "where do you live"
+          ]
+        }
       }
     ],
     "exercises": [
-      { "id": "ex-tpl-choice", "type": "choice", "prompt": "איפה", "promptLang": "he", "optionsLang": "ru", "options": ["Где", "Здесь", "Живу"], "answer": "Где" },
-      { "id": "ex-tpl-to-he", "type": "translate-to-hebrew", "prompt": "Я живу здесь (говорит мужчина)", "answers": ["אני גר פה"], "hint": "живу — גר, здесь — פה" },
-      { "id": "ex-tpl-to-ru", "type": "translate-to-russian", "prompt": "אני גר פה", "transcription": "Ани́ гар по", "answers": ["я живу здесь", "я живу тут"] },
-      { "id": "ex-tpl-builder", "type": "sentence-builder", "prompt": "Где ты живёшь?", "answers": ["איפה אתה גר"], "extraTiles": ["פה"] },
-      { "id": "ex-tpl-missing", "type": "missing-word", "sentence": "___ אתה גר?", "translation": "Где ты живёшь?", "answer": "איפה", "options": ["איפה", "פה", "גר"] },
-      { "id": "ex-tpl-gender", "type": "gender-form", "situation": "Говорит женщина: «Я живу здесь».", "options": ["אני גר פה", "אני גרה פה"], "answer": "אני גרה פה", "explanation": "Женский род: גרה (гара́)." },
-      { "id": "ex-tpl-listen", "type": "listening", "text": "אני גר פה", "translation": "Я живу здесь", "mode": "type" },
-      { "id": "ex-tpl-match", "type": "matching", "pairs": [ { "hebrew": "גר", "russian": "живу" }, { "hebrew": "איפה", "russian": "где" }, { "hebrew": "פה", "russian": "здесь" } ] }
+      {
+        "id": "ex-tpl-choice",
+        "type": "choice",
+        "prompt": "איפה",
+        "promptLang": "he",
+        "optionsLang": "ru",
+        "options": [
+          "Где",
+          "Здесь",
+          "Живу"
+        ],
+        "answer": "Где",
+        "en": {
+          "options": [
+            "Where",
+            "Here",
+            "Live"
+          ],
+          "answer": "Where"
+        }
+      },
+      {
+        "id": "ex-tpl-to-he",
+        "type": "translate-to-hebrew",
+        "prompt": "Я живу здесь (говорит мужчина)",
+        "answers": [
+          "אני גר פה"
+        ],
+        "hint": "живу — גר, здесь — פה",
+        "en": {
+          "prompt": "I live here (a man speaking)",
+          "hint": "live — גר, here — פה"
+        }
+      },
+      {
+        "id": "ex-tpl-to-ru",
+        "type": "translate-to-russian",
+        "prompt": "אני גר פה",
+        "transcription": "Ани́ гар по",
+        "answers": [
+          "я живу здесь",
+          "я живу тут"
+        ],
+        "en": {
+          "transcription": "Aní gar po",
+          "answers": [
+            "i live here"
+          ]
+        }
+      },
+      {
+        "id": "ex-tpl-builder",
+        "type": "sentence-builder",
+        "prompt": "Где ты живёшь?",
+        "answers": [
+          "איפה אתה גר"
+        ],
+        "extraTiles": [
+          "פה"
+        ],
+        "en": {
+          "prompt": "Where do you live?"
+        }
+      },
+      {
+        "id": "ex-tpl-missing",
+        "type": "missing-word",
+        "sentence": "___ אתה גר?",
+        "translation": "Где ты живёшь?",
+        "answer": "איפה",
+        "options": [
+          "איפה",
+          "פה",
+          "גר"
+        ],
+        "en": {
+          "translation": "Where do you live?"
+        }
+      },
+      {
+        "id": "ex-tpl-gender",
+        "type": "gender-form",
+        "situation": "Говорит женщина: «Я живу здесь».",
+        "options": [
+          "אני גר פה",
+          "אני גרה פה"
+        ],
+        "answer": "אני גרה פה",
+        "explanation": "Женский род: גרה (гара́).",
+        "en": {
+          "situation": "A woman says: “I live here.”",
+          "explanation": "Feminine: גרה (gará)."
+        }
+      },
+      {
+        "id": "ex-tpl-listen",
+        "type": "listening",
+        "text": "אני גר פה",
+        "translation": "Я живу здесь",
+        "mode": "type",
+        "en": {
+          "translation": "I live here"
+        }
+      },
+      {
+        "id": "ex-tpl-match",
+        "type": "matching",
+        "pairs": [
+          {
+            "hebrew": "גר",
+            "russian": "живу"
+          },
+          {
+            "hebrew": "איפה",
+            "russian": "где"
+          },
+          {
+            "hebrew": "פה",
+            "russian": "здесь"
+          }
+        ],
+        "en": {
+          "pairs": [
+            {
+              "hebrew": "גר",
+              "russian": "live"
+            },
+            {
+              "hebrew": "איפה",
+              "russian": "where"
+            },
+            {
+              "hebrew": "פה",
+              "russian": "here"
+            }
+          ]
+        }
+      }
     ],
     "dialogues": [
       {
@@ -94,15 +334,59 @@
         "startNodeId": "n1",
         "nodes": [
           {
-            "id": "n1", "speaker": "Рон",
-            "hebrew": "איפה אתה גר?", "transcription": "Эйфо́ ата́ гар?", "translation": "Где ты живёшь?",
+            "id": "n1",
+            "speaker": "Рон",
+            "hebrew": "איפה אתה גר?",
+            "transcription": "Эйфо́ ата́ гар?",
+            "translation": "Где ты живёшь?",
             "responses": [
-              { "id": "r1", "hebrew": "אני גר פה", "transcription": "Ани́ гар по", "translation": "Я живу здесь", "quality": "best", "feedback": "Отлично!", "next": null },
-              { "id": "r2", "hebrew": "אני גרה פה", "transcription": "Ани́ гара́ по", "translation": "Я живу здесь (ж.р.)", "quality": "wrong", "feedback": "גרה — женская форма. Мужчина говорит גר.", "next": null }
-            ]
+              {
+                "id": "r1",
+                "hebrew": "אני גר פה",
+                "transcription": "Ани́ гар по",
+                "translation": "Я живу здесь",
+                "quality": "best",
+                "feedback": "Отлично!",
+                "next": null,
+                "en": {
+                  "transcription": "Aní gar po",
+                  "translation": "I live here",
+                  "feedback": "Excellent!"
+                }
+              },
+              {
+                "id": "r2",
+                "hebrew": "אני גרה פה",
+                "transcription": "Ани́ гара́ по",
+                "translation": "Я живу здесь (ж.р.)",
+                "quality": "wrong",
+                "feedback": "גרה — женская форма. Мужчина говорит גר.",
+                "next": null,
+                "en": {
+                  "transcription": "Aní gará po",
+                  "translation": "I live here (f.)",
+                  "feedback": "גרה is the feminine form. A man says גר."
+                }
+              }
+            ],
+            "en": {
+              "speaker": "Ron",
+              "transcription": "Éyfo atá gar?",
+              "translation": "Where do you live?"
+            }
           }
-        ]
+        ],
+        "en": {
+          "title": "Where do you live?",
+          "description": "A short example dialogue.",
+          "setting": "A new acquaintance asks where you live."
+        }
       }
-    ]
+    ],
+    "en": {
+      "title": "Template lesson: “Where do you live?”",
+      "description": "A short example with every field and exercise type. Replace the content with your own lesson and keep the structure.",
+      "topic": "Personal pronouns"
+    }
   }
 }

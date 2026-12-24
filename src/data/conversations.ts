@@ -1,11 +1,12 @@
 import type { Dialogue } from '@/types';
+import { DIALOGUES_EN } from './conversations.en';
 
 /**
  * Built-in branching conversations (no AI — fully scripted).
  * The learner is addressed in the masculine form, matching the course's lesson content.
  * Responses with quality "wrong" keep the learner on the same line and explain the mistake.
  */
-export const BUILT_IN_DIALOGUES: Dialogue[] = [
+const RAW_DIALOGUES: Dialogue[] = [
   {
     id: 'dlg-day',
     title: 'Как прошёл день',
@@ -790,3 +791,29 @@ export const BUILT_IN_DIALOGUES: Dialogue[] = [
     ],
   },
 ];
+
+/** Attach English overrides (`en` fields) from conversations.en.ts; missing entries are reported in tests. */
+function attachEnglish(list: Dialogue[]): Dialogue[] {
+  return list.map((d) => {
+    const en = DIALOGUES_EN[d.id];
+    if (!en) return d;
+    return {
+      ...d,
+      en: { title: en.title, description: en.description, setting: en.setting },
+      nodes: d.nodes.map((n) => {
+        const ne = en.nodes[n.id];
+        if (!ne) return n;
+        return {
+          ...n,
+          en: { speaker: ne.speaker, transcription: ne.t, translation: ne.tr },
+          responses: n.responses.map((r) => {
+            const re = ne.r[r.id];
+            return re ? { ...r, en: { transcription: re[0], translation: re[1], feedback: re[2] } } : r;
+          }),
+        };
+      }),
+    };
+  });
+}
+
+export const BUILT_IN_DIALOGUES: Dialogue[] = attachEnglish(RAW_DIALOGUES);

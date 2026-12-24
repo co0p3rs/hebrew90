@@ -1,5 +1,6 @@
 import { canonicalFinals, normalizeHebrew } from '@/utils/hebrew';
 import { levenshtein, normalizeRussian } from '@/utils/russian';
+import { tr } from '@/i18n';
 
 export type AnswerVerdict =
   | { correct: true; exact: boolean; note?: string; matched: string }
@@ -14,7 +15,7 @@ export type AnswerVerdict =
 export function checkHebrewAnswer(input: string, accepted: readonly string[]): AnswerVerdict {
   const given = normalizeHebrew(input);
   const fallback = accepted[0] ?? '';
-  if (!given) return { correct: false, closest: fallback, note: 'Ответ пустой.' };
+  if (!given) return { correct: false, closest: fallback, note: tr('Ответ пустой.', 'The answer is empty.') };
 
   for (const a of accepted) {
     if (normalizeHebrew(a) === given) return { correct: true, exact: true, matched: a };
@@ -26,7 +27,10 @@ export function checkHebrewAnswer(input: string, accepted: readonly string[]): A
         correct: true,
         exact: false,
         matched: a,
-        note: 'Почти идеально: проверьте конечные формы букв (ך ם ן ף ץ) в конце слова.',
+        note: tr(
+          'Почти идеально: проверьте конечные формы букв (ך ם ן ף ץ) в конце слова.',
+          'Almost perfect: check the final letter forms (ך ם ן ף ץ) at the end of the word.',
+        ),
       };
     }
   }
@@ -40,7 +44,7 @@ export function checkHebrewAnswer(input: string, accepted: readonly string[]): A
 export function checkRussianAnswer(input: string, accepted: readonly string[]): AnswerVerdict {
   const given = normalizeRussian(input);
   const fallback = accepted[0] ?? '';
-  if (!given) return { correct: false, closest: fallback, note: 'Ответ пустой.' };
+  if (!given) return { correct: false, closest: fallback, note: tr('Ответ пустой.', 'The answer is empty.') };
 
   const variants = expandRussianVariants(accepted);
   for (const v of variants) {
@@ -49,7 +53,12 @@ export function checkRussianAnswer(input: string, accepted: readonly string[]): 
   for (const v of variants) {
     const nv = normalizeRussian(v);
     if (nv.length >= 5 && levenshtein(nv, given) === 1) {
-      return { correct: true, exact: false, matched: v, note: `Засчитано с опечаткой. Правильно: «${v}».` };
+      return {
+        correct: true,
+        exact: false,
+        matched: v,
+        note: tr(`Засчитано с опечаткой. Правильно: «${v}».`, `Accepted with a typo. Correct: “${v}”.`),
+      };
     }
   }
   return { correct: false, closest: fallback };

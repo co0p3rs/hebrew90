@@ -10,6 +10,7 @@ import { completeSession, recordAnswer } from '@/db/progress';
 import { allDialogues } from '@/db/stats';
 import { useSettings } from '@/hooks/useSettings';
 import { useSpeech } from '@/hooks/useSpeech';
+import { tr } from '@/i18n';
 import type { DialogueResponse } from '@/types';
 import { canonicalFinals, normalizeHebrew } from '@/utils/hebrew';
 import { shuffle, uid } from '@/utils/random';
@@ -22,7 +23,13 @@ interface Turn {
   mine: boolean;
 }
 
-const QUALITY_TEXT = { best: 'Отлично!', good: 'Хорошо!', wrong: 'Не совсем' } as const;
+function qualityText(q: DialogueResponse['quality']): string {
+  return {
+    best: tr('Отлично!', 'Excellent!'),
+    good: tr('Хорошо!', 'Good!'),
+    wrong: tr('Не совсем', 'Not quite'),
+  }[q];
+}
 
 export function matchTypedResponse(
   input: string,
@@ -90,10 +97,10 @@ export function ConversationPlayer() {
       <div className="mx-auto max-w-lg p-6">
         <EmptyState
           icon={<MessageCircle />}
-          title="Диалог не найден"
+          title={tr('Диалог не найден', 'Dialogue not found')}
           action={
             <Link className="btn-primary" to="/conversations">
-              Ко всем диалогам
+              {tr('Ко всем диалогам', 'All dialogues')}
             </Link>
           }
         />
@@ -143,7 +150,7 @@ export function ConversationPlayer() {
     setTurns((t) => [
       ...t,
       {
-        speaker: 'Вы',
+        speaker: tr('Вы', 'You'),
         hebrew: picked.hebrew,
         transcription: picked.transcription,
         translation: picked.translation,
@@ -188,7 +195,7 @@ export function ConversationPlayer() {
         <button
           className="btn-ghost btn-sm"
           onClick={() => navigate('/conversations')}
-          aria-label="Назад к диалогам"
+          aria-label={tr('Назад к диалогам', 'Back to dialogues')}
         >
           <ArrowLeft size={20} />
         </button>
@@ -202,7 +209,7 @@ export function ConversationPlayer() {
           aria-pressed={showTranslation}
         >
           {showTranslation ? <EyeOff size={16} /> : <Eye size={16} />}{' '}
-          <span className="hidden sm:inline">Перевод</span>
+          <span className="hidden sm:inline">{tr('Перевод', 'Translation')}</span>
         </button>
       </header>
 
@@ -251,7 +258,7 @@ export function ConversationPlayer() {
               )}
               role="status"
             >
-              <div className="font-bold">{QUALITY_TEXT[picked.quality]}</div>
+              <div className="font-bold">{qualityText(picked.quality)}</div>
               <He className="block text-lg">{picked.hebrew}</He>
               <div className="muted text-sm">
                 {picked.transcription} — {picked.translation}
@@ -262,7 +269,9 @@ export function ConversationPlayer() {
               {alternatives.length > 0 && (
                 <div className="mt-2 text-sm">
                   <div className="font-semibold">
-                    {picked.quality === 'wrong' ? 'Правильные варианты:' : 'Также можно сказать:'}
+                    {picked.quality === 'wrong'
+                      ? tr('Правильные варианты:', 'Correct options:')
+                      : tr('Также можно сказать:', 'You can also say:')}
                   </div>
                   {alternatives.map((a) => (
                     <div key={a.id}>
@@ -272,20 +281,22 @@ export function ConversationPlayer() {
                 </div>
               )}
               <button className="btn-primary mt-3 w-full" onClick={() => void proceed()} autoFocus>
-                {picked.quality === 'wrong' ? 'Попробовать ещё раз' : 'Продолжить'}
+                {picked.quality === 'wrong'
+                  ? tr('Попробовать ещё раз', 'Try again')
+                  : tr('Продолжить', 'Continue')}
               </button>
             </div>
           ) : (
             <>
               <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold">Ваш ответ</span>
+                <span className="text-sm font-semibold">{tr('Ваш ответ', 'Your reply')}</span>
                 <Segmented
-                  label="Способ ответа"
+                  label={tr('Способ ответа', 'Reply mode')}
                   value={mode}
                   onChange={setMode}
                   options={[
-                    { value: 'choose', label: 'Выбрать' },
-                    { value: 'type', label: 'Написать' },
+                    { value: 'choose', label: tr('Выбрать', 'Choose') },
+                    { value: 'type', label: tr('Написать', 'Type') },
                   ]}
                 />
               </div>
@@ -313,14 +324,16 @@ export function ConversationPlayer() {
                     onEnter={submitTyped}
                     showKeyboard={settings.exercise.showHebrewKeyboard}
                     mapPhysical={settings.exercise.mapPhysicalKeyboard}
-                    ariaLabel="Ваш ответ на иврите"
-                    placeholder="Напишите ответ на иврите…"
+                    ariaLabel={tr('Ваш ответ на иврите', 'Your reply in Hebrew')}
+                    placeholder={tr('Напишите ответ на иврите…', 'Type your reply in Hebrew…')}
                     autoFocus
                   />
                   {unrecognized && (
                     <div className="rounded-2xl bg-amber-50 p-3 text-sm dark:bg-amber-950/40" role="alert">
-                      Этот ответ не предусмотрен сценарием (он может быть верным, но проверить его без ИИ
-                      нельзя). Подходящие варианты:
+                      {tr(
+                        'Этот ответ не предусмотрен сценарием (он может быть верным, но проверить его без ИИ нельзя). Подходящие варианты:',
+                        'This reply isn’t in the script (it may be correct, but it can’t be checked without AI). Suitable options:',
+                      )}
                       {node.responses
                         .filter((r) => r.quality !== 'wrong')
                         .map((r) => (
@@ -335,7 +348,7 @@ export function ConversationPlayer() {
                     </div>
                   )}
                   <button className="btn-primary w-full" onClick={submitTyped} disabled={!typed.trim()}>
-                    <Keyboard size={16} /> Ответить
+                    <Keyboard size={16} /> {tr('Ответить', 'Reply')}
                   </button>
                 </div>
               )}
@@ -344,9 +357,12 @@ export function ConversationPlayer() {
         </div>
       ) : (
         <div className="safe-bottom space-y-3 py-6 text-center" data-testid="dialogue-finished">
-          <h2 className="text-xl font-bold">Диалог завершён!</h2>
+          <h2 className="text-xl font-bold">{tr('Диалог завершён!', 'Dialogue complete!')}</h2>
           <p className="muted text-sm">
-            Ответов с первой попытки: {stats.current.firstTry} из {stats.current.nodes}
+            {tr(
+              `Ответов с первой попытки: ${stats.current.firstTry} из ${stats.current.nodes}`,
+              `First-try answers: ${stats.current.firstTry} of ${stats.current.nodes}`,
+            )}
           </p>
           <div className="flex justify-center gap-2">
             <button
@@ -359,10 +375,10 @@ export function ConversationPlayer() {
                 setRun((r) => r + 1);
               }}
             >
-              <RotateCcw size={16} /> Ещё раз
+              <RotateCcw size={16} /> {tr('Ещё раз', 'Again')}
             </button>
             <Link to="/conversations" className="btn-primary">
-              <List size={16} /> Все диалоги
+              <List size={16} /> {tr('Все диалоги', 'All dialogues')}
             </Link>
           </div>
         </div>

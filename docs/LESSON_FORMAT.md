@@ -163,6 +163,45 @@ Listening exercises are skipped automatically on devices without a Hebrew (he-IL
 - The learner can also type an answer; it is accepted if it matches one of the responses (nikud and
   punctuation ignored).
 
+## English version (optional `en` fields)
+
+Hebrew90 can be used in Russian or in English (Settings → Язык / Language). Any object that contains
+learner-language text may carry an `en` object with the English version of those fields. Russian fields stay the
+base; in English mode the `en` values are used instead. Hebrew fields are shared and are never repeated.
+
+| Object                     | `en` fields                                                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `lesson`                   | `title`, `description`, `topic`                                                                                              |
+| vocabulary item            | `transcription` (Latin, with stress: `ayéf`), `translation`, `acceptedTranslations`, `category`, `notes`                     |
+| form (`forms.masculine` …) | `transcription`                                                                                                              |
+| example / grammar example  | `transcription`, `translation`                                                                                               |
+| grammar section            | `title`, `explanation`                                                                                                       |
+| sentence                   | `transcription`, `translation`, `acceptedTranslations`, `notes`                                                              |
+| exercise                   | any of `prompt`, `options`, `answer`, `answers`, `situation`, `translation`, `transcription`, `hint`, `explanation`, `pairs` |
+| dialogue                   | `title`, `description`, `setting`                                                                                            |
+| dialogue node              | `speaker`, `transcription`, `translation`                                                                                    |
+| dialogue response          | `transcription`, `translation`, `feedback`                                                                                   |
+
+```json
+{
+  "id": "word-tired",
+  "hebrew": "עייף",
+  "transcription": "Ае́ф",
+  "translation": "Уставший",
+  "acceptedTranslations": ["уставший", "устал"],
+  "en": { "transcription": "Ayéf", "translation": "Tired", "acceptedTranslations": ["tired"] },
+  "forms": {
+    "masculine": { "hebrew": "עייף", "transcription": "Ае́ф", "en": { "transcription": "Ayéf" } },
+    "feminine": { "hebrew": "עייפה", "transcription": "Аефа́", "en": { "transcription": "Ayefá" } }
+  }
+}
+```
+
+For exercises with options (`choice`, `listening`), give the full English `options` list and the English `answer`
+(or `translation` for listening). For `matching`, give English `pairs` (the field is still called `russian` — it means
+“the learner's language”). Lessons without `en` still work in English mode: the Russian text is shown with a notice.
+Latin transcription convention: `kh` for ח/כ, `ts` for צ, `'` between vowels for א/ע, an acute accent on the stressed vowel.
+
 ## Prompt for ChatGPT
 
 Attach `lesson-template.json` (or paste it) and use a prompt like:
@@ -180,6 +219,7 @@ Attach `lesson-template.json` (or paste it) and use a prompt like:
 > - 2–4 раздела грамматики с примерами;
 > - 10–15 упражнений разных типов (choice, translate-to-hebrew, translate-to-russian, sentence-builder, missing-word, gender-form, listening, matching);
 > - 1 ветвящийся диалог из 3–5 реплик с вариантами `best`, `good`, `wrong` и объяснениями;
+> - для всех русских текстовых полей добавь английскую версию в объекте `en` (см. раздел «English version»): перевод, варианты перевода, латинская транскрипция с ударением (например `ayéf`), грамматика, упражнения и диалоги;
 > - проверь орфографию иврита, род, ударения и переводы; не выдумывай слов.
 
 Then paste the answer into **Импорт уроков → Проверить**. If the validator reports errors, paste them back to

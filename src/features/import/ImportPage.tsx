@@ -7,6 +7,7 @@ import { applyLessonImport, buildImportPlan } from '@/db/lessons';
 import type { ImportPlan, LessonDuplicatePolicy, WordDuplicatePolicy } from '@/services/lessonImport';
 import { parseLessonJson, type LessonFile, type ValidationIssue } from '@/services/lessonSchema';
 import { readFileAsText } from '@/utils/download';
+import { deepLoc, getLang, loc, tr } from '@/i18n';
 
 const EXAMPLE_URL = `${import.meta.env.BASE_URL}examples/lesson-001.json`;
 const TEMPLATE_URL = `${import.meta.env.BASE_URL}examples/lesson-template.json`;
@@ -41,36 +42,51 @@ export function ImportPage() {
     try {
       const r = await applyLessonImport(file, wordPolicy, lessonPolicy);
       if (r.lessonStatus === 'skipped') {
-        setDone('Урок уже существует — импорт пропущен, ничего не изменено.');
+        setDone(
+          tr(
+            'Урок уже существует — импорт пропущен, ничего не изменено.',
+            'The lesson already exists — import skipped, nothing changed.',
+          ),
+        );
         return;
       }
+      const title = loc(file.lesson).title;
       setDone(
-        `Урок «${file.lesson.title}» ${r.lessonStatus === 'created' ? 'добавлен' : 'обновлён'}. Новых слов: ${r.added}, объединено: ${r.merged}, перезаписано: ${r.overwritten}, без изменений: ${r.skipped}.`,
+        tr(
+          `Урок «${title}» ${r.lessonStatus === 'created' ? 'добавлен' : 'обновлён'}. Новых слов: ${r.added}, объединено: ${r.merged}, перезаписано: ${r.overwritten}, без изменений: ${r.skipped}.`,
+          `Lesson “${title}” ${r.lessonStatus === 'created' ? 'added' : 'updated'}. New words: ${r.added}, merged: ${r.merged}, overwritten: ${r.overwritten}, unchanged: ${r.skipped}.`,
+        ),
       );
-      toast({ tone: 'success', title: 'Урок импортирован' });
+      toast({ tone: 'success', title: tr('Урок импортирован', 'Lesson imported') });
       celebrate();
       setPlan(null);
       setFile(null);
       setRaw('');
     } catch (e) {
-      toast({ tone: 'error', title: 'Ошибка импорта', body: (e as Error).message });
+      toast({ tone: 'error', title: tr('Ошибка импорта', 'Import failed'), body: (e as Error).message });
     }
   };
 
   const changed = plan?.conflicts.filter((c) => !c.identical) ?? [];
+  // Preview shows the content in the active language (English overrides applied when English is on).
+  const view = file ? deepLoc(file) : null;
+  const isEn = getLang() === 'en';
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Импорт уроков"
-        subtitle="Добавляйте новые уроки в формате JSON (например, созданные в ChatGPT). Всё обрабатывается локально, без сервера."
+        title={tr('Импорт уроков', 'Import lessons')}
+        subtitle={tr(
+          'Добавляйте новые уроки в формате JSON (например, созданные в ChatGPT). Всё обрабатывается локально, без сервера.',
+          'Add new lessons in JSON format (for example, made with ChatGPT). Everything is processed locally, with no server.',
+        )}
         actions={
           <>
             <a className="btn-secondary" href={TEMPLATE_URL} download="lesson-template.json">
-              <Download size={18} /> Шаблон
+              <Download size={18} /> {tr('Шаблон', 'Template')}
             </a>
             <a className="btn-secondary" href={EXAMPLE_URL} download="lesson-001.json">
-              <Download size={18} /> Пример (урок 1)
+              <Download size={18} /> {tr('Пример (урок 1)', 'Example (lesson 1)')}
             </a>
           </>
         }
@@ -79,9 +95,9 @@ export function ImportPage() {
       <section className="card space-y-4">
         <div className="flex flex-wrap items-center gap-2">
           <button className="btn-primary" onClick={() => fileRef.current?.click()}>
-            <Upload size={18} /> Выбрать JSON-файл
+            <Upload size={18} /> {tr('Выбрать JSON-файл', 'Choose a JSON file')}
           </button>
-          <span className="muted text-sm">или вставьте JSON ниже</span>
+          <span className="muted text-sm">{tr('или вставьте JSON ниже', 'or paste JSON below')}</span>
           <input
             ref={fileRef}
             type="file"
@@ -99,7 +115,7 @@ export function ImportPage() {
           />
         </div>
         <label className="label" htmlFor="lesson-json">
-          JSON урока
+          {tr('JSON урока', 'Lesson JSON')}
         </label>
         <textarea
           id="lesson-json"
@@ -111,7 +127,7 @@ export function ImportPage() {
           onChange={(e) => setRaw(e.target.value)}
         />
         <button className="btn-secondary" onClick={() => void validate(raw)} disabled={!raw.trim()}>
-          <FileJson size={18} /> Проверить
+          <FileJson size={18} /> {tr('Проверить', 'Validate')}
         </button>
       </section>
 
@@ -121,7 +137,7 @@ export function ImportPage() {
           <div className="space-y-2 text-sm">
             <p>{done}</p>
             <Link to="/path" className="btn-primary btn-sm">
-              К пути обучения
+              {tr('К пути обучения', 'Go to learning path')}
             </Link>
           </div>
         </div>
@@ -130,7 +146,7 @@ export function ImportPage() {
       {issues && issues.length > 0 && (
         <section className="card border-red-300" role="alert">
           <h2 className="mb-2 flex items-center gap-2 font-bold text-red-700 dark:text-red-300">
-            <AlertCircle size={18} /> Найдены ошибки ({issues.length})
+            <AlertCircle size={18} /> {tr('Найдены ошибки', 'Errors found')} ({issues.length})
           </h2>
           <ul className="max-h-72 space-y-1 overflow-auto text-sm">
             {issues.slice(0, 50).map((i, k) => (
@@ -140,26 +156,29 @@ export function ImportPage() {
             ))}
           </ul>
           <p className="muted mt-2 text-xs">
-            Формат описан в docs/LESSON_FORMAT.md. Скачайте шаблон выше, чтобы увидеть правильную структуру.
+            {tr(
+              'Формат описан в docs/LESSON_FORMAT.md. Скачайте шаблон выше, чтобы увидеть правильную структуру.',
+              'The format is described in docs/LESSON_FORMAT.md. Download the template above to see the correct structure.',
+            )}
           </p>
         </section>
       )}
 
-      {file && plan && (
+      {view && plan && (
         <section className="card space-y-4" data-testid="import-preview">
           <div>
             <h2 className="text-lg font-bold">
-              Предпросмотр: День {file.lesson.day} — {file.lesson.title}
+              {tr('Предпросмотр: День', 'Preview: Day')} {view.lesson.day} — {view.lesson.title}
             </h2>
-            <p className="muted text-sm">{file.lesson.description}</p>
+            <p className="muted text-sm">{view.lesson.description}</p>
           </div>
           <div className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-5">
             {[
-              ['Слов', file.lesson.vocabulary.length],
-              ['Предложений', file.lesson.sentences.length],
-              ['Упражнений', file.lesson.exercises.length],
-              ['Грамматика', file.lesson.grammar.length],
-              ['Диалогов', file.lesson.dialogues.length],
+              [tr('Слов', 'Words'), view.lesson.vocabulary.length],
+              [tr('Предложений', 'Sentences'), view.lesson.sentences.length],
+              [tr('Упражнений', 'Exercises'), view.lesson.exercises.length],
+              [tr('Грамматика', 'Grammar'), view.lesson.grammar.length],
+              [tr('Диалогов', 'Dialogues'), view.lesson.dialogues.length],
             ].map(([k, v]) => (
               <div key={String(k)} className="rounded-2xl bg-ink-50 p-3 text-center dark:bg-ink-850">
                 <div className="text-xl font-bold">{v}</div>
@@ -170,60 +189,68 @@ export function ImportPage() {
 
           <div className="space-y-1 text-sm">
             <p>
-              Новых слов: <strong>{plan.newWords.length}</strong>
+              {tr('Новых слов:', 'New words:')} <strong>{plan.newWords.length}</strong>
             </p>
             <p>
-              Уже есть в словаре: <strong>{plan.conflicts.length}</strong> (из них с отличиями:{' '}
-              {changed.length})
+              {tr('Уже есть в словаре:', 'Already in vocabulary:')} <strong>{plan.conflicts.length}</strong>{' '}
+              {tr('(из них с отличиями:', '(with differences:')} {changed.length})
             </p>
           </div>
 
           {plan.existingLesson && (
             <div className="rounded-2xl bg-amber-50 p-3 text-sm dark:bg-amber-950/40">
               <p className="mb-2 font-semibold">
-                Урок с id «{plan.lesson.id}» уже существует («{plan.existingLesson.title}»).
+                {isEn
+                  ? `A lesson with id “${plan.lesson.id}” already exists (“${loc(plan.existingLesson).title}”).`
+                  : `Урок с id «${plan.lesson.id}» уже существует («${plan.existingLesson.title}»).`}
               </p>
               <Segmented
-                label="Дубликат урока"
+                label={tr('Дубликат урока', 'Duplicate lesson')}
                 value={lessonPolicy}
                 onChange={setLessonPolicy}
                 options={[
-                  { value: 'replace', label: 'Обновить урок' },
-                  { value: 'skip', label: 'Пропустить импорт' },
+                  { value: 'replace', label: tr('Обновить урок', 'Update lesson') },
+                  { value: 'skip', label: tr('Пропустить импорт', 'Skip import') },
                 ]}
               />
               <p className="muted mt-2 text-xs">
-                Прогресс прохождения урока и повторения слов сохраняется в любом случае.
+                {tr(
+                  'Прогресс прохождения урока и повторения слов сохраняется в любом случае.',
+                  'Lesson progress and word review progress are kept either way.',
+                )}
               </p>
             </div>
           )}
 
           {plan.conflicts.length > 0 && (
             <div className="space-y-2">
-              <div className="label">Слова, которые уже есть в словаре:</div>
+              <div className="label">
+                {tr('Слова, которые уже есть в словаре:', 'Words already in your vocabulary:')}
+              </div>
               <Segmented
-                label="Дубликаты слов"
+                label={tr('Дубликаты слов', 'Duplicate words')}
                 value={wordPolicy}
                 onChange={setWordPolicy}
                 options={[
-                  { value: 'merge', label: 'Объединить' },
-                  { value: 'skip', label: 'Пропустить' },
-                  { value: 'overwrite', label: 'Перезаписать' },
+                  { value: 'merge', label: tr('Объединить', 'Merge') },
+                  { value: 'skip', label: tr('Пропустить', 'Skip') },
+                  { value: 'overwrite', label: tr('Перезаписать', 'Overwrite') },
                 ]}
               />
               <p className="muted text-xs">
-                Объединить — оставить ваши данные и добавить новые варианты перевода, примеры и формы.
-                Пропустить — не менять слово, только связать его с уроком. Перезаписать — заменить содержимое
-                версией из файла (избранное и прогресс сохранятся).
+                {tr(
+                  'Объединить — оставить ваши данные и добавить новые варианты перевода, примеры и формы. Пропустить — не менять слово, только связать его с уроком. Перезаписать — заменить содержимое версией из файла (избранное и прогресс сохранятся).',
+                  'Merge — keep your data and add new translations, examples and forms. Skip — leave the word unchanged and only link it to the lesson. Overwrite — replace the content with the version from the file (favourites and progress are kept).',
+                )}
               </p>
               {changed.length > 0 && (
                 <ul className="max-h-48 divide-y divide-ink-100 overflow-auto rounded-2xl border border-ink-100 text-sm dark:divide-ink-800 dark:border-ink-800">
                   {changed.map((c) => (
                     <li key={c.incoming.id} className="flex items-center justify-between gap-2 px-3 py-2">
                       <span>
-                        {c.existing.translation} → {c.incoming.translation}{' '}
+                        {loc(c.existing).translation} → {loc(c.incoming).translation}{' '}
                         <span className="muted text-xs">
-                          ({c.reason === 'id' ? 'тот же id' : 'тот же текст'})
+                          ({c.reason === 'id' ? tr('тот же id', 'same id') : tr('тот же текст', 'same text')})
                         </span>
                       </span>
                       <He className="text-lg">{c.incoming.hebrew}</He>
@@ -234,11 +261,11 @@ export function ImportPage() {
             </div>
           )}
 
-          {file.lesson.vocabulary.length > 0 && (
+          {view.lesson.vocabulary.length > 0 && (
             <details className="text-sm">
-              <summary className="cursor-pointer font-semibold">Список слов</summary>
+              <summary className="cursor-pointer font-semibold">{tr('Список слов', 'Word list')}</summary>
               <ul className="mt-2 grid gap-1 sm:grid-cols-2">
-                {file.lesson.vocabulary.map((v) => (
+                {view.lesson.vocabulary.map((v) => (
                   <li
                     key={v.id}
                     className="flex justify-between gap-2 rounded-xl bg-ink-50 px-3 py-1.5 dark:bg-ink-850"
@@ -258,23 +285,47 @@ export function ImportPage() {
             onClick={() => void doImport()}
             data-testid="confirm-import"
           >
-            <Upload size={18} /> Импортировать урок
+            <Upload size={18} /> {tr('Импортировать урок', 'Import lesson')}
           </button>
         </section>
       )}
 
       <section className="card space-y-2 text-sm">
-        <h2 className="font-bold">Как получать новые уроки из ChatGPT</h2>
+        <h2 className="font-bold">
+          {tr('Как получать новые уроки из ChatGPT', 'How to get new lessons from ChatGPT')}
+        </h2>
         <ol className="list-decimal space-y-1 ps-5">
-          <li>Скачайте шаблон и пример урока (кнопки вверху).</li>
           <li>
-            Попросите ChatGPT: «Создай урок для Hebrew90 на тему … строго по этой JSON-схеме» и приложите
-            шаблон.
+            {tr(
+              'Скачайте шаблон и пример урока (кнопки вверху).',
+              'Download the template and the example lesson (buttons above).',
+            )}
           </li>
-          <li>Вставьте ответ сюда, нажмите «Проверить» и исправьте ошибки, если они есть.</li>
-          <li>Проверьте предпросмотр и нажмите «Импортировать урок».</li>
+          <li>
+            {tr(
+              'Попросите ChatGPT: «Создай урок для Hebrew90 на тему … строго по этой JSON-схеме» и приложите шаблон.',
+              'Ask ChatGPT: “Create a Hebrew90 lesson on … strictly following this JSON schema” and attach the template.',
+            )}
+          </li>
+          <li>
+            {tr(
+              'Вставьте ответ сюда, нажмите «Проверить» и исправьте ошибки, если они есть.',
+              'Paste the answer here, click “Validate” and fix any errors.',
+            )}
+          </li>
+          <li>
+            {tr(
+              'Проверьте предпросмотр и нажмите «Импортировать урок».',
+              'Check the preview and click “Import lesson”.',
+            )}
+          </li>
         </ol>
-        <p className="muted">Подробная инструкция и готовый промпт — в docs/LESSON_FORMAT.md.</p>
+        <p className="muted">
+          {tr(
+            'Подробная инструкция и готовый промпт — в docs/LESSON_FORMAT.md.',
+            'Detailed instructions and a ready-made prompt are in docs/LESSON_FORMAT.md.',
+          )}
+        </p>
       </section>
     </div>
   );

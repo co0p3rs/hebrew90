@@ -1,11 +1,12 @@
 import lesson001 from '@/data/lesson-001.json';
 import { validateLessonFile } from '@/services/lessonSchema';
+import { tr } from '@/i18n';
 import { db } from './database';
 import { applyLessonImport } from './lessons';
 import { defaultSettings } from './settings';
 
 /** Bump when built-in content changes. Re-seeding updates content but never progress or user edits. */
-export const SEED_VERSION = 1;
+export const SEED_VERSION = 2;
 
 let seeding: Promise<void> | null = null;
 
@@ -31,7 +32,8 @@ async function doSeed(): Promise<void> {
   const parsed = validateLessonFile(lesson001);
   if (!parsed.ok) {
     throw new Error(
-      `Встроенный урок 1 не прошёл проверку: ${parsed.issues.map((i) => `${i.path}: ${i.message}`).join('; ')}`,
+      tr('Встроенный урок 1 не прошёл проверку: ', 'Built-in lesson 1 failed validation: ') +
+        parsed.issues.map((i) => `${i.path}: ${i.message}`).join('; '),
     );
   }
   await applyLessonImport(parsed.data, 'overwrite', 'replace', { source: 'seed', respectUserEdits: true });

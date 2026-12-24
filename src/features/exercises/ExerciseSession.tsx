@@ -4,6 +4,7 @@ import { useFeedback } from '@/components/Feedback';
 import { SpeakButton } from '@/components/SpeakButton';
 import { ConfirmDialog, He, Mixed, ProgressBar, cn } from '@/components/ui';
 import { completeSession, recordAnswer, type SessionResult } from '@/db/progress';
+import { tr } from '@/i18n';
 import { XP, xpForAnswer } from '@/services/gamification';
 import type { Quality } from '@/services/srs';
 import type { SessionKind } from '@/types';
@@ -97,7 +98,11 @@ export function ExerciseSession({
         if (res.session.perfect || kind === 'lesson') celebrate();
         announceAchievements(res.unlocked);
       } catch (e) {
-        toast({ tone: 'error', title: 'Не удалось сохранить итог занятия', body: (e as Error).message });
+        toast({
+          tone: 'error',
+          title: tr('Не удалось сохранить итог занятия', 'Could not save the session results'),
+          body: (e as Error).message,
+        });
       }
     },
     [sessionId, kind, lessonId, startedAt, total, celebrate, announceAchievements, toast],
@@ -149,7 +154,11 @@ export function ExerciseSession({
           letter: q.letter,
         });
       } catch (e) {
-        toast({ tone: 'error', title: 'Ответ не сохранён', body: (e as Error).message });
+        toast({
+          tone: 'error',
+          title: tr('Ответ не сохранён', 'Answer not saved'),
+          body: (e as Error).message,
+        });
       } finally {
         busy.current = false;
       }
@@ -232,23 +241,31 @@ export function ExerciseSession({
         <button
           className="btn-ghost btn-sm"
           onClick={() => setConfirmExit(true)}
-          aria-label="Выйти из занятия"
+          aria-label={tr('Выйти из занятия', 'Leave session')}
         >
           <X size={20} />
         </button>
-        <ProgressBar value={progress} label="Прогресс занятия" className="flex-1" />
+        <ProgressBar value={progress} label={tr('Прогресс занятия', 'Session progress')} className="flex-1" />
         <span
           className="flex items-center gap-1 text-sm font-bold text-amber-600 dark:text-amber-400"
-          aria-label={`Опыт за занятие: ${xp}`}
+          aria-label={`${tr('Опыт за занятие', 'Session XP')}: ${xp}`}
         >
           <Zap size={16} /> {xp}
         </span>
       </div>
       <div className="muted flex items-center justify-between text-xs">
-        <span>{q.isRetry ? 'Повторяем ошибку' : `Вопрос ${Math.min(index + 1, total)} из ${total}`}</span>
+        <span>
+          {q.isRetry
+            ? tr('Повторяем ошибку', 'Retrying a mistake')
+            : tr(
+                `Вопрос ${Math.min(index + 1, total)} из ${total}`,
+                `Question ${Math.min(index + 1, total)} of ${total}`,
+              )}
+        </span>
         <span className="hidden sm:inline">
-          <span className="kbd">Enter</span> проверить · <span className="kbd">1–4</span> выбор ·{' '}
-          <span className="kbd">H</span> подсказка · <span className="kbd">Esc</span> выход
+          <span className="kbd">Enter</span> {tr('проверить', 'check')} · <span className="kbd">1–4</span>{' '}
+          {tr('выбор', 'choose')} · <span className="kbd">H</span> {tr('подсказка', 'hint')} ·{' '}
+          <span className="kbd">Esc</span> {tr('выход', 'exit')}
         </span>
       </div>
 
@@ -301,7 +318,7 @@ export function ExerciseSession({
               </p>
             ) : (
               <button className="btn-ghost btn-sm" onClick={() => setHintShown(true)}>
-                <Lightbulb size={16} /> Подсказка
+                <Lightbulb size={16} /> {tr('Подсказка', 'Hint')}
               </button>
             )}
           </div>
@@ -335,15 +352,15 @@ export function ExerciseSession({
               >
                 {result.correct
                   ? q.kind === 'matching'
-                    ? 'Все пары найдены!'
-                    : 'Верно!'
+                    ? tr('Все пары найдены!', 'All pairs found!')
+                    : tr('Верно!', 'Correct!')
                   : q.kind === 'matching'
-                    ? 'Готово, но были ошибки'
-                    : 'Неверно'}
+                    ? tr('Готово, но были ошибки', 'Done, with some mistakes')
+                    : tr('Неверно', 'Incorrect')}
               </div>
               {!result.correct && q.kind !== 'matching' && (
                 <div className="text-sm">
-                  Правильный ответ:{' '}
+                  {tr('Правильный ответ:', 'Correct answer:')}{' '}
                   {feedbackHasHebrew ? (
                     <He className="text-xl font-semibold">{result.expected}</He>
                   ) : (
@@ -372,23 +389,23 @@ export function ExerciseSession({
               onClick={() =>
                 void submit({
                   correct: false,
-                  userAnswer: '(пропущено)',
+                  userAnswer: tr('(пропущено)', '(skipped)'),
                   expected: q.kind === 'choice' ? q.answer : 'displayAnswer' in q ? q.displayAnswer : '',
                   usedHint: hintShown,
                 })
               }
             >
-              Не знаю
+              {tr('Не знаю', "I don't know")}
             </button>
           )}
           {result ? (
             <button className="btn-primary flex-1" onClick={next} autoFocus>
-              Продолжить
+              {tr('Продолжить', 'Continue')}
             </button>
           ) : (
             q.kind !== 'matching' && (
               <button className="btn-primary flex-1" onClick={check} disabled={!canCheck}>
-                Проверить
+                {tr('Проверить', 'Check')}
               </button>
             )
           )}
@@ -397,13 +414,15 @@ export function ExerciseSession({
 
       <ConfirmDialog
         open={confirmExit}
-        title="Выйти из занятия?"
-        confirmLabel="Выйти"
+        title={tr('Выйти из занятия?', 'Leave the session?')}
+        confirmLabel={tr('Выйти', 'Leave')}
         onCancel={() => setConfirmExit(false)}
         onConfirm={onExit}
       >
-        Ваши ответы уже сохранены, а интервалы повторения обновлены. Бонус за завершение занятия начисляется
-        только при прохождении до конца.
+        {tr(
+          'Ваши ответы уже сохранены, а интервалы повторения обновлены. Бонус за завершение занятия начисляется только при прохождении до конца.',
+          'Your answers are already saved and review intervals updated. The completion bonus is only awarded if you finish the session.',
+        )}
       </ConfirmDialog>
     </div>
   );
