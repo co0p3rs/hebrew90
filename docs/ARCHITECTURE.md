@@ -89,6 +89,18 @@ alphabet quizzes all use it.
 `hooks/useSpeech` uses only voices whose language is `he`/`iw`. Without one, listening exercises are not generated,
 speak buttons show a disabled icon with an explanation, and Settings explains how to install a Hebrew voice.
 
+## Optional sync (GitHub Gist)
+
+- `services/gistApi.ts` — minimal client for `api.github.com` (validate token, find/create/read/update a secret gist
+  with one file, `hebrew90-progress.json`). Errors are typed (`auth`, `scope`, `network`, `format`).
+- `services/syncConfig.ts` — token, login and gist id in `localStorage` (deliberately _not_ in IndexedDB, so they are
+  never part of backups or of the synced file).
+- `db/sync.ts` — `syncNow()`: download → validate → merge into IndexedDB with the backup merge rules → upload the
+  merged state. Per-answer `attempts` and device-specific meta are not uploaded. A fresh device adopts the remote
+  profile (name, goal, start date). Concurrent calls share one run.
+- `app/SyncManager.tsx` — runs sync on start, when the device comes online, and a few seconds after sessions,
+  lesson imports or vocabulary edits.
+
 ## PWA
 
 `vite-plugin-pwa` (Workbox `generateSW`) precaches all built files (JS chunks, CSS, Rubik font files, icons,

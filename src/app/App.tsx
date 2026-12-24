@@ -7,6 +7,7 @@ import { useSettings } from '@/hooks/useSettings';
 import { useTheme } from '@/hooks/useTheme';
 import { ErrorBoundary } from './ErrorBoundary';
 import { Layout } from './Layout';
+import { SyncManager } from './SyncManager';
 import { UpdatePrompt } from './UpdatePrompt';
 
 const AchievementsPage = lazy(() =>
@@ -110,6 +111,7 @@ export function App() {
         <SpeechProvider>
           <ThemeSync />
           <UpdatePrompt />
+          <SyncManager />
           <HashRouter>
             <Suspense fallback={<PageFallback />}>
               <Routes>

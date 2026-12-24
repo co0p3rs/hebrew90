@@ -207,6 +207,83 @@ test.describe('Hebrew90', () => {
     expect(fontOk).toBe(true);
   });
 
+  test('Gist sync: connect in settings, auto-upload after a session (GitHub API mocked)', async ({
+    page,
+  }) => {
+    const gists = new Map<string, string>();
+    let patches = 0;
+    await page.route('https://api.github.com/**', async (route) => {
+      const req = route.request();
+      const url = new URL(req.url());
+      const reply = (status: number, body: unknown, headers: Record<string, string> = {}) =>
+        route.fulfill({
+          status,
+          contentType: 'application/json',
+          headers: { 'access-control-allow-origin': '*', ...headers },
+          body: JSON.stringify(body),
+        });
+      if (req.method() === 'OPTIONS')
+        return route.fulfill({
+          status: 204,
+          headers: {
+            'access-control-allow-origin': '*',
+            'access-control-allow-headers': '*',
+            'access-control-allow-methods': '*',
+          },
+        });
+      if (req.headers()['authorization'] !== 'Bearer ghp_e2e') return reply(401, {});
+      if (url.pathname === '/user')
+        return reply(
+          200,
+          { login: 'e2e-user' },
+          { 'x-oauth-scopes': 'gist', 'access-control-expose-headers': 'x-oauth-scopes' },
+        );
+      if (url.pathname === '/gists' && req.method() === 'GET') return reply(200, []);
+      const files = (id: string) => ({ 'hebrew90-progress.json': { content: gists.get(id) } });
+      if (url.pathname === '/gists' && req.method() === 'POST') {
+        gists.set('abc', JSON.parse(req.postData() ?? '{}').files['hebrew90-progress.json'].content);
+        return reply(201, { id: 'abc', files: files('abc') });
+      }
+      if (url.pathname === '/gists/abc') {
+        if (req.method() === 'PATCH') {
+          patches++;
+          gists.set('abc', JSON.parse(req.postData() ?? '{}').files['hebrew90-progress.json'].content);
+        }
+        return reply(200, { id: 'abc', files: files('abc') });
+      }
+      return reply(404, {});
+    });
+
+    await openApp(page, '/settings');
+    await page.getByLabel('Токен GitHub').fill('ghp_wrong');
+    await page.getByRole('button', { name: 'Подключить' }).click();
+    await expect(page.getByText(/недействителен/)).toBeVisible();
+
+    await page.getByLabel('Токен GitHub').fill('ghp_e2e');
+    await page.getByRole('button', { name: 'Подключить' }).click();
+    await expect(page.getByTestId('sync-status')).toContainText('@e2e-user');
+    expect(gists.get('abc')).toBeTruthy();
+    expect(gists.get('abc')).not.toContain('ghp_e2e');
+
+    const before = patches;
+    await page.goto('./#/session/practice?mode=choice&words=word-coffee');
+    await answerChoiceCorrectly(page);
+    await page.getByRole('button', { name: 'Проверить' }).click();
+    await page.getByRole('button', { name: 'Продолжить' }).click();
+    await expect(page.getByTestId('session-summary')).toBeVisible();
+    await expect
+      .poll(
+        () =>
+          (JSON.parse(gists.get('abc') ?? '{}') as { data?: { sessions?: unknown[] } }).data?.sessions
+            ?.length ?? 0,
+        {
+          timeout: 15_000,
+        },
+      )
+      .toBe(1);
+    expect(patches).toBeGreaterThan(before);
+  });
+
   test('works offline after the first load', async ({ page, context }) => {
     await openApp(page);
     await page.evaluate(async () => {

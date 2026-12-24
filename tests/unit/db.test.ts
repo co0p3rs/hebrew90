@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createBackup, resetAllData, resetProgress, restoreBackup } from '@/db/backup';
-import { Hebrew90DB, db, useDatabase } from '@/db/database';
+import { Hebrew90DB, db, setDatabase } from '@/db/database';
 import { applyLessonImport } from '@/db/lessons';
 import { completeSession, recordAnswer } from '@/db/progress';
 import { ensureSeeded } from '@/db/seed';
@@ -12,7 +12,7 @@ import { toDateKey } from '@/utils/date';
 
 let n = 0;
 beforeEach(async () => {
-  useDatabase(new Hebrew90DB(`hebrew90-test-${Date.now()}-${n++}`));
+  setDatabase(new Hebrew90DB(`hebrew90-test-${Date.now()}-${n++}`));
   await ensureSeeded();
 });
 afterEach(async () => {

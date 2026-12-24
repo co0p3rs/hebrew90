@@ -18,6 +18,7 @@ import { updateSettings } from '@/db/settings';
 import { useSettings } from '@/hooks/useSettings';
 import { useSpeech } from '@/hooks/useSpeech';
 import { backupSummary, parseBackup, type BackupFile } from '@/services/backup';
+import { SyncSection } from './SyncSection';
 import type { ExercisePreferences, ThemePreference } from '@/types';
 import { formatDateTime, toDateKey } from '@/utils/date';
 import { downloadJson, readFileAsText } from '@/utils/download';
@@ -232,6 +233,8 @@ export function SettingsPage() {
         />
       </Section>
 
+      <SyncSection />
+
       <Section title="Резервное копирование" icon={<Database size={18} />}>
         <div
           className="flex items-start gap-2 rounded-2xl bg-sky-50 p-3 text-sm text-sky-900 dark:bg-sky-950/40 dark:text-sky-100"
@@ -240,9 +243,9 @@ export function SettingsPage() {
           <HardDrive size={18} className="mt-0.5 shrink-0" />
           <span>
             Все данные хранятся только в этом браузере (IndexedDB). Они могут быть удалены при очистке данных
-            сайта, в приватном режиме или браузером при нехватке места. Синхронизации между устройствами нет.
-            Регулярно сохраняйте резервную копию — чтобы перенести прогресс на другое устройство,
-            экспортируйте копию здесь и импортируйте её там.
+            сайта, в приватном режиме или браузером при нехватке места. Без синхронизации через Gist (выше)
+            данные между устройствами не переносятся. Регулярно сохраняйте резервную копию — чтобы перенести
+            прогресс на другое устройство, экспортируйте копию здесь и импортируйте её там.
             {persisted === false && ' Браузер пока не гарантирует постоянное хранение.'}
           </span>
         </div>

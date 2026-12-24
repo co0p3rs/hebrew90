@@ -17,6 +17,7 @@ device** — no accounts, no server, no paid APIs, no ads, no analytics.
 - **Gamification** — XP, levels, daily goal, streaks, 14 achievements, personal records, celebration animations. XP is awarded only for real answers and protected against duplicates.
 - **Statistics** — study time, exercises, accuracy, XP per day/week/month, vocabulary growth, mastery distribution, activity calendar, hardest words, strongest categories, 90-day progress. Empty states until there is real data.
 - **Lesson import** — paste or upload JSON, schema validation with precise Russian error messages, preview, duplicate lesson/word detection with merge/skip/overwrite. Format: [docs/LESSON_FORMAT.md](docs/LESSON_FORMAT.md) (includes a ready prompt for ChatGPT).
+- **Optional cloud sync (free)** — progress is synced to a _secret_ GitHub Gist with a token that only has the `gist` permission: on app start, after every session and when the device comes back online. Works across phone and computer; data is merged, never overwritten.
 - **Backup & restore** — full JSON backup, validation, merge or replace, reset progress, reset all data (with confirmations).
 - **PWA** — installable, offline after first load, safe update prompt that never wipes data.
 - Light/dark theme, responsive (sidebar on desktop, bottom navigation on mobile), proper RTL for Hebrew, keyboard accessible.
@@ -77,7 +78,10 @@ Notes:
 
 Everything is stored in your browser's IndexedDB on this device only. Browsers may delete site data (clearing
 history, private mode, low storage). **Export a backup regularly** (Settings → Резервное копирование) and keep the
-file somewhere safe. To move to another device, export there and import here — there is no automatic sync.
+file somewhere safe, or turn on **sync via GitHub Gist** (Settings → Синхронизация): create a token with only the
+`gist` permission at <https://github.com/settings/tokens/new?scopes=gist&description=Hebrew90%20sync>, paste it into the
+app on each device, and progress is kept in a secret gist in your account. The token is stored only in that browser and is
+never included in backups or in the gist.
 
 ## Adding lessons
 
@@ -93,7 +97,9 @@ updates it without losing progress.
   he-IL voice, listening exercises are disabled (no fake fallback voice).
 - **Conversations** are scripted. Typed answers are accepted only if they match a scripted response.
 - **Built-in dialogues** address the learner in the masculine form, matching Lesson 1.
-- **No sync** between devices — use backup files.
+- **Sync** is optional and goes through your own GitHub Gist. The per-answer history is not uploaded (only progress,
+  vocabulary, lessons, sessions, daily activity, achievements and settings). If you study on two devices on the same day
+  before they sync, that day's activity chart keeps the larger of the two values.
 
 ## Documentation
 

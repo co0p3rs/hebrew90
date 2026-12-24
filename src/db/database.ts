@@ -50,7 +50,7 @@ export class Hebrew90DB extends Dexie {
 export let db = new Hebrew90DB();
 
 /** Used by tests to point the app at an isolated database. */
-export function useDatabase(instance: Hebrew90DB): void {
+export function setDatabase(instance: Hebrew90DB): void {
   db = instance;
 }
 
